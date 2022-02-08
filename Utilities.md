@@ -27,15 +27,6 @@ Is a substitute for `this.logError`. Prints the error as `_arg` if DebugLog is e
 
 Returns false if there is no corpse on the tile. If there is a corpse on the tile, then it returns true if that corpse can resurrect or if `_false` is set to true. This function can be hooked by mods to add additional functionality.
 
-## String
-`this.MSU.String.capitalizeFirst( _string )`
-
-Returns the passed string `_string` with its first letter having been capitalized.
-
-`this.MSU.String.replace( _string, _find, _replace )`
-
-Finds the string `_find` in the string `_string` and replaces it with the string `_replace`. Then returns the result.
-
 ## Math
 `this.MSU.log2int( _num )`
 
@@ -54,3 +45,21 @@ Returns the value of the Normal Distribution for `_x` for the provided mean valu
 All three arguments can be any numbers, integer or float.
 
 Returns the probability density of `_x` using the Normal Distribution for the provided mean value of `_mean` and standard deviation `_stdev`.
+
+## String
+`this.MSU.String.capitalizeFirst( _string )`
+
+Returns the passed string `_string` with its first letter having been capitalized.
+
+`this.MSU.String.replace( _string, _find, _replace )`
+
+Finds the string `_find` in the string `_string` and replaces it with the string `_replace`. Then returns the result.
+
+## Array
+`this.MSU.Array.getRandom( _array, _start = 0, _end = 0 )`
+
+Returns a random element from `_array` between `_start` and `_end` indices. If `_end` is 0 then `_end` is the last index of the array.
+
+`this.MSU.Array.shuffle( _array )`
+
+Shuffles the elements of `_array` in place. Does not return anything as arrays are passed as reference in Squirrel.
