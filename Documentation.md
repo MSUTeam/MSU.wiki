@@ -1,4 +1,4 @@
-# MSU Documentation for v0.6.27
+### v0.6.27
 
 This documentation follows a **Traffic Light** system:
 - Green 🟢 signifies stable features which are unlikely to undergo major save-breaking changes.
