@@ -1,5 +1,5 @@
-# Utilities 🔴
-## Logging
+# Utilities 🟢
+## Logging 🔴
 - `this.MSU.Log.printStackTrace( _maxDepth = 0, _maxLen = 10, _advanced = false )`
 
 Prints the entire stack trace at the point where it is called, including a list of all variables. Also prints the elements of any arrays or tables up to `_maxDepth` and `_maxLen`. If `_advanced` is set to true, it also prints the memory address of each object.
