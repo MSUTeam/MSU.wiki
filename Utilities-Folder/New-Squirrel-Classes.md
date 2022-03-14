@@ -19,9 +19,9 @@ Creates a new empty OrderedMap
 ### Sorting
 ```squirrel
 orderedMap.sort(function( _key1, _value1, _key2, _value2 ) {
-	// return 1 if (_key1, _value1) should be ordered before (_key2, _value2)
-	// return 0 if they are equal
-	// return -1 if (_key2, _value2) should be ordered before (_key1, _value1)
+    // return 1 if (_key1, _value1) should be ordered before (_key2, _value2)
+    // return 0 if they are equal
+    // return -1 if (_key2, _value2) should be ordered before (_key1, _value1)
 });
 ```
 Unlike for an array, `OrderedMap.sort` accepts a function
@@ -54,7 +54,7 @@ orderedMap["key2"] <- 20;
 
 foreach(key, value in orderedMap)
 {
-	this.logInfo(key + " | " + value);
+    this.logInfo(key + " | " + value);
 }
 // This would print out:
 // "key1 | 30"
@@ -62,13 +62,13 @@ foreach(key, value in orderedMap)
 
 orderedMap.sort(function( _k, _v, _k1, _v1 )
 {
-	return _v <=> _v1;
+    return _v <=> _v1;
 });
 // We sort according to the values in the table
 
 foreach(key, value in orderedMap)
 {
-	this.logInfo(key + " | " + value);
+    this.logInfo(key + " | " + value);
 }
 // This would print out:
 // "key2 | 20"
@@ -133,17 +133,17 @@ is greater than `_percentageInt`, otherwise returns null.
 ### Example
 ```squirrel
 local weightedContainer = ::MSU.Class.WeightedContainer([
-	"String Weight1",
-	[4, "String Weight4"],
-	[10, "String Weight10"],
-	2 // Integer weight 1
+    "String Weight1",
+    [4, "String Weight4"],
+    [10, "String Weight10"],
+    2 // Integer weight 1
 ]);
 
 weightedContainer.push("New String Weight1");
 
 weightedContainer.extend([
-	[3, 4], // Integer weight 3
-	[10, {}] // Table weight 10
+    [3, 4], // Integer weight 3
+    [10, {}] // Table weight 10
 ]);
 
 local randomValue = weightedContainer.roll();

@@ -202,14 +202,14 @@ throws a `::MSU.Exception.InvalidType` if they are not.
 
 ### Current list
 ```squirrel
-::MSU.requireString( ... )		// string
-::MSU.requireInt( ... )			// integer
-::MSU.requireArray( ... )		// array
-::MSU.requireFloat( ... )		// float
-::MSU.requireBool( ... )		// boolean
-::MSU.requireTable( ... )		// table
-::MSU.requireInstance( ... )	// instance
-::MSU.requireFunction( ... )	// function
+::MSU.requireString( ... )      // string
+::MSU.requireInt( ... )         // integer
+::MSU.requireArray( ... )       // array
+::MSU.requireFloat( ... )       // float
+::MSU.requireBool( ... )        // boolean
+::MSU.requireTable( ... )       // table
+::MSU.requireInstance( ... )    // instance
+::MSU.requireFunction( ... )    // function
 
 ::MSU.requireType( _type, ... ) // _type
 ```
