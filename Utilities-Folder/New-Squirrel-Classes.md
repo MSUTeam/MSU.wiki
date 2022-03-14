@@ -1,3 +1,5 @@
+* [Ordered Map](#ordered-map)
+* [Weighted Container](#weighted-container)
 ## Ordered Map 🟢
 An ordered map is a wrapper class for a squirrel table and array
 that effectively functions like a squirrel table
@@ -14,7 +16,7 @@ Creates a new empty OrderedMap
 
 ### Sorting
 ```squirrel
-orderedMap.sort(function( _key1, _value1, _key2, _key2 ) {
+orderedMap.sort(function( _key1, _value1, _key2, _value2 ) {
 	// return 1 if (_key1, _value1) should be ordered before (_key2, _value2)
 	// return 0 if they are equal
 	// return -1 if (_key2, _value2) should be ordered before (_key1, _value1)
@@ -56,9 +58,9 @@ foreach(key, value in orderedMap)
 // "key1 | 30"
 // "key2 | 20"
 
-orderedMap.sort(function( k, v, k1, v1 )
+orderedMap.sort(function( _k, _v, _k1, _v1 )
 {
-	return v <=> v1;
+	return _v <=> _v1;
 });
 // We sort according to the values in the table
 
