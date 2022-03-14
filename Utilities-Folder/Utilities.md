@@ -88,7 +88,7 @@ Not sure if we're gonna need this so
 ## Logging
 File path: `msu/utilities/log.nut`
 
-### PrintStackTrace
+### printStackTrace
 ```squirrel
 ::MSU.Log.printStackTrace( _maxDepth = 0, _maxLen = 10, _advanced = false )
 // _maxDepth and _maxLen are integers
@@ -110,75 +110,128 @@ it also prints the memory address of each object passed by reference.
 ```
 Prints `_data` so that if it is an array or table,
 any elements inside of it will also be displayed as appropriate
-for that data type.
+for their type.
 Prints the elements of any arrays or tables up to `_maxDepth`.
 If `_advanced` is set to true,
 it also prints the memory address of each object passed by reference.
 
-======================================OLD======================================
-
-# Utilities 🟢
-## Logging 🔴
-- `this.MSU.Log.printStackTrace( _maxDepth = 0, _maxLen = 10, _advanced = false )`
-
-Prints the entire stack trace at the point where it is called, including a list of all variables. Also prints the elements of any arrays or tables up to `_maxDepth` and `_maxLen`. If `_advanced` is set to true, it also prints the memory address of each object.
-
-- `this.MSU.Log.setDebugLog( _enabled = false, _name = "default")`
-
-Enables or Disables the debug logging system for the mod id `_name`.
-
-- `::printLog( _arg = "No argument for debug log", _name = "default")`
-
-Is a substitute for `this.logInfo`. Prints the log as `_arg` if DebugLog is enabled for the mod id `_name`.
-
-- `::printWarning( _arg = "No argument for debug log", _name = "default")`
-
-Is a substitute for `this.logWarning`. Prints the warning as `_arg` if DebugLog is enabled for the mod id `_name`.
-
-- `::printError( _arg = "No argument for debug log", _name = "default")`
-
-Is a substitute for `this.logError`. Prints the error as `_arg` if DebugLog is enabled for the mod id `_name`.
-
-## Tile
-`this.MSU.Tile.canResurrectOnTile( _tile, _force = false )`
-
-`_tile` is a Battle Brothers tile instance.
-
-Returns false if there is no corpse on the tile. If there is a corpse on the tile, then it returns true if that corpse can resurrect or if `_false` is set to true. This function can be hooked by mods to add additional functionality.
-
 ## Math
-`this.MSU.log2int( _num )`
 
-`_num` is an integer.
+File path: `msu/utilities/math.nut`
 
+### log2int
+```squirrel
+::MSU.Math.log2int( _num );
+// _num is a float or integer
+```
 Returns the base 2 logarithm of `_num` floored as an int.
 
-`this.MSU.normalDist( _x, _mean, _stdev )`
+### normalDistDensity
+```squirrel
+::MSU.Math.normalDistDensity( _x, _mean, _stddev )
+// _x, _mean and _stddev are floats or integers
+```
+Returns the probability density of `_x`
+using the Normal Distribution for the provided mean value of `_mean`
+and standard deviation `_stdev`.
 
-All three arguments can be any numbers, integer or float.
 
-Returns the value of the Normal Distribution for `_x` for the provided mean value of `_mean` and standard deviation `_stdev`.
-
-`this.MSU.normalDistDensity( _x, _mean, _stdev )`
-
-All three arguments can be any numbers, integer or float.
-
-Returns the probability density of `_x` using the Normal Distribution for the provided mean value of `_mean` and standard deviation `_stdev`.
+### normalDist
+```squirrel
+::MSU.Math.normalDist( _x, _mean, _stdev )
+// _x, _mean and _stddev are floats or integers
+```
+Returns the value of the Normal Distribution for `_x`
+for the provided mean value of `_mean` and standard deviation `_stdev`.
 
 ## String
-`this.MSU.String.capitalizeFirst( _string )`
 
-Returns the passed string `_string` with its first letter having been capitalized.
+File path: `msu/utilities/string.nut`
 
-`this.MSU.String.replace( _string, _find, _replace )`
+### capitalizeFirst 
+```squirrel
+::MSU.String.capitalizeFirst( _string )
+// _string is a string
+```
+Returns `_string` with the first character captilized.
 
-Finds the string `_find` in the string `_string` and replaces it with the string `_replace`. Then returns the result.
+### replace
+```squirrel
+::MSU.String.replace( _string, _find, _replace )
+// _string, _find and _replace are strings
+```
+Returns `_string` with the first instance of `_find` replaced with `_replace`.
 
-## Array
-`this.MSU.Array.getRandom( _array, _start = 0, _end = 0 )`
+### isInteger
+```squirrel
+::MSU.String.isInteger( _string )
+// _string is a string
+```
+Returns true if `_string` can be losslessly cast to an integer,
+this handles leading 0s and other edge cases corrently
+unlike something like `string == string.tointeger().tostring()`.
+Returns false otherwise.
 
-Returns a random element from `_array` between `_start` and `_end` indices. If `_end` is 0 then `_end` is the last index of the array.
+## Tile
 
-`this.MSU.Array.shuffle( _array )`
+File path: `msu/utilities/tile.nut`
 
-Shuffles the elements of `_array` in place. Does not return anything as arrays are passed as reference in Squirrel.
+### canResurrectOnTile
+```squirrel
+::MSU.Tile.canResurrectOnTile( _tile, _force = false)
+// _tile is a Battle Brother tile table
+// _force is a boolean
+```
+Returns false if there is no corpse on the tile.
+If there is a corpse on the tile,
+then it returns true if that corpse can resurrect or if `_false` is set to true.
+This function can be hooked by mods to add additional functionality.
+
+
+## Type Checkers
+
+File path: `msu/utilities/type_checkers.nut`
+
+### requireXYZ
+```squirrel
+::MSU.requireXYZ( ... )
+// ... is any number of any variable
+```
+Does nothing if all passed arguments are of type XYZ,
+throws a `::MSU.Exception.InvalidType` if they are not.
+
+### Current list
+```squirrel
+::MSU.requireString	( ... )		// string
+::MSU.requireInt( ... )			// integer
+::MSU.requireArray( ... )		// array
+::MSU.requireFloat( ... )		// float
+::MSU.requireBool( ... )		// boolean
+::MSU.requireTable( ... )		// table
+::MSU.requireInstance( ... )	// instance
+::MSU.requireFunction( ... )	// function
+
+::MSU.requireType( _type, ... ) // _type
+```
+
+### requireOneOfType
+```squirrel
+::MSU.requireOneOfType( _typeArray, ... )
+// _typeArray is an array
+// ... is any number of any variable
+```
+Does nothing if all variables passed in `...`
+are any one of the types in `_typeArray`.
+Throws `::MSU.Exception.InvalidType` if they are not.
+
+## Miscellaneous
+
+File path: `msu/utilities/misc.nut`
+
+### isNull
+```squirrel
+::MSU.isNull( _object )
+// _obj is any data type
+```
+Return true if `_object` is null or a weakref to a null object.
+Returns false otherwise.
