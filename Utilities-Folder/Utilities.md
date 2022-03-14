@@ -202,7 +202,7 @@ throws a `::MSU.Exception.InvalidType` if they are not.
 
 ### Current list
 ```squirrel
-::MSU.requireString	( ... )		// string
+::MSU.requireString( ... )		// string
 ::MSU.requireInt( ... )			// integer
 ::MSU.requireArray( ... )		// array
 ::MSU.requireFloat( ... )		// float
