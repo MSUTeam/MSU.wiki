@@ -1,6 +1,8 @@
 * [Ordered Map](#ordered-map)
 * [Weighted Container](#weighted-container)
 ## Ordered Map 🟢
+File Path: `/msu/classes/ordered_map.nut`
+
 An ordered map is a wrapper class for a squirrel table and array
 that effectively functions like a squirrel table
 with element order preserved.
@@ -75,6 +77,8 @@ foreach(key, value in orderedMap)
 ```
 
 ## Weighted Container 🟢
+File Path: `msu/classes/weighted_container.nut`
+
 A weighted container is an easy way
 to store an array of values with assigned weights,
 and then randomly select a value from the container.

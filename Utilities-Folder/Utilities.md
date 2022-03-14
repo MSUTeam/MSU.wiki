@@ -1,3 +1,122 @@
+* [Array](#array)
+* [Exceptions](#exceptions)
+* [Logging](#logging)
+* [Math](#math)
+* [String](#string)
+* [Tile](#tile)
+* [Type Checkers](#type-checkers)
+* [Miscellaneous](#miscellaneous)
+
+## Array
+File path: `msu/utilities/array.nut`
+### getRandom
+```squirrel
+::MSU.Array.getRandom( _array, _start = 0, _end = null );
+// _array is an array
+// _start and _end are integers
+```
+TODO
+Needs a rewrite by Midas cuz he wrote this beauty
+
+### shuffle
+```squirrel
+::MSU.Array.shuffle( _array );
+// _array is an array
+```
+Efficiently shuffles the `_array` in place.
+Does not return the array as it is passed by reference.
+
+### sortDescending
+```squirrel
+::MSU.Array.sortDescending( _array, _member = null)
+// _array is an array
+```
+TODO
+Could we distinguish between functions and member properties for member?
+
+### sortAscending
+```squirrel
+::MSU.Array.sortAscending( _array, _member)
+// _array is an array
+```
+TODO
+As above
+
+## Exceptions
+File path: `msu/utilities/exceptions.nut`
+
+MSU defines some exceptions to be thrown when appropriate,
+these are used widely within the MSU codebase
+to make it easier to debug issues in implementations.
+
+These are all keys in the table `::MSU.Exception.` TODO, change the codebase
+to make this true.
+
+### `KeyNotFound`
+Thrown when attempting to access a value of a table/instance
+when the key doesn't exist.
+
+### `NotConnected`
+Thrown by a `ui_screen` if attempting to interact with a JSHandle
+that hasn't been initialized yet.
+Vanilla fails silently in these situations which can be undesirable
+when trying to debug a mod.
+
+### `AlreadyInState`
+Thrown by a `ui_screen` if attempting to show a screen that is already shown
+or hide a screen that is already hidden.
+Vanilla fails silently in these situations which can be undesirable
+when trying to debug a mod.
+
+### `InvalidType`
+Thrown when the type of a passed argument doesn't match
+the type expected by the function.
+
+### `NotSemanticVersion`
+Thrown when the string version passed when creating a mod
+doesn't adhere to [Semantic Versioning guidelines](https://www.semver.org).
+
+### `DuplicateKey`
+Thrown when trying to add a value to a table at a key
+that already has a value assigned to it,
+and the table is designed to rely on a single assignment to a key.
+
+### `ModNotRegistered`
+TODO
+Not sure if we're gonna need this so
+
+## Logging
+File path: `msu/utilities/log.nut`
+
+### PrintStackTrace
+```squirrel
+::MSU.Log.printStackTrace( _maxDepth = 0, _maxLen = 10, _advanced = false )
+// _maxDepth and _maxLen are integers
+// _advanced is a boolean
+```
+Prints the entire stack trace at the point where it is called,
+including a list of all variables.
+Also prints the elements of any arrays or tables
+up to `_maxDepth` and `_maxLen`.
+If `_advanced` is set to true,
+it also prints the memory address of each object passed by reference.
+
+### printData
+```squirrel
+::MSU.Log.printData( _data, _maxDepth = 1, _advanced = false )
+// _data is any data type
+// _maxDepth is an integer
+// _advanced is a boolean
+```
+Prints `_data` so that if it is an array or table,
+any elements inside of it will also be displayed as appropriate
+for that data type.
+Prints the elements of any arrays or tables up to `_maxDepth`.
+If `_advanced` is set to true,
+it also prints the memory address of each object passed by reference.
+
+======================================OLD======================================
+
 # Utilities 🟢
 ## Logging 🔴
 - `this.MSU.Log.printStackTrace( _maxDepth = 0, _maxLen = 10, _advanced = false )`
