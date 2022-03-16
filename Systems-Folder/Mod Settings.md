@@ -1,0 +1,373 @@
+* [Registration](#registration)
+* [Settings Panel](#settings-panel)
+* [Settings Page](#settings-page)
+* [Settings Element](#settings-element)
+    - [Abstract Setting](#abstract-setting)
+        + [Boolean Setting](#boolean-setting)
+        + [Range Setting](#range-setting)
+        + [Enum Setting](#enum-setting)
+        + [String Setting](#string-setting)
+        + [Keybind Setting](#keybind-setting)
+    - [Settings Divider](#settings-divider)
+* [Example](#example)
+
+This system is a save-compatible, automated way
+of managing and displaying mod settings
+which allows modders to easily set up user-configuration for their mods.
+
+It creates a [Panel](#settings-panel) for your mod, accessible via the new mod options button
+inside the vanilla menu.
+It then allows you to create between 1 and 5 pages for your mod
+(with one used automatically by keybinds if you are registered with it)
+to group the settings you create together.
+All within squirrel.
+
+The settings are ordered by when they're added,
+but this can be adjusted with a `sort()` on the Settings property
+of the page.
+
+All settings take a default value, de(serialize) automatically,
+and can be assigned one or more callbacks
+which are called when the value of the setting is changed to a new value.
+
+These settings are automatically (de)serialized when loading/saving a game.
+
+![ModSettings Preview](https://user-images.githubusercontent.com/50383024/158608984-4f666a58-5ef9-4d16-adb4-fccea737538a.png)
+
+## Registration
+```squirrel
+::YourNamespace.Mod.register(::MSU.System.ModSettings);
+```
+Automatically creates a [Settings Panel](#settings-panel) for the mod.
+
+
+## System Functions
+Functions inside of `::YourNamespace.Mod.ModSettings`
+
+### getPanel
+```squirrel
+local panel = ::YourNamespace.Mod.ModSettings.getPanel();
+```
+Returns the automatically created [Settings Panel](#settings-panel) for the mod.
+
+### addPage
+```squirrel
+::YourNamespace.Mod.ModSettings.addPage( _page );
+// _page is a ::MSU.Class.SettingsPage
+```
+Adds `_page` to the [Settings Panel](#settings-panel) of your mod.
+
+### addPageElement
+```squirrel
+::YourNamespace.Mod.ModSettings.addPageElement( _pageID, _element )
+// _pageID is a string
+// _element is a ::MSU.Class.SettingsElement
+```
+Adds `_element` to the page with ID `_pageID` in your modPanel.
+
+### getSetting
+```squirrel
+local mySetting = ::YourNamespace.Mod.ModSettings.getSetting( _settingID );
+// _settingID is a string
+```
+Returns the setting with ID `_settingID`
+
+
+## Settings Panel
+A Settings Panel is created for each mod when it registers with Mod Settings.
+For now each mod can only have a single panel linked to it,
+the default name of which is the name of the Mod.
+To get the settings panel for your mod use
+```squirrel
+local myPanel = ::YourNamespace.Mod.ModSettings.getPanel();
+// myPanel is now a ::MSU.Class.SettingsPanel;
+```
+
+### Adding a Settings Page to a Settings Panel
+```squirrel
+myPanel.add( _settingsPage );
+// _settingsPage is a ::MSU.Class.SettingsPage
+
+```
+Add a [Settings Page](#settings-page) to `myPanel`
+
+
+## Settings Page
+A Settings Page is a container for individual [Settings Elements](#settings-element).
+
+### Constructor
+```squirrel
+local myPage = this.MSU.Class.SettingsPage( _id, _name = null );
+// _id and _name are strings
+```
+`_id` must be unique for pages within a panel.
+
+### Adding a Settings Element to a Settings Page
+```squirrel
+settingsPage.add( _settingElement );
+// _settingElement is a ::MSU.Class.SettingsElement
+```
+Add a [Settings Element](#settings-element) to `settingsPage`
+
+
+## Settings Element (Abstract)
+All setting elements are classes
+which inherit from `::MSU.Class.SettingsElement`.
+Custom elements *must* inherit from `SettingsElement`
+or a descendant of it.
+
+### Set Description for Tooltip
+```squirrel
+function setDescription( _description )
+// _description is a string
+```
+Sets the description for the element,
+shown when the player hovers over the tooltip in the UI.
+
+### Flags
+
+Settings Element flags allow for elements to show up only during certain screens.
+
+Use the `NewCampaign` flag to specify that an element should show up
+when creating a new campaign.
+
+Use the `NewCampaignOnly` flag to specify that a element should not show up
+except when creating a new campaign.
+
+#### Adding Flags
+```squirrel
+function addFlags( ... )
+```
+`...` is an arbitrary number of string arguments, for example:
+`("NewCampaign", "NewCampaignOnly")`
+
+
+## Abstract Setting (extends [Settings Element](#settings-element)) (Abstract TODO LINK)
+Should not be initialized directly;
+used as a parents for other settings.
+All custom Settings should inherit from AbstractSetting.
+
+### Constructor
+```squirrel
+local doNotUse = ::MSU.Class.AbstractSetting( _id, _value, _name = null );
+// _id and _name are strings
+// _name defaults to _id
+```
+`_id` *must* be unique for all [Settings Elements](#settings-element) in a mod.
+`_value` sets the default value for the Setting.
+
+### Get Value
+```squirrel
+function getValue()
+```
+Returns the values of the setting.
+
+### Set Value
+```squirrel
+function set( _value )
+// _value type depends on setting
+```
+Sets the value of the setting to `_value`.
+
+### Callbacks
+Setting callbacks are functions that accept a `_newValue` argument.
+These are called with `this` being the setting they are assigned to.
+```squirrel
+local callback = function (_newValue)
+{
+    this.logInfo("Callback called! Old value = " + this.getValue() + ", new value = " _newValue);
+}
+// creates a callback which prints the old and new value when the setting changes values
+```
+#### addCallback
+```squirrel
+function addCallback( _callback )
+_callback is a function with 1 parameter
+```
+Adds a callback to the array of callbacks to be called
+when the value of a settings changes.
+
+#### Callbacks Example
+```squirrel
+local mySetting = ::MSU.Class.BooleanSetting("mySetting", true);
+// make a boolean setting
+local callback = function ( _newValue )
+{
+    this.logInfo("Old value = " + this.getValue() + ", new value = " _newValue);
+};
+// make a new callback function
+
+mySetting.addCallback(callback);
+// add the callback to the setting
+
+mySetting.set(false);
+// change the value of mySetting
+
+// log would now print "Old value = true, new value = false"
+```
+### Locking/Unlocking
+Using locking, a setting can be prevented from being changed,
+either by the user or by code.
+
+#### Lock
+```squirrel
+function lock( _lockReason = "" )
+// _lockReason is a string
+```
+Prevents the setting from being changed by the user or by other code.
+A `_lockReason` can be given which will show up in the tooltip.
+
+#### Unlock
+```squirrel
+function unlock()
+```
+Unlocks the setting
+
+#### isLocked
+```squirrel
+function isLocked()
+```
+Return true if setting is locked.
+Returns false otherwise.
+
+#### getLockReason
+```squirrel
+function getLockReason()
+```
+Returns the lock reason passed when calling `lock()`.
+
+
+## Boolean Setting (extends [Abstract Setting](#abstract-setting))
+A simple checkbox style setting
+
+### Constructor
+```squirrel
+local myBooleanSetting = ::MSU.Class.BooleanSetting( _id, _value, _name = null )
+// _id and _name are strings
+// _value is a boolean
+// _name defaults to _id
+```
+
+
+## Range Setting (extends [Abstract Setting](#abstract-setting))
+A slider with a min and maximum value and allows for user values
+in defined step increments.
+
+### Constructor
+```squirrel
+local myRangeSetting = ::MSU.Class.RangeSetting( _id, _value, _min, _max, _step, _name = null )
+// _id and _name are strings
+// _value, _min, _max and _step are integers or floats
+// _name defaults to _id
+```
+`_value` is the default value of the Range Setting.
+`_min` is the minimum user set value.
+`_max` is the maximum user set value.
+`_step` is the increment size for changes to the setting.
+
+
+## Enum Setting (extends [Abstract Setting](#abstract-setting))
+A button which allows cycling between a selection of values.
+
+### Constructor
+```squirrel
+local myEnumSetting = ::MSU.Class.EnumSetting( _id, _value, _array, _name = null )
+// _id, _name and _value are strings
+// _array is an array of strings
+// _name defaults to _id
+```
+`_array` is an array of possible values that the user should be able to select
+for the setting.
+
+
+## String Setting (extends [Abstract Setting](#abstract-setting))
+A text box accepting any user input string.
+
+### Constructor
+```squirrel
+local myStringSetting = ::MSU.Class.StringSetting( _id, _value, _name = null )
+// _id, _value and _name are strings
+// _name defaults to _id
+```
+
+
+## Keybind Setting (extends [String Setting](#string-setting))
+An advanced setting mostly used by the Keybinds System [TODO LINK].
+Accepts user input by accepting pressed keys.
+
+### Constructor
+```squirrel
+local myKeybindSetting = ::MSU.Class.KeybindSetting( _id, _value, _name = null )
+// _id, _value and _name are strings
+// _name defaults to _id
+```
+
+
+## Custom Settings
+Additional Setting Types can be freely created by modders by:
+
+1) Creating a new setting class with a unique `Type`,
+extending [Abstract Setting](#abstract-setting)
+2) Defining a new JS var constructor for the setting called 'TypeSetting'
+where 'Type' is replaced with the `Type` member of the new class.
+3) Adding an unbindTooltip functino to that 'TypeSetting' var.
+4) Defining the layout of the setting in CSS.
+
+It is recommended to look at the already present implementations as a guide.
+
+
+## Settings Divider (extends [Settings Element](#settings-element))
+A horizontal line separating Mod Settings inside of a settings page,
+allows an optional title.
+
+### Constructor
+```squirrel
+local myDivider = ::MSU.Class.SettingsDivider( _id, _name = "");
+// _id and _name are strings
+```
+If `_name` isn't changed, the divider will be a simple horizontal line.
+
+
+## Example
+```squirrel
+::YourNamespace.Mod.register(::MSU.System.ModSettings);
+local page = ::MSU.Class.SettingsPage("page", "Page Name 0");
+// create a page
+::YourNamespace.Mod.ModSettings.addPage(page);
+// add the page to your mod panel
+local page1 = ::MSU.Class.SettingsPage("page1", "Page Name 1");
+::YourNamespace.Mod.ModSettings.addPage(page1)
+
+local testRange = ::MSU.Class.RangeSetting("testrange", 100, 0, 400, 10, "TestRange0");
+// create a range setting
+page.add(testRange);
+// add setting to page
+
+local testBool = ::MSU.Class.BooleanSetting("testbool", true, "Test Bool Taro");
+// create a boolean (checkbox) setting
+page.add(testBool);
+
+local testEnum = ::MSU.Class.EnumSetting("testenum", "goodbye", ["hi", "hello", "goodbye"], "TestEnum0");
+// create an enum setting
+testEnum.lock();
+// lock the testEnum so its value can't be changed.
+page.add(testEnum);
+
+local divider = ::MSU.Class.SettingsDivider("divider");
+// create a settings divider with no title
+page.add(divider);
+
+local testEnum1 = ::MSU.Class.EnumSetting("testenum1", "hi", ["hi", "hello", "goodbye"], "TestEnum01");
+testEnum1.setDescription("This is a description");
+// add a description to testEnum1
+page.add(testEnum1);
+
+local testEnum2 = ::MSU.Class.EnumSetting("testenum2", "hi", ["hi", "hello", "goodbye"], "TestEnum02");
+page.add(testEnum2);
+
+// We can then get the values of a setting at any time using
+local value = ::YourNamespace.Mod.ModSettings.getSetting("testenum2");
+// value should be "hi"
+```
+With this example you should be able to create this mod panel.
+![ModSettings Preview](https://user-images.githubusercontent.com/50383024/158608984-4f666a58-5ef9-4d16-adb4-fccea737538a.png)
