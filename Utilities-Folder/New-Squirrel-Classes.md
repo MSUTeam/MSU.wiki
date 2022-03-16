@@ -1,6 +1,7 @@
 * [Ordered Map](#ordered-map)
 * [Weighted Container](#weighted-container)
-## Ordered Map 🟢
+
+## <a name="ordered-map">Ordered Map 🟢</a>
 File Path: `/msu/classes/ordered_map.nut`
 
 An ordered map is a wrapper class for a squirrel table and array
@@ -76,7 +77,7 @@ foreach(key, value in orderedMap)
 
 ```
 
-## Weighted Container 🟢
+## <a name="weighted-container">Weighted Container 🟢</a>
 File Path: `msu/classes/weighted_container.nut`
 
 A weighted container is an easy way

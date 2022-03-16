@@ -4,8 +4,8 @@ MSU adds a robust and flexible `DamageType` system for skills. The purpose of th
 Each skill now has a parameter called `this.m.DamageType` which can be set during the skill’s `create()` function. This parameter is an array which contains tables as its entries. Each table contains two keys: `Type` and `Weight`. For example:
 ```
 this.m.DamageType = [
-	{ Type = this.Const.Damage.DamageType.Cutting, Weight = 75 },
-	{ Type = this.Const.Damage.DamageType.Piercing, Weight = 25 }
+    { Type = this.Const.Damage.DamageType.Cutting, Weight = 75 },
+    { Type = this.Const.Damage.DamageType.Piercing, Weight = 25 }
 ]
 ```
 The above example will give this skill 75% Cutting damage and 25% Piercing damage.
@@ -28,7 +28,7 @@ MSU also adds the damage types of a skill to the skill’s tooltip automatically
 
 Returns the name of the damage type as string, or returns an empty string if `_damageType` does not exist.
 
-###	Getting a list of injuries a damage type can inflict
+###    Getting a list of injuries a damage type can inflict
 `this.Const.Damage.getDamageTypeInjuries( _damageType )`
 
 `_damageType` is a slot in the `this.Const.Damage.DamageType` table.
@@ -40,7 +40,7 @@ Returns a table `{ Head = [], Body = [] }` where Head and Body are arrays tables
 
 `_damageType` is a slot in the `this.Const.Damage.DamageType` table. `_injuriesOnHead` and `_injuriesOnBody` are arrays of tables as their entries with each table having the following keys: `ID`, `Threshold`, `Script` for the injury skills that this damage type can apply. For examples of how such tables are constructed see the `character_injuries.nut` file in vanilla.
 
-###	Getting a list of injuries applicable to a situation
+###    Getting a list of injuries applicable to a situation
 `this.Const.Damage.getApplicableInjuries( _damageType, _bodyPart, _targetEntity = null )`
 
 `_damageType` is a slot in the `this.Const.Damage.DamageType` table. `_bodyPart` is the body part hit. `_targetEntity` is the entity being attacked which, if not null, removes the ExcludedInjuries of the `_targetEntity` from the returned array.
@@ -61,7 +61,7 @@ Returns a `true` if the skill has the damage type and `false` if it doesn’t.
 
 Adds the given damage type to the skill’s `this.m.DamageType` array with the provided weight.
 
-###	Removing a damage type from a skill
+###    Removing a damage type from a skill
 `<skill>.removeDamageType( _damageType )`
 
 `_damageType` is a slot in the `this.Const.Damage.DamageType` table.
@@ -80,7 +80,7 @@ Returns the `this.m.DamageType` array of the skill.
 
 Returns an integer which is the weight of the given damage type in the skill. Returns null if the skill does not have the given damage type.
 
-###	Setting the weight of a skill’s particular damage type
+###    Setting the weight of a skill’s particular damage type
 `<skill>.setDamageTypeWeight( _damageType, _weight )`
 
 `_damageType` is a slot in the `this.Const.Damage.DamageType` table. `_weight` is an integer.
@@ -94,7 +94,7 @@ Finds the given damage type in the skill’s damage types and sets its weight to
 
 Returns a float between 0 and 1 which is the probability of rolling the given damage type when using a skill. Returns null if the skill does not have the given damage type.
 
-###	Rolling a damage type from a skill
+###    Rolling a damage type from a skill
 `<skill>.getWeightedRandomDamageType()`
 
 Selects a damage type from the skill based on weighted random distribution and returns it. The returned value is a slot in the `this.Const.Damage.DamageType` table. For example, this function is used by MSU in the `msu_injuries_handler_effect.nut` to roll a damage type from the skill when attacking a target.
@@ -111,9 +111,9 @@ For example, if a skill should only do something when the attacker attacked with
 ```
 function onBeforeTargetHit( _skill, _targetEntity, _hitInfo )`
 {
-	if( _hitInfo.DamageType == this.Const.Damage.DamageType.Cutting && _hitInfo.DamageTypeProbability > 0.5)
-	{
-		// Do stuff
-	}
+    if( _hitInfo.DamageType == this.Const.Damage.DamageType.Cutting && _hitInfo.DamageTypeProbability > 0.5)
+    {
+        // Do stuff
+    }
 }
 ```

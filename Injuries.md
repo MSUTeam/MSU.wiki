@@ -19,21 +19,21 @@ If the key `_name` already exists in `this.Const.Injury.ExcludedInjuries` then i
 #### Example
 ```
 this.Const.Injury.ExcludedInjuries.add(
-	“Hand”,
-	[
-		“injury.fractured_hand”,
-		“injury.crushed_finger”
-	]
+    “Hand”,
+    [
+        “injury.fractured_hand”,
+        “injury.crushed_finger”
+    ]
 );
 
 this.Const.Injury.ExcludedInjuries.add(
-	“Arm”, 
-	[
-		“injury.fractured_elbow”
-	],
-	[
-		this.Const.Injury.ExcludedInjuries.Hand
-	]
+    “Arm”, 
+    [
+        “injury.fractured_elbow”
+    ],
+    [
+        this.Const.Injury.ExcludedInjuries.Hand
+    ]
 );
 ```
 
@@ -47,21 +47,21 @@ Returns an array including the skill IDs of all the injuries associated with tha
 #### Example
 ```
 this.Const.Injury.ExcludedInjuries.add(
-	“Hand”,
-	[
-		“injury.fractured_hand”,
-		“injury.crushed_finger”
-	]
+    “Hand”,
+    [
+        “injury.fractured_hand”,
+        “injury.crushed_finger”
+    ]
 );
 
 this.Const.Injury.ExcludedInjuries.add(
-	“Arm”, 
-	[
-		“injury.fractured_elbow”
-	],
-	[
-		this.Const.Injury.ExcludedInjuries.Hand
-	]
+    “Arm”, 
+    [
+        “injury.fractured_elbow”
+    ],
+    [
+        this.Const.Injury.ExcludedInjuries.Hand
+    ]
 );
 
 local result = this.Const.Injury.ExcludedInjuries.get(this.Const.Injury.ExcludedInjuries.Arm);

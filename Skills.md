@@ -7,7 +7,7 @@ Let's take a random attack skill, Thrust, as an example. Let's say we have a ski
 ```
 function onAfterUpdate( _properties )
 {
-	this.m.ActionPointCost = this.getContainer().hasSkill("ourSkill") ? 3 : 4.	
+    this.m.ActionPointCost = this.getContainer().hasSkill("ourSkill") ? 3 : 4.
 }
 ```
 Such a value is very hard for modders to modify without changing the entire `onAfterUpdate` function. MSU's **Automated Resetting** feature allows overcoming both of these problems in an elegant way, allowing you to write clean code for example like this:
@@ -15,11 +15,11 @@ Such a value is very hard for modders to modify without changing the entire `onA
 // in ourSkill
 function onAfterUpdate( _properties )
 {
-	local thrust = this.getContainer().getSkillByID("actives.thrust");
-	if (thrust != null)
-	{
-		thrust.m.ActionPointCost -= 1
-	}
+    local thrust = this.getContainer().getSkillByID("actives.thrust");
+    if (thrust != null)
+    {
+        thrust.m.ActionPointCost -= 1
+    }
 }
 ```
 This method keeps things encapsulated. Thrust doesn't need to know anything about whether "ourSkill" exists or not. Furthermore, it allows modders to modify the parameters of Thrust without breaking compatibility.
@@ -58,7 +58,7 @@ This system allows changing a value in a skill’s m table in increments rather 
 ```
 function onAfterUpdate( _properties )
 {
-	this.m.ActionPointCost -= 1
+    this.m.ActionPointCost -= 1
 }
 ```
 In the original game, doing this will cause the action point cost of the skill to continue to reduce indefinitely on every call to this function. However, with the MSU resetting system, this will ensure that the skill’s action point cost is only reduced by 1 compared to its base cost. Another mod can then hook the same function and add or subtract from the cost in further increments.
@@ -90,6 +90,6 @@ The following code is written in skill A and will reduce the action point cost o
 ```
 function onUpdate( _properties )
 {
-	skillB.scheduleChange(“ActionPointCost”, -1);
+    skillB.scheduleChange(“ActionPointCost”, -1);
 }
 ```

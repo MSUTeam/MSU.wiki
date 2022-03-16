@@ -34,35 +34,35 @@ this.m.ItemActionOrder = this.Const.ItemActionOrder.Any;
 
 function getItemActionCost( _items )
 {
-	return this.m.IsSpent ? null : 0;
+    return this.m.IsSpent ? null : 0;
 }
 
 function onPayForItemAction( _skill,  _items )
 {
-	if( _skill == this)
-	{
-		this.m.IsSpent = true;
-	}
+    if( _skill == this)
+    {
+        this.m.IsSpent = true;
+    }
 }
 
 function onTurnStart()
 {
-	this.m.IsSpent = false;
+    this.m.IsSpent = false;
 }
 ```
 Similarly, if a skill was designed to only allow 0 Action Point cost swapping between two one-handed items, the `getItemActionCost` function could be coded as follows:
 ```
 function getItemActionCost( _items )
 {
-	local count = 0;
-	foreach (item in _items)
-	{
-		if (item != null && item.isItemType(this.Const.Items.ItemType.OneHanded))
-		{
-			count++;
-		}
-	}
+    local count = 0;
+    foreach (item in _items)
+    {
+        if (item != null && item.isItemType(this.Const.Items.ItemType.OneHanded))
+        {
+            count++;
+        }
+    }
 
-	return count == 2 ? 0 : null;
+    return count == 2 ? 0 : null;
 }
 ```
