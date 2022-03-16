@@ -18,7 +18,7 @@ for specific areas of the mod.
 
 ## Registration
 ```squirrel
-::YourNamespace.Mod.register( ::MSU.System.Debug, _defaultFlagBool = false, _flagTable = null, _flagTableBool = null )
+<Mod>.register( ::MSU.System.Debug, _defaultFlagBool = false, _flagTable = null, _flagTableBool = null )
 // _defaultFlagBool and _flagTableBool are booleans
 // _flagTable is a table of string : boolean entries
 ```
@@ -43,7 +43,7 @@ local MSUDebugFlags = {
 
 ## <a name="printxyz">printLog/printWarning/printError</a>
 ```squirrel
-::YourNamespace.Mod.Debug.printLog( _printText, _flagID = null ) // printWarning/printError
+<Mod>.Debug.printLog( _printText, _flagID = null ) // printWarning/printError
 // _printText and _flag ID are strings
 ```
 Substitutes for `this.logInfo`, `this.logWarning` and `this.logError`
@@ -53,7 +53,7 @@ and is set to default if left empty.
 
 ## setFlag
 ```squirrel
-::YourNamespace.Mod.Debug.setFlag( _flagID, _flagBool )
+<Mod>.Debug.setFlag( _flagID, _flagBool )
 // _flagID is a string
 // _flagBool is a boolean
 ```
@@ -61,7 +61,7 @@ Sets (and creates if necessary) the flag `_flag` to `_flagBool`
 
 ## setFlags
 ```squirrel
-::YourNamespace.Mod.Debug.setFlags( _flagTable, _flagTableBool = null )
+<Mod>.Debug.setFlags( _flagTable, _flagTableBool = null )
 // _flagTable is a table of string : boolean entries
 // _flagTableBool is a boolean
 ```
@@ -71,7 +71,7 @@ on each entry instead.
 
 ## isEnabled
 ```squirrel
-::YourNamespace.Mod.Debug.isEnabled( _flagID = "default" )
+<Mod>.Debug.isEnabled( _flagID = "default" )
 ```
 Returns true if debugging is enabled for `_flagID`.
 Returns false otherwise.

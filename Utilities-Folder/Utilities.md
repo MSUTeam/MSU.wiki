@@ -148,7 +148,7 @@ for the provided mean value of `_mean` and standard deviation `_stdev`.
 
 File path: `msu/utilities/string.nut`
 
-### capitalizeFirst 
+### capitalizeFirst
 ```squirrel
 ::MSU.String.capitalizeFirst( _string )
 // _string is a string

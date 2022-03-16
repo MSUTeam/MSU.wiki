@@ -36,30 +36,30 @@ These settings are automatically (de)serialized when loading/saving a game.
 
 ## Registration
 ```squirrel
-::YourNamespace.Mod.register(::MSU.System.ModSettings);
+<Mod>.register(::MSU.System.ModSettings);
 ```
 Automatically creates a [Settings Panel](#settings-panel) for the mod.
 
 
 ## System Functions
-Functions inside of `::YourNamespace.Mod.ModSettings`
+Functions inside of `<Mod>.ModSettings`
 
 ### getPanel
 ```squirrel
-local panel = ::YourNamespace.Mod.ModSettings.getPanel();
+local panel = <Mod>.ModSettings.getPanel();
 ```
 Returns the automatically created [Settings Panel](#settings-panel) for the mod.
 
 ### addPage
 ```squirrel
-::YourNamespace.Mod.ModSettings.addPage( _page );
+<Mod>.ModSettings.addPage( _page );
 // _page is a ::MSU.Class.SettingsPage
 ```
 Adds `_page` to the [Settings Panel](#settings-panel) of your mod.
 
 ### addPageElement
 ```squirrel
-::YourNamespace.Mod.ModSettings.addPageElement( _pageID, _element )
+<Mod>.ModSettings.addPageElement( _pageID, _element )
 // _pageID is a string
 // _element is a ::MSU.Class.SettingsElement
 ```
@@ -67,7 +67,7 @@ Adds `_element` to the page with ID `_pageID` in your modPanel.
 
 ### getSetting
 ```squirrel
-local mySetting = ::YourNamespace.Mod.ModSettings.getSetting( _settingID );
+local mySetting = <Mod>.ModSettings.getSetting( _settingID );
 // _settingID is a string
 ```
 Returns the setting with ID `_settingID`
@@ -79,7 +79,7 @@ For now each mod can only have a single panel linked to it,
 the default name of which is the name of the Mod.
 To get the settings panel for your mod use
 ```squirrel
-local myPanel = ::YourNamespace.Mod.ModSettings.getPanel();
+local myPanel = <Mod>.ModSettings.getPanel();
 // myPanel is now a ::MSU.Class.SettingsPanel;
 ```
 

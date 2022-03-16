@@ -19,7 +19,7 @@ like ModSettings.
 
 ## register
 ```squirrel
-::YourNamespace.Mod.register( _system, ... )
+<Mod>.register( _system, ... )
 // _system is a MSU system instance
 ```
 `_system` could be any one of the currrent MSU systems,
