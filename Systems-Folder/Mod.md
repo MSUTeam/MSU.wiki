@@ -9,7 +9,7 @@ for example MSU stores its mod object in `::MSU.Mod`.
 // _id, _version and _name are strings
 // _name defaults to _id
 ```
-`_version` is a (Semantic Version)[https://semver.org/], eg `1.0.0`.
+`_version` is a [Semantic Version](https://semver.org/), eg `1.0.0`.
 the mod will handle any semantic version according to specification.
 `_id` is the same ID you used to register your mod with mod_hooks using
 `::mods_registerMod`
