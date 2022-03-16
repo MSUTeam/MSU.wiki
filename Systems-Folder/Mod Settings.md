@@ -110,7 +110,7 @@ settingsPage.add( _settingElement );
 Add a [Settings Element](#settings-element) to `settingsPage`
 
 
-## Settings Element (Abstract)
+## <a name="settings-element">Settings Element (Abstract)</a>
 All setting elements are classes
 which inherit from `::MSU.Class.SettingsElement`.
 Custom elements *must* inherit from `SettingsElement`
@@ -142,7 +142,7 @@ function addFlags( ... )
 `("NewCampaign", "NewCampaignOnly")`
 
 
-## Abstract Setting (extends [Settings Element](#settings-element)) (Abstract TODO LINK)
+## <a name="abstract-setting">Abstract Setting (extends [Settings Element](#settings-element)) (Abstract TODO LINK)</a>
 Should not be initialized directly;
 used as a parents for other settings.
 All custom Settings should inherit from AbstractSetting.
@@ -236,8 +236,7 @@ function getLockReason()
 ```
 Returns the lock reason passed when calling `lock()`.
 
-
-## Boolean Setting (extends [Abstract Setting](#abstract-setting))
+## <a name="boolean-setting">Boolean Setting (extends [Abstract Setting](#abstract-setting))</a>
 A simple checkbox style setting
 
 ### Constructor
@@ -249,7 +248,7 @@ local myBooleanSetting = ::MSU.Class.BooleanSetting( _id, _value, _name = null )
 ```
 
 
-## Range Setting (extends [Abstract Setting](#abstract-setting))
+## <a name="range-setting">Range Setting (extends [Abstract Setting](#abstract-setting))</a>
 A slider with a min and maximum value and allows for user values
 in defined step increments.
 
@@ -266,7 +265,7 @@ local myRangeSetting = ::MSU.Class.RangeSetting( _id, _value, _min, _max, _step,
 `_step` is the increment size for changes to the setting.
 
 
-## Enum Setting (extends [Abstract Setting](#abstract-setting))
+## <a name="enum-setting">Enum Setting (extends [Abstract Setting](#abstract-setting))</a>
 A button which allows cycling between a selection of values.
 
 ### Constructor
@@ -280,7 +279,7 @@ local myEnumSetting = ::MSU.Class.EnumSetting( _id, _value, _array, _name = null
 for the setting.
 
 
-## String Setting (extends [Abstract Setting](#abstract-setting))
+## <a name="string-setting">String Setting (extends [Abstract Setting](#abstract-setting))</a>
 A text box accepting any user input string.
 
 ### Constructor
@@ -291,7 +290,7 @@ local myStringSetting = ::MSU.Class.StringSetting( _id, _value, _name = null )
 ```
 
 
-## Keybind Setting (extends [String Setting](#string-setting))
+## <a name="keybind-setting">Keybind Setting (extends [String Setting](#string-setting))</a>
 An advanced setting mostly used by the Keybinds System [TODO LINK].
 Accepts user input by accepting pressed keys.
 
@@ -316,7 +315,7 @@ where 'Type' is replaced with the `Type` member of the new class.
 It is recommended to look at the already present implementations as a guide.
 
 
-## Settings Divider (extends [Settings Element](#settings-element))
+## <a name="settings-divider">Settings Divider (extends [Settings Element](#settings-element))</a>
 A horizontal line separating Mod Settings inside of a settings page,
 allows an optional title.
 
