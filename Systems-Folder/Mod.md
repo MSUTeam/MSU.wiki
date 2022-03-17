@@ -1,4 +1,4 @@
-The mod object is how a mod interacts with MSU systems.
+The mod object is how a mod interacts with MSU [systems](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/Systems).
 Each Battle Brothers mod using MSU should have a mod object.
 We recommend storing a mod object in something like`::YourNamespace.Mod`,
 for example MSU stores its mod object in `::MSU.Mod`.
@@ -10,10 +10,10 @@ for example MSU stores its mod object in `::MSU.Mod`.
 // _name defaults to _id
 ```
 `_version` is a [Semantic Version](https://semver.org/), eg `1.0.0`.
-the mod will handle any semantic version according to specification.
-`_id` is the same ID you used to register your mod with mod_hooks using
-`::mods_registerMod`
-`_name` is how your mod will be identified to users within MSU systems
+The mod will handle any semantic version according to specification.
+`_id` is the same ID used to register the mod with [mod_hooks](https://www.nexusmods.com/battlebrothers/mods/42) using
+`::mods_registerMod`.
+`_name` is how the mod will be identified to users within MSU systems
 like ModSettings.
 
 
@@ -22,7 +22,7 @@ like ModSettings.
 <Mod>.register( _system, ... )
 // _system is a MSU system instance
 ```
-`_system` could be any one of the currrent MSU systems,
+`_system` could be any one of the MSU systems,
 for example `::MSU.System.ModSettings`
 which wouldn't need any additional parameters.
 
