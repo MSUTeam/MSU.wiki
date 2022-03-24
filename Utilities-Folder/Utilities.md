@@ -11,12 +11,12 @@
 File path: `msu/utilities/array.nut`
 ### getRandom
 ```squirrel
-::MSU.Array.getRandom( _array, _start = 0, _end = null );
+::MSU.Array.rand( _array, _start = 0, _end = null );
 // _array is an array
-// _start and _end are integers
+// _start is the start index of the range, inclusive
+// _end is the end index of the range, exclusive
 ```
-TODO
-Needs a rewrite by Midas cuz he wrote this beauty
+Returns a random element from `_array` within the range specified by the optional parameters `_start` and `_end`. If `_start` is negative, then the range starts at `_array.len() + _start` inclusive. If `_end` is negative then the range ends at  `_array.len() + _end` exclusive.
 
 ### shuffle
 ```squirrel
@@ -30,17 +30,17 @@ Does not return the array as it is passed by reference.
 ```squirrel
 ::MSU.Array.sortDescending( _array, _member = null)
 // _array is an array
+// _member is a key if _array contains tables
 ```
-TODO
-Could we distinguish between functions and member properties for member?
+Sorts the `_array` in descending order in place. Does not return the array as it is passed by reference. If `_member` is not null then it assumes that `_array` contains tables and will sort them based on the value of `_member`. If the value of `_member` is a function then it must be a function with no arguments.
 
 ### sortAscending
 ```squirrel
-::MSU.Array.sortAscending( _array, _member)
+::MSU.Array.sortAscending( _array, _member = null )
 // _array is an array
+// _member is a key if _array contains tables
 ```
-TODO
-As above
+Sorts the `_array` in ascending order in place. Does not return the array as it is passed by reference. If `_member` is not null then it assumes that `_array` contains tables and will sort them based on the value of `_member`. If the value of `_member` is a function then it must be a function with no arguments.
 
 ## Exceptions
 File path: `msu/utilities/exceptions.nut`
@@ -49,41 +49,35 @@ MSU defines some exceptions to be thrown when appropriate,
 these are used widely within the MSU codebase
 to make it easier to debug issues in implementations.
 
-These are all keys in the table `::MSU.Exception.` TODO, change the codebase
-to make this true.
+These are all functions in the table `::MSU.Exception` and accept a single argument which is then converted to a string via `.tostring()` and printed in the exception's text.
 
-### `KeyNotFound`
+### `KeyNotFound( _key )`
 Thrown when attempting to access a value of a table/instance
 when the key doesn't exist.
 
-### `NotConnected`
+### `NotConnected( _screen = "" )`
 Thrown by a `ui_screen` if attempting to interact with a JSHandle
 that hasn't been initialized yet.
 Vanilla fails silently in these situations which can be undesirable
 when trying to debug a mod.
 
-### `AlreadyInState`
+### `AlreadyInState( _screen = "" )`
 Thrown by a `ui_screen` if attempting to show a screen that is already shown
 or hide a screen that is already hidden.
 Vanilla fails silently in these situations which can be undesirable
 when trying to debug a mod.
 
-### `InvalidType`
+### `InvalidValue( _string = "" )`
+Thrown when the type of a passed argument is correct but its value is unacceptable.
+
+### `InvalidType( _string = "" )`
 Thrown when the type of a passed argument doesn't match
 the type expected by the function.
 
-### `NotSemanticVersion`
-Thrown when the string version passed when creating a mod
-doesn't adhere to [Semantic Versioning guidelines](https://www.semver.org).
-
-### `DuplicateKey`
+### `DuplicateKey( _key )`
 Thrown when trying to add a value to a table at a key
 that already has a value assigned to it,
 and the table is designed to rely on a single assignment to a key.
-
-### `ModNotRegistered`
-TODO
-Not sure if we're gonna need this so
 
 ## Logging
 File path: `msu/utilities/log.nut`
@@ -153,7 +147,7 @@ File path: `msu/utilities/string.nut`
 ::MSU.String.capitalizeFirst( _string )
 // _string is a string
 ```
-Returns `_string` with the first character captilized.
+Returns `_string` with the first character capitalized.
 
 ### replace
 ```squirrel
@@ -195,7 +189,7 @@ File path: `msu/utilities/type_checkers.nut`
 ### requireXYZ
 ```squirrel
 ::MSU.requireXYZ( ... )
-// ... is any number of any variable
+// ... is any number of any variable type
 ```
 Does nothing if all passed arguments are of type XYZ,
 throws a `::MSU.Exception.InvalidType` if they are not.
@@ -216,9 +210,9 @@ throws a `::MSU.Exception.InvalidType` if they are not.
 
 ### requireOneOfType
 ```squirrel
-::MSU.requireOneOfType( _typeArray, ... )
+::MSU.requireOneFromTypes( _typeArray, ... )
 // _typeArray is an array
-// ... is any number of any variable
+// ... is any number of any variable type
 ```
 Does nothing if all variables passed in `...`
 are any one of the types in `_typeArray`.
@@ -233,5 +227,29 @@ File path: `msu/utilities/misc.nut`
 ::MSU.isNull( _object )
 // _obj is any data type
 ```
-Return true if `_object` is null or a weakref to a null object.
+Return true if `_object` is null or an instance of the Battle Brothers `WeakTableRef` class whose table is null.
 Returns false otherwise.
+
+### isIn
+```squirrel
+::MSU.isIn( _key, _object, _chain = false )
+// _key is any variable, but most likely a string
+// _object is a table, array, or class instance (especially an instance of WeakTableRef)
+// _chain is a Boolean
+```
+Returns true if `_key` is contained in `_object`. If `_chain` is true and `_object` is a table (or BB class e.g. `player`) it will look up the chain of inheritance and return if `_key` is contained in any parent. For instances of `WeakTableRef` it looks inside the table the instance stores a reference to. For arrays it returns `array.find(_key) != null`. Other than the extension to arrays, the behavior is otherwise identical to the squirrel `in` keyword.
+
+The primary use case of this function is when it is unknown whether an object is a BB class table or an instance of `WeakTableRef`. For example:
+```squirrel
+// if `_targetEntity` is an instance of `WeakTableRef` 
+// containing a reference to a BB "player" class
+::logInfo("getLevel" in _targetEntity) // prints false
+::logInfo("Level" in _targetEntity.m) // prints false
+::logInfo("Faces" in _targetEntity.m) // prints false
+
+::logInfo(::MSU.isIn("getLevel", _targetEntity)) // prints true
+::logInfo(::MSU.isIn("Level", _targetEntity.m)) // prints true
+::logInfo(::MSU.isIn("Faces", _targetEntity.m)) // prints false
+::logInfo(::MSU.isIn("Faces", _targetEntity.m, true)) // prints true because "Faces" exists in human.nut which player.nut inherits from
+```
+
