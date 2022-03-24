@@ -9,14 +9,14 @@
 
 ## Array
 File path: `msu/utilities/array.nut`
-### getRandom
+### rand
 ```squirrel
 ::MSU.Array.rand( _array, _start = 0, _end = null );
 // _array is an array
 // _start is the start index of the range, inclusive
 // _end is the end index of the range, exclusive
 ```
-Returns a random element from `_array` within the range specified by the optional parameters `_start` and `_end`. If `_start` is negative, then the range starts at `_array.len() + _start` inclusive. If `_end` is negative then the range ends at  `_array.len() + _end` exclusive.
+Returns a random element from `_array` within the range specified by the optional parameters `_start` and `_end`. If `_start` is negative, then the range starts at `_array.len() + _start` inclusive. If `_end` is null, then the range ends at `_array.len()` exclusive. If `_end` is negative then the range ends at  `_array.len() + _end` exclusive.
 
 ### shuffle
 ```squirrel
@@ -32,7 +32,7 @@ Does not return the array as it is passed by reference.
 // _array is an array
 // _member is a key if _array contains tables
 ```
-Sorts the `_array` in descending order in place. Does not return the array as it is passed by reference. If `_member` is not null then it assumes that `_array` contains tables and will sort them based on the value of `_member`. If the value of `_member` is a function then it must be a function with no arguments.
+Sorts the `_array` in descending order in place. Does not return the array as it is passed by reference. If `_member` is not null then it assumes that `_array` contains tables and will sort them based on the value of `_member`. If the value of `_member` is a function then sorts based on the return value of `_member()`, therefore, it must be a function with no arguments.
 
 ### sortAscending
 ```squirrel
@@ -40,7 +40,7 @@ Sorts the `_array` in descending order in place. Does not return the array as it
 // _array is an array
 // _member is a key if _array contains tables
 ```
-Sorts the `_array` in ascending order in place. Does not return the array as it is passed by reference. If `_member` is not null then it assumes that `_array` contains tables and will sort them based on the value of `_member`. If the value of `_member` is a function then it must be a function with no arguments.
+Sorts the `_array` in ascending order in place. Does not return the array as it is passed by reference. If `_member` is not null then it assumes that `_array` contains tables and will sort them based on the value of `_member`. If the value of `_member` is a function then sorts based on the return value of `_member()`, therefore, it must be a function with no arguments.
 
 ## Exceptions
 File path: `msu/utilities/exceptions.nut`
@@ -208,7 +208,7 @@ throws a `::MSU.Exception.InvalidType` if they are not.
 ::MSU.requireType( _type, ... ) // _type
 ```
 
-### requireOneOfType
+### requireOneFromTypes
 ```squirrel
 ::MSU.requireOneFromTypes( _typeArray, ... )
 // _typeArray is an array
