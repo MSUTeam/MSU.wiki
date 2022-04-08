@@ -6,6 +6,7 @@
 ## Description
 
 ## Added Functions
+#### MovementSpeedMult Functions:
 ```squirrel
 getPlayerPartyMovementSpeedMult()
 {
