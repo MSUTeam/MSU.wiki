@@ -175,23 +175,45 @@ getNotPlayerMovementSpeedMult()
 ```
 
 ## Hooked Functions
-MSU hooks the following functions to `party`:
-
-- `onSerialize( _out )`
-
-Sets flags `VanillaBaseMovementSpeed` and `BaseMovementSpeedMult`.
-
-- `onDeserialize( _out )`
-
-Calls `this.setVanillaBaseMovementSpeed(this.getFlags().get("VanillaBaseMovementSpeed"))` and `this.setBaseMovementSpeedMult(this.getFlags().get("BaseMovementSpeedMult"))`. Calls `resetBaseMovementSpeed` to reset `this.m.BaseMovementSpeed` back to 100.
+MSU hooks the following functions of `party`:
+```squirrel
+function onSerialize( _out )
+{
+    this.getFlags().set("VanillaBaseMovementSpeed", this.getVanillaBaseMovementSpeed());
+    this.getFlags().set("BaseMovementSpeedMult", this.getBaseMovementSpeedMult());
+    onSerialize(_out);
+}
+```
+```squirrel
+function onDeserialize( _in )
+{
+    onDeserialize(_in);
+    if (this.getFlags().has("VanillaBaseMovementSpeed"))
+    {
+    	this.setVanillaBaseMovementSpeed(this.getFlags().get("VanillaBaseMovementSpeed"));
+    }
+    if (this.getFlags().has("BaseMovementSpeedMult"))
+    {
+    	this.setBaseMovementSpeedMult(this.getFlags().get("BaseMovementSpeedMult"));
+    }
+    this.resetBaseMovementSpeed();
+}
+```
 
 ## Overwritten Functions
-MSU overwrites the following functions to `party`:
-- `getMovementSpeed( _update = false)`
-
-If `_update` is true, first calls `updateMovementSpeedMult`. 
-Now returns `getBaseMovementSpeed * getMovementSpeedMult`. 
+MSU overwrites the following functions of `party`:
+```squirrel
+function getMovementSpeed( _update = false )
+{
+    if (_update)
+    {
+        this.updateMovementSpeedMult();
+    }
+    local speed = this.getBaseMovementSpeed() * this.getMovementSpeedMult();
+    return speed;
+}
+```
+This makes sure that the movement speed is updated when required, such as when this function is called during `onUpdate`.
 
 - `onUpdate()`
-
 Now gets the speed of the party via calling `this.getMovementSpeed(true) * delta`, where `delta` is the result of `getTimeDelta()`. Thus, all the movement speed multiplier functions will be called to update to the correct movement speed of the party.
