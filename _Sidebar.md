@@ -20,11 +20,11 @@
     - World
         - [[Party]]
         - [[Player Party]]
-* [[Scenarios]]
+* Scenarios
     - [[Scenario Manager]]
     - [[Starting Scenario]]
     - [[Rangers Scenario]]
-* [[Retinue]]
+* Retinue
     - [[Scout]]
 * [[UI]]
 * [[Miscellaneous]]
