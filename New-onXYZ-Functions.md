@@ -12,10 +12,9 @@ MSU adds the following onXYZ functions to all skills. These functions are called
   * [onOtherActorDeath](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onOtherActorDeath)
 * [Tooltips](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#Tooltips)
   * [onQueryTooltip](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onQueryTooltip)
-  * [onGetHitFactors](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onGetHitFactors)
-* [Modifying preview costs](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#Modifying-preview-costs)
-  * [onAffordablePreview](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onAffordablePreview)
+  * [onGetHitFactors](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onGetHitFactors)  
 * [Other](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#Other)
+  * [onAffordablePreview](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onAffordablePreview)
   * [onAfterDamageReceived](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onAfterDamageReceived)
   * [onNewMorning](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onNewMorning)
   * [onUpdateLevel](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onUpdateLevel)
@@ -98,7 +97,7 @@ onGetHitFactors( _skill, _targetTile, _tooltip )
 ```
 This function is called for all skills the character has when the hit factors tooltip is displayed. This allows individual skills to modify and/or add entries to the hit factors tooltip before it is displayed to the user.
 
-## Modifying preview costs
+## Other
 ### onAffordablePreview
 ```squirrel
 onAffordablePreview( _skill, _movementTile )
@@ -107,7 +106,6 @@ onAffordablePreview( _skill, _movementTile )
 ```
 This allows skills to modify the preview costs of other skills. See [modifying preview costs]() for details (TODO).
 
-## Other
 ### onAfterDamageReceived
 ```squirrel
 onAfterDamageReceived()
