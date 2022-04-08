@@ -14,7 +14,7 @@
     - [[Base Values|Skill-Base-Values]]
     - [[Injuries]]
     - [[New onXYZ Functions|New-onXYZ-Functions]]
-* [[Entity]]
+* Entity
     - Tactical
         - [[Actor]]
     - World
@@ -22,6 +22,7 @@
         - [[Player Party]]
 * [[Scenarios]]
 * [[Retinue]]
+    - [[Scout]]
 * [[UI]]
 * [[Miscellaneous]]
 * [[Hooks template]]
