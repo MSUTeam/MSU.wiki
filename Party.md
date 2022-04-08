@@ -44,68 +44,67 @@ resetBaseMovementSpeedfunction()
 ```squirrel
 getBaseMovementSpeedMult()
 {
-return this.m.BaseMovementSpeedMult;
+    return this.m.BaseMovementSpeedMult;
 }
 ```
 ```squirrel
 setBaseMovementSpeedMult( _mult )
 {
-this.m.BaseMovementSpeedMult = _mult;
+    this.m.BaseMovementSpeedMult = _mult;
 }
 ```
 ```squirrel
 getMovementSpeedMult()
 {
-return this.m.MovementSpeedMult;
+    return this.m.MovementSpeedMult;
 }
 ```
 ```squirrel
 setMovementSpeedMult( _mult )
 {
-this.m.MovementSpeedMult = _mult;
+    this.m.MovementSpeedMult = _mult;
 }
 ```
 ```squirrel
 setMovementSpeed( _speed )
 {
-this.setBaseMovementSpeedMult(_speed / 100.0);
+    this.setBaseMovementSpeedMult(_speed / 100.0);
 }
 ```
 ```squirrel
 getFinalMovementSpeedMult()
 {
-::MSU.Mod.Debug.printLog("Checking Party: " + this.getName() + " Player Party: " + this.m.IsPlayer, "movement");
-local mult = 1.0;
-foreach (key, func in this.m.MovementSpeedMultFunctions)
-{
+    local mult = 1.0;
+    foreach (key, func in this.m.MovementSpeedMultFunctions)
+    {
 	local funcResult = func();
 	::MSU.Mod.Debug.printLog("Function " + key + " returned a mult of: " + funcResult + " , mult is now: " + mult * funcResult, "movement");
 	mult *= funcResult;
-}
-return mult;
+    }
+    return mult;
 }
 ```squirrel
 updateMovementSpeedMult()
 {
-this.setMovementSpeedMult(this.getFinalMovementSpeedMult());
+    this.setMovementSpeedMult(this.getFinalMovementSpeedMult());
 }
 ```
 ```squirrel
 getMovementSpeed( _update = false )
 {
-if (_update)
-{
+    if (_update)
+    {
 	this.updateMovementSpeedMult();
-}
-local speed = this.getBaseMovementSpeed() * this.getMovementSpeedMult();
-return speed;
+    }
+    local speed = this.getBaseMovementSpeed() * this.getMovementSpeedMult();
+    return speed;
 }
 ```
 ```squirrel
 getTimeDelta() 
 {
-local delta = ::Math.maxf(0.0, this.Time.getVirtualTimeF() - this.m.LastUpdateTime);
-return delta;
+    local delta = ::Math.maxf(0.0, this.Time.getVirtualTimeF() - this.m.LastUpdateTime);
+    return delta;
 }
 ```
 ## Hooked Functions
