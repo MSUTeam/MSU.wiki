@@ -46,12 +46,6 @@ resetBaseMovementSpeedfunction()
 }
 ```
 ```squirrel
-getBaseMovementSpeedMult()
-{
-    return this.m.BaseMovementSpeedMult;
-}
-```
-```squirrel
 setBaseMovementSpeedMult( _mult )
 {
     this.m.BaseMovementSpeedMult = _mult;
@@ -113,6 +107,12 @@ getTimeDelta()
 ```
 #### MovementSpeedMult Functions:
 These functions extract out some factor that was previously either fetched in `onUpdate` or hardcoded somewhere else in the code.
+```squirrel
+getBaseMovementSpeedMult()
+{
+    return this.m.BaseMovementSpeedMult;
+}
+```
 ```squirrel
 getSlowdownPerUnitMovementSpeedMult()
 {
