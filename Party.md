@@ -13,9 +13,9 @@ MSU adds a robust movement speed system for parties on the world map. This is ac
 ## Fields
 MSU adds the following new fields to `party`:
 - `VanillaBaseMovementSpeed`: Equal to `BaseMovementSpeed` and records the vanilla movement speed of a party.
-- `BaseMovementSpeedMult`: Equal to 1.0. This is changed based on the `MovementSpeedMult` of party templates derived from the spawnlists.
+- `BaseMovementSpeedMult`: Equal to 1.0. This is changed based on the `MovementSpeedMult` of party templates derived from the spawnlists, or otherwise provides a way to more permanently change the speed of a party. This value is serialized.
 - `MovementSpeedMult`: Equal to 1.0. This field will be changed by the [MovementSpeedMult functions](#movementspeedmult-functions)
-- `MovementSpeedFunctions`: An array of functions changing `MovementSpeedMult`
+- `MovementSpeedFunctions`: An array of [functions](#movementspeedmult-functions) changing `MovementSpeedMult`
 
 ## Added Functions
 MSU adds the following new functions to `party`:
