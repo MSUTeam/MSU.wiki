@@ -7,7 +7,6 @@
     - [[Keybinds]]
     - [[Mod Settings]]
     - [[Serialization]]
-* [[Skills]]
 * [[Items]]
     - [[Item Actions|Item-Actions]]
 * [[Skills]]
