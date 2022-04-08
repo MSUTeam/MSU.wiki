@@ -7,6 +7,7 @@
 
 ## Added Functions
 #### MovementSpeedMult Functions:
+This refers to the 105 movement speed that player parties have by default.
 ```squirrel
 getPlayerPartyMovementSpeedMult()
 {
