@@ -83,6 +83,7 @@ getFinalMovementSpeedMult()
     }
     return mult;
 }
+```
 ```squirrel
 updateMovementSpeedMult()
 {
