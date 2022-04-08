@@ -21,3 +21,4 @@
     - [[Scenarios]]
 * [[UI]]
 * [[Miscellaneous]]
+* [[Hooks template]]
