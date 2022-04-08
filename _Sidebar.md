@@ -18,6 +18,7 @@
 * [[Party]]
 * [[Player Party]]
 * [[Scenarios]]
+* [[Retinue]]
 * [[UI]]
 * [[Miscellaneous]]
 * [[Hooks template]]
