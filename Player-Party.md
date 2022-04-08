@@ -72,7 +72,6 @@ getRetinueMovementSpeedMult()
     return mult;
 }
 ```
-```
 ## Hooked Functions
 #### create()
 - Calls `resetBaseMovementSpeed()` to set the `this.m.BaseMovementSpeed` to 100.. Calls `setVanillaBaseMovementSpeed(105)` to record the vanilla player party base movement speed of 105.
