@@ -14,9 +14,12 @@
     - [[Base Values|Skill-Base-Values]]
     - [[Injuries]]
     - [[New onXYZ Functions|New-onXYZ-Functions]]
-* [[Actor]]
-* [[Party]]
-* [[Player Party]]
+* [[Entity]]
+    - Tactical
+        - [[Actor]]
+    - World
+        - [[Party]]
+        - [[Player Party]]
 * [[Scenarios]]
 * [[Retinue]]
 * [[UI]]
