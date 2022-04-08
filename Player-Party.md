@@ -4,6 +4,7 @@
     * [MovementSpeedMult Functions](#movementspeedmult-functions)
 
 ## Description
+A number of functions were added that allow modders to modify the movement speed of a party based on some property of the player, such as items or retinue.
 
 ## Added Functions
 #### MovementSpeedMult Functions:
@@ -71,11 +72,6 @@ getRetinueMovementSpeedMult()
     return mult;
 }
 ```
-```squirrel
-getTerrainTypeSpeedMult()
-{
-    return ::World.Assets.getTerrainTypeSpeedMult(this.getTile().Type);
-}
 ```
 ## Hooked Functions
 #### create()
