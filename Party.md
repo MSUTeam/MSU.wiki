@@ -1,6 +1,8 @@
 * [Description](#description)
 * [Fields](#fields)
 * [Added Functions](#added-functions)
+    * [Utility Functions](#utility-functions)
+    * [MovementSpeedMult Functions](#movementspeedmult-functions)
 * [Hooked Functions](#hooked-functions)
 * [Overwritten Functions](#overwritten-functions)
 
