@@ -1,13 +1,13 @@
 # New functions
-## onAfterUpdateProperties
+### onAfterUpdateProperties
 ```squirrel
 onAfterUpdateProperties( _properties )
 ```
 Is called during update of the actor's skill container when the `onAfterUpdate` functions for skills are run. Similar to the `onUpdateProperties` function of items, this function is called via the `generic_item` skill that each item adds to the actor when that item is equipped. Hence, the `SkillOrder` of this function being called is `this.Const.SkillOrder.Item`.
 
-## getSkills
+### getSkills
 ```squirrel
-getSkills()
+<item>.getSkills()
 ```
 Returns an array which contains the skills of this item that have been added to an actor after equipping the item.
 
