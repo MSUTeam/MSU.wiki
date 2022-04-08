@@ -112,6 +112,67 @@ getTimeDelta()
 }
 ```
 #### MovementSpeedMult Functions:
+These functions extract out some factor that was previously either fetched in `onUpdate` or hardcoded somewhere else in the code.
+```squirrel
+getSlowdownPerUnitMovementSpeedMult()
+{
+    return (1.0 - ::Math.minf(0.5, this.m.Troops.len() * ::Const.World.MovementSettings.SlowDownPartyPerTroop));
+}
+```
+```squirrel
+getGlobalMovementSpeedMult()
+{
+    return ::Const.World.MovementSettings.GlobalMult;
+}
+```
+```squirrel
+getRoadMovementSpeedMult()
+{
+    if (this.isIgnoringCollision())
+    {
+	    return 1.0;
+    }
+    local myTile = this.getTile();
+    if (myTile.HasRoad)
+    {
+	    return ::Math.maxf(::Const.World.TerrainTypeSpeedMult[myTile.Type] * ::Const.World.MovementSettings.RoadMult, 1.0);
+    }
+    else
+    {
+	    return ::Const.World.TerrainTypeSpeedMult[myTile.Type];
+    }
+   }
+```
+```squirrel
+getNightTimeMovementSpeedMult()
+{
+    if (!this.m.IsSlowerAtNight || ::World.isDaytime())
+    {
+    	return 1.0;
+    }
+    return ::Const.World.MovementSettings.NighttimeMult;
+}
+```
+```squirrel
+getRiverMovementSpeedMult()
+{
+    if (!this.getTile().HasRiver)
+    {
+    	return 1.0;
+    }
+    return ::Const.World.MovementSettings.RiverMult;
+}
+```
+```squirrel
+getNotPlayerMovementSpeedMult()
+{
+    if (this.m.IsPlayer)
+    {
+    	return 1.0;
+    }
+    return this.m.IsPlayer ? 1.0 :  ::Const.World.MovementSettings.NotPlayerMult;
+}
+```
 
 ## Hooked Functions
 MSU hooks the following functions to `party`:
