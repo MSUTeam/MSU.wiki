@@ -96,7 +96,7 @@ Multiple changes to the same skill can be scheduled by using the function multip
 // _field is a string which is a key in the skill's m table
 // _change can be a string, boolean or integer depending on the type of the field's value
 // _set is a boolean
-
+```
 If `_set` is `true`, sets the value of `_field` to `_change` and if `false` and if `_field` points to an integer or string value, adds `_change` to the value of `_field`.
 
 #### Example:
