@@ -9,6 +9,7 @@
 
 ## Description
 MSU adds a robust movement speed system for parties on the world map. This is accomplished via new fields, new functions as well as some modified vanilla functions. The goal is to make party movement speed more modular, at it is buried in big function calls and hardcoded values in vanilla.
+The hooked file is `scripts/entity/world/party.nut`.
 
 ## Fields
 MSU adds the following new fields to `party`:
