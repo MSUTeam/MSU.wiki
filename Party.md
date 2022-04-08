@@ -16,7 +16,7 @@ MSU adds the following new fields to `party`:
 #### `VanillaBaseMovementSpeed`
 - Equal to `BaseMovementSpeed` and records the vanilla movement speed of a party.
 
-#### `BaseMovementSpeedMult`
+#### BaseMovementSpeedMult
 - Equal to 1.0. This is changed based on the `MovementSpeedMult` of party templates derived from the spawnlists, or otherwise provides a way to more permanently change the speed of a party. This value is serialized.
 
 #### `MovementSpeedMult`
