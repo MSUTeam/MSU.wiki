@@ -19,7 +19,7 @@ MSU adds the following new fields to `party`:
 - Equal to 1.0. This is changed based on the `MovementSpeedMult` of party templates derived from the spawnlists, or otherwise provides a way to more permanently change the speed of a party. This value is serialized.
 #### MovementSpeedMult
 - Equal to 1.0. This field will be changed by the [MovementSpeedMult functions](#movementspeedmult-functions)
-#### [MovementSpeedFunctions](#movementspeedmultfunctions-array)
+#### MovementSpeedFunctions(#movementspeedmultfunctions-array)
 - An array of [functions](#movementspeedmult-functions) changing `MovementSpeedMult`
 
 ## Added Functions
