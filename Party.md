@@ -17,9 +17,12 @@ MSU adds the following new fields to `party`:
 
 ## Added Functions
 MSU adds the following new functions to `party`:
-- `getVanillaBaseMovementSpeed`:
-
-Returns `VanillaBaseMovementSpeed`.
+```squirrel
+getVanillaBaseMovementSpeed()
+{
+    return this.m.VanillaBaseMovementSpeed;
+}
+```
 
 - `setVanillaBaseMovementSpeed`:
 
