@@ -13,7 +13,7 @@ onNewDay()
 {
 }
 ```
-
+This is called during `update()` of `entity_manager` ADD LINK
 ```squirrel
 onNewMorning()
 {
