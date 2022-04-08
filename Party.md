@@ -78,7 +78,6 @@ getFinalMovementSpeedMult()
     foreach (key, func in this.m.MovementSpeedMultFunctions)
     {
 	local funcResult = func();
-	::MSU.Mod.Debug.printLog("Function " + key + " returned a mult of: " + funcResult + " , mult is now: " + mult * funcResult, "movement");
 	mult *= funcResult;
     }
     return mult;
