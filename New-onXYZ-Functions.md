@@ -18,6 +18,7 @@ MSU adds the following onXYZ functions to all skills. These functions are called
   * [onAfterDamageReceived](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onAfterDamageReceived)
   * [onNewMorning](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onNewMorning)
   * [onUpdateLevel](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onUpdateLevel)
+  * [onEnterSettlement](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onEnterSettlement)
 
 ### Skill execution
 ```squirrel
@@ -115,3 +116,9 @@ onUpdateLevel()
 ```
 This function is called when the player character levels up.
 
+#### onEnterSettlement
+```squirrel
+onEnterSettlement( _settlement )
+// _settlement is the settlement being entered
+```
+This function is called when the player party enters a settlement.
