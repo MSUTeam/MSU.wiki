@@ -20,7 +20,7 @@ The function returns either `null` or an `integer`. If it returns null, this mea
 This function can be defined in a skill, and programmed to suit the needs and effects of that skill.
 
 ### Changing parameters in a skill after an item action
-`onPayForItemActionCost( _skill, _items )`
+`onPayForItemAction( _skill, _items )`
 
 `_skill` is the skill chosen for determining the Action Point cost of the item action. `_items` is an array containing the items involved in the item action.
 
@@ -28,7 +28,7 @@ This function is called on all skills after an item action.
 
 ### Example
 Using this new system, Quick Hands is now implemented as follows:
-```
+```squirrel
 this.m.IsSpent = false;
 this.m.ItemActionOrder = this.Const.ItemActionOrder.Any;
 
@@ -51,7 +51,7 @@ function onTurnStart()
 }
 ```
 Similarly, if a skill was designed to only allow 0 Action Point cost swapping between two one-handed items, the `getItemActionCost` function could be coded as follows:
-```
+```squirrel
 function getItemActionCost( _items )
 {
     local count = 0;
