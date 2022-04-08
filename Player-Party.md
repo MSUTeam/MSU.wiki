@@ -79,5 +79,5 @@ getTerrainTypeSpeedMult()
 ## Hooked Functions
 #### create()
 - Calls `resetBaseMovementSpeed()` to set the `this.m.BaseMovementSpeed` to 100.. Calls `setVanillaBaseMovementSpeed(105)` to record the vanilla player party base movement speed of 105.
-- Pushes the [MovementSpeedMult functions](#movementspeedmult-functions) to the [this.m.MovementSpeedMultFunctions](Party|#MovementSpeedMultFunctions) array.
+- Pushes the [MovementSpeedMult functions](#movementspeedmult-functions) to the [this.m.MovementSpeedMultFunctions](Party|#MovementSpeedFunctions) array.
 
