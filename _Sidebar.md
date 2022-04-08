@@ -11,6 +11,7 @@
 * [[Items]]
     - [[Item Actions|Item-Actions]]
 * [[Skills]]
+    - [[Base Values|Skill-Base-Values]]
     - [[Injuries]]
     - [[New onXYZ Functions|New-onXYZ-Functions]]
 * [[Weapons]]
