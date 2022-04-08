@@ -19,6 +19,8 @@ MSU adds the following new fields to `party`:
 
 ## Added Functions
 MSU adds the following new functions to `party`:
+
+# Utility Functions:
 ```squirrel
 getVanillaBaseMovementSpeed()
 {
@@ -109,6 +111,8 @@ getTimeDelta()
     return delta;
 }
 ```
+# MovementSpeedMult Functions:
+
 ## Hooked Functions
 MSU hooks the following functions to `party`:
 
