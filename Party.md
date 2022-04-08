@@ -23,55 +23,91 @@ getVanillaBaseMovementSpeed()
     return this.m.VanillaBaseMovementSpeed;
 }
 ```
-
-- `setVanillaBaseMovementSpeed`:
-
-Sets `this.m.VanillaBaseMovementSpeed`.
-
-- `setBaseMovementSpeed ( _speed )`
-
-Sets `this.m.BaseMovementSpeed` to `_speed`.
-
-- `resetBaseMovementSpeed()`
-
-Sets `this.m.BaseMovementSpeed` to `100`.
-
-- `getBaseMovementSpeedMult()`
-
-Returns `this.m.BaseMovementSpeedMult`.
-
-- `setBaseMovementSpeedMult( _mult )`
-
-Sets `this.m.BaseMovementSpeedMult` to `_mult`.
-
-- `getMovementSpeedMult()`
-
-Returns `this.m.MovementSpeedMult`.
-
-- `setMovementSpeedMult( _mult )`
-
-Sets `this.m.MovementSpeedMult` to `_mult`.
-
-- `setMovementSpeed( _speed )`
-
-Calls `this.setBaseMovementSpeedMult` with `_speed/100`.
-
-- `getFinalMovementSpeedMult()`
-
-Calls all the functions in the `this.m.MovementSpeedFunctions` array and multiplies the returned values together. Then returns this resulting multiplier.
-
-- `updateMovementSpeedMult()`
-
-Sets `this.m.MovementSpeedMult` to the return value of `getFinalMovementSpeedMult()` by calling `setMovementSpeedMult`. Intended to be called after any movement speed factors might have changed.
-
-- `getSlowdownPerUnitMovementSpeedMult`, `getGlobalMovementSpeedMult`, `getRoadMovementSpeedMult`, `getNightTimeMovementSpeedMult`, `getRiverMovementSpeedMult`, `getNotPlayerMovementSpeedMult`:
-
-These functions individually extract factors out of `onUpdate`.
-
-- `getTimeDelta`
-
-Calculates and returns the time delta since `this.m.LastUpdateTime`.
-
+```squirrel
+setVanillaBaseMovementSpeed( _speed )
+{
+    this.m.VanillaBaseMovementSpeed = _speed;
+}
+```
+```squirrel
+setBaseMovementSpeed ( _speed )
+{
+    this.m.BaseMovementSpeed = _speed;
+}
+```
+```squirrel
+resetBaseMovementSpeedfunction()
+{
+    this.setBaseMovementSpeed(100);
+}
+```
+```squirrel
+getBaseMovementSpeedMult()
+{
+return this.m.BaseMovementSpeedMult;
+}
+```
+```squirrel
+setBaseMovementSpeedMult( _mult )
+{
+this.m.BaseMovementSpeedMult = _mult;
+}
+```
+```squirrel
+getMovementSpeedMult()
+{
+return this.m.MovementSpeedMult;
+}
+```
+```squirrel
+setMovementSpeedMult( _mult )
+{
+this.m.MovementSpeedMult = _mult;
+}
+```
+```squirrel
+setMovementSpeed( _speed )
+{
+this.setBaseMovementSpeedMult(_speed / 100.0);
+}
+```
+```squirrel
+getFinalMovementSpeedMult()
+{
+::MSU.Mod.Debug.printLog("Checking Party: " + this.getName() + " Player Party: " + this.m.IsPlayer, "movement");
+local mult = 1.0;
+foreach (key, func in this.m.MovementSpeedMultFunctions)
+{
+	local funcResult = func();
+	::MSU.Mod.Debug.printLog("Function " + key + " returned a mult of: " + funcResult + " , mult is now: " + mult * funcResult, "movement");
+	mult *= funcResult;
+}
+return mult;
+}
+```squirrel
+updateMovementSpeedMult()
+{
+this.setMovementSpeedMult(this.getFinalMovementSpeedMult());
+}
+```
+```squirrel
+getMovementSpeed( _update = false )
+{
+if (_update)
+{
+	this.updateMovementSpeedMult();
+}
+local speed = this.getBaseMovementSpeed() * this.getMovementSpeedMult();
+return speed;
+}
+```
+```squirrel
+getTimeDelta() 
+{
+local delta = ::Math.maxf(0.0, this.Time.getVirtualTimeF() - this.m.LastUpdateTime);
+return delta;
+}
+```
 ## Hooked Functions
 MSU hooks the following functions to `party`:
 
