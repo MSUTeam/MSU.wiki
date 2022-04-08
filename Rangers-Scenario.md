@@ -25,6 +25,3 @@ MSU hooks the following functions of `abc`:
 #### `onInit`
 - Calls [setVanillaBaseMovementSpeed](Party#Utility-Functions) to record the vanilla base movement speed with the rangers scenario of 111.
 - Then calls [resetBaseMovementSpeed](Party#Utility-Functions) to reset the movement speed back to 100.
-
-## Overwritten Functions
-MSU overwrites the following functions of `abc`:
