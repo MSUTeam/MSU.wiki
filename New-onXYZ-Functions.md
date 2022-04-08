@@ -13,6 +13,8 @@ MSU adds the following onXYZ functions to all skills. These functions are called
 * [Tooltips](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#Tooltips)
   * [onQueryTooltip](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onQueryTooltip)
   * [onGetHitFactors](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onGetHitFactors)
+* [Modifying preview costs](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#Modifying-preview-costs)
+  * [onAffordablePreview](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onAffordablePreview)
 * [Other](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#Other)
   * [onAfterDamageReceived](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onAfterDamageReceived)
   * [onNewMorning](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onNewMorning)
