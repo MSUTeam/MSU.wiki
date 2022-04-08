@@ -5,6 +5,7 @@
 * [Overwritten Functions](#overwritten-functions)
 
 ## Description
+The hooked file is `scripts/abc.nut`.
 
 ## Fields
 
