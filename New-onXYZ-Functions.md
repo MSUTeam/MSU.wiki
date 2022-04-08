@@ -20,7 +20,7 @@ MSU adds the following onXYZ functions to all skills. These functions are called
   * [onUpdateLevel](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onUpdateLevel)
   * [onEnterSettlement](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/New-onXYZ-Functions#onEnterSettlement)
 
-# Skill execution
+## Skill execution
 ```squirrel
 onBeforeAnySkillExecuted( _skill, _targetTile, _targetEntity, _forFree )
 onAnySkillExecuted( _skill, _targetTile, _targetEntity, _forFree )
