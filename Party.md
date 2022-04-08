@@ -13,15 +13,13 @@ The hooked file is `scripts/entity/world/party.nut`.
 
 ## Fields
 MSU adds the following new fields to `party`:
-#### `VanillaBaseMovementSpeed`
+#### VanillaBaseMovementSpeed
 - Equal to `BaseMovementSpeed` and records the vanilla movement speed of a party.
-
 #### BaseMovementSpeedMult
 - Equal to 1.0. This is changed based on the `MovementSpeedMult` of party templates derived from the spawnlists, or otherwise provides a way to more permanently change the speed of a party. This value is serialized.
-
-#### `MovementSpeedMult`
+#### MovementSpeedMult
 - Equal to 1.0. This field will be changed by the [MovementSpeedMult functions](#movementspeedmult-functions)
-#### `MovementSpeedFunctions`
+#### MovementSpeedFunctions [ how to add link so that other pages can refer to this? ]
 - An array of [functions](#movementspeedmult-functions) changing `MovementSpeedMult`
 
 ## Added Functions
