@@ -13,7 +13,10 @@ In vanilla, the `BaseMovementSpeed` is directly changed to hardcoded values. For
 
 The 'base' multiplier of AI parties that is defined in spawnlists is set in the new `this.m.BaseMovementSpeedMult` variable. You can tune this to make certain parties inherently faster or slower. This value is serialized.
 
-You can add new functions to the `this.m.MovementSpeedMultFunctions` table. The function must return a multiplier, such as `1.1` for a 10% increase. Set it in the table, such as `this.m.MovementSpeedMultFunctions.MyMultiplier <- this.MyMultiplierFunction`. It will be automatically called when `onUpdate` calculates the final movement speed, via `this.getMovementSpeed(true)`, which calls `this.updateMovementSpeedMult()`, which in turn updates the multiplier via `this.getFinalMovementSpeedMult()`.
+You can add new functions to the `this.m.MovementSpeedMultFunctions` table. The function must return a multiplier, such as `1.1` for a 10% increase. Set it in the table, such as:
+ `this.m.MovementSpeedMultFunctions.MyMultiplier <- this.MyMultiplierFunction`. 
+
+It will be automatically called when `onUpdate` calculates the final movement speed, via `this.getMovementSpeed(true)`, which calls `this.updateMovementSpeedMult()`, which in turn updates the multiplier via `this.getFinalMovementSpeedMult()`.
 
 The `player_party` hook adds some convenience functions to this effect. It will check for functions called `getMovementSpeedMult` in the following entities:
  - brothers / player roster entitites
