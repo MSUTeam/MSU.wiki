@@ -15,7 +15,10 @@
     - [[Injuries]]
     - [[New onXYZ Functions|New-onXYZ-Functions]]
 * [[Party Speed]]
-* Hooks
+* [[UI]]
+* [[Miscellaneous]]
+* [[Hooks]]
+    * [[Hooks template]]
     * entity
         - tactical
             - [[actor]]
@@ -30,6 +33,5 @@
     * retinue
         - followers
             - [[scout_follower]]
-* [[UI]]
-* [[Miscellaneous]]
-* [[Hooks template]]
+
+
