@@ -9,11 +9,11 @@
 ## Description
 MSU adds a robust movement speed system for parties on the world map. This is accomplished via new fields, new functions as well as some modified vanilla functions. The goal is to make party movement speed more modular, at it is buried in big function calls and hardcoded values in vanilla.
 
-Instead of directly modifying the base movement speed like in vanilla, where for example the Ranger start changes MovementSpeed to 111, MSU applies multipliers to the base movement speed of 100. The main multiplier is `this.m.MovementSpeedMult`. This is multiplied by a number of functions that are called via the `this.m.MovementSpeedMultFunctions` table. All the vanilla factors have been extracted from `onUpdate` of party.nut, such as `getNightTimeMovementSpeedMult`. 
+In vanilla, the `BaseMovementSpeed` is directly changed to hardcoded values. For example, the Ranger start changes `BaseMovementSpeed` to 111. MSU instead keeps `BaseMovementSpeed` at 100, and instead applies multipliers to it. The main multiplier is `this.m.MovementSpeedMult`. This is multiplied by a number of functions that are called via the `this.m.MovementSpeedMultFunctions` table. All the vanilla factors have been extracted from `onUpdate` of party.nut, such as `getNightTimeMovementSpeedMult`. 
 
 The 'base' multiplier of AI parties that is defined in spawnlists is set in the new `this.m.BaseMovementSpeedMult` variable. You can tune this to make certain parties inherently faster or slower. This value is serialized.
 
-You can add new functions to the `this.m.MovementSpeedMultFunctions` table. Add a new function which returns a multiplier to party or a child, and set it in the table. It will be automatically called when `onUpdate` calculates the final movement speed.
+You can add new functions to the `this.m.MovementSpeedMultFunctions` table. Add a new function which returns a multiplier to party or a child, and set it in the table. It will be automatically called when `onUpdate` calculates the final movement speed, via `this.getMovementSpeed(true)`, which calls `this.updateMovementSpeedMult()`, which in turn updates the multiplier via `this.getFinalMovementSpeedMult()`.
 
 The `player_party` hook adds some convenience functions to this effect. It will check for functions called `getMovementSpeedMult` in the following entities:
  - brothers / player roster entitites
