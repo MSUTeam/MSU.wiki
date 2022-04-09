@@ -16,19 +16,20 @@
     - [[New onXYZ Functions|New-onXYZ-Functions]]
 * [[Party Speed]]
 * Hooks
-    * Entity
-        - Tactical
-            - [[Actor]]
-        - World
-            - [[Party]]
-            - [[Player Party]]
-    * Scenarios
-        - [[Scenario Manager]]
-        - World
-            - [[Starting Scenario]]
-            - [[Rangers Scenario]]
-* Retinue
-    - [[Scout]]
+    * entity
+        - tactical
+            - [[actor]]
+        - world
+            - [[party]]
+            - [[player_party]]
+    * scenarios
+        - [[scenario_manager]]
+        - world
+            - [[starting_scenario]]
+            - [[rangers_scenario]]
+    * retinue
+        - followers
+            - [[scout_follower]]
 * [[UI]]
 * [[Miscellaneous]]
 * [[Hooks template]]
