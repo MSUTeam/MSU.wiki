@@ -15,16 +15,18 @@
     - [[Injuries]]
     - [[New onXYZ Functions|New-onXYZ-Functions]]
 * [[Party Speed]]
-* Entity
-    - Tactical
-        - [[Actor]]
-    - World
-        - [[Party]]
-        - [[Player Party]]
-* Scenarios
-    - [[Scenario Manager]]
-    - [[Starting Scenario]]
-    - [[Rangers Scenario]]
+* Hooks
+    * Entity
+        - Tactical
+            - [[Actor]]
+        - World
+            - [[Party]]
+            - [[Player Party]]
+    * Scenarios
+        - [[Scenario Manager]]
+        - World
+            - [[Starting Scenario]]
+            - [[Rangers Scenario]]
 * Retinue
     - [[Scout]]
 * [[UI]]
