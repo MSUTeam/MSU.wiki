@@ -1,0 +1,35 @@
+* [Description](#description)
+* [How to use](#fields)
+* [Added Functions](#added-functions)
+    * [Utility Functions](#utility-functions)
+    * [MovementSpeedMult Functions](#movementspeedmult-functions)
+* [Hooked Functions](#hooked-functions)
+* [Overwritten Functions](#overwritten-functions)
+
+## Description
+MSU adds a robust movement speed system for parties on the world map. This is accomplished via new fields, new functions as well as some modified vanilla functions. The goal is to make party movement speed more modular, at it is buried in big function calls and hardcoded values in vanilla.
+
+Instead of directly modifying the base movement speed like in vanilla, where for example the Ranger start changes MovementSpeed to 111, MSU applies multipliers to the base movement speed of 100. The main multiplier is `this.m.MovementSpeedMult`. This is multiplied by a number of functions that are called via the `this.m.MovementSpeedMultFunctions` table. All the vanilla factors have been extracted from `onUpdate` of party.nut, such as `getNightTimeMovementSpeedMult`. 
+
+The 'base' multiplier of AI parties that is defined in spawnlists is set in the new `this.m.BaseMovementSpeedMult` variable. You can tune this to make certain parties inherently faster or slower. This value is serialized.
+
+You can add new functions to the `this.m.MovementSpeedMultFunctions` table. Add a new function which returns a multiplier to party or a child, and set it in the table. It will be automatically called when `onUpdate` calculates the final movement speed.
+
+The `player_party` hook adds some convenience functions to this effect. It will check for functions called `getMovementSpeedMult` in the following entities:
+ - brothers / player roster entitites
+ - stash items
+ - origin
+ - retinue
+For performance reasons, dummy functions were not added to the classes. To add a new multiplier to one of these entities, simply add the function to it. This is demonstrated in the conversion of the scout follower to the new system:
+
+```squirrel
+::mods_hookExactClass("retinue/followers/scout_follower", function(o) {
+    o.getMovementSpeedMult <- function()
+    {
+        return ::World.Assets.getTerrainTypeSpeedMult(this.World.State.getPlayer().getTile().Type);
+    }
+})
+```
+
+Should you need the vanilla movement speed, it is recorded in the `this.m.VanillaBaseMovementSpeed` field. This value is serialized.
+
