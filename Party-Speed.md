@@ -20,6 +20,7 @@ The `player_party` hook adds some convenience functions to this effect. It will 
  - stash items
  - origin
  - retinue
+
 For performance reasons, dummy functions were not added to the classes. To add a new multiplier to one of these entities, simply add the function to it. This is demonstrated in the conversion of the scout follower to the new system:
 
 ```squirrel
