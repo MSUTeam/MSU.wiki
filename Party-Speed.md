@@ -21,7 +21,7 @@ this.MyMultiplierFunction <- function()
 }
 this.m.MovementSpeedMultFunctions.MyMultiplier <- this.MyMultiplierFunction;
 ```
-It will be automatically called when `onUpdate` calculates the final movement speed, via `this.getMovementSpeed(true)`, which calls `this.updateMovementSpeedMult()`, which in turn updates the multiplier via `this.getFinalMovementSpeedMult()`.
+It will be automatically called when `onUpdate` calculates the final movement speed, via `this.getMovementSpeed(true)`, which calls `this.updateMovementSpeedMult()`, which in turn updates the multiplier via `this.getFinalMovementSpeedMult()`. Calling `this.getMovementSpeed()` without the `true` parameter does not update the multiplier.
 
 The `player_party` hook adds some convenience functions to this effect. It will check for functions called `getMovementSpeedMult` in the following entities:
  - brothers / player roster entitites
