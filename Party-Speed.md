@@ -1,16 +1,12 @@
 * [Description](#description)
-* [How to use](#fields)
-* [Added Functions](#added-functions)
-    * [Utility Functions](#utility-functions)
-    * [MovementSpeedMult Functions](#movementspeedmult-functions)
-* [Hooked Functions](#hooked-functions)
-* [Overwritten Functions](#overwritten-functions)
+* [How to use](#how-to-use)
 
 ## Description
 MSU adds a robust movement speed system for parties on the world map. This is accomplished via new fields, new functions as well as some modified vanilla functions. The goal is to make party movement speed more modular, at it is buried in big function calls and hardcoded values in vanilla.
 
 In vanilla, the `BaseMovementSpeed` is directly changed to hardcoded values. For example, the Ranger start changes `BaseMovementSpeed` to 111. MSU instead keeps `BaseMovementSpeed` at 100, and instead applies multipliers to it. The main multiplier is `this.m.MovementSpeedMult`. This is multiplied by a number of functions that are called via the `this.m.MovementSpeedMultFunctions` table. All the vanilla factors have been extracted from `onUpdate` of party.nut, such as `getNightTimeMovementSpeedMult`. 
 
+## How to use
 The 'base' multiplier of AI parties that is defined in spawnlists is set in the new `this.m.BaseMovementSpeedMult` variable. You can tune this to make certain parties inherently faster or slower. This value is serialized.
 
 You can add new functions to the `this.m.MovementSpeedMultFunctions` table. The function must return a multiplier, such as `1.1` for a 10% increase. Set it in the table, such as:
