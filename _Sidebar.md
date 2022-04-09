@@ -14,6 +14,7 @@
     - [[Base Values|Skill-Base-Values]]
     - [[Injuries]]
     - [[New onXYZ Functions|New-onXYZ-Functions]]
+* [[Party Speed]]
 * Entity
     - Tactical
         - [[Actor]]
