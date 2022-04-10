@@ -22,11 +22,11 @@ for specific areas of the mod.
 // _defaultFlagBool and _flagTableBool are booleans
 // _flagTable is a table of string : boolean entries
 ```
-`_defaultFlagBool` sets the value of the `default` flag
+`_defaultFlagBool` sets the value of the `default` flag\
 `_flagTable` is an optional table of `flagID` : `flagBool` pairs
 and must be of form `{ flag1 = false, flag2 = true ...}`,
 see this.MSU.System.Debug.MSUDebugFlags (TODO) for an example.
-If passed, sets these flags via [setFlags](#setflags).
+If passed, sets these flags via [setFlags](#setflags).\
 `_flagTableBool` is an optional boolean for [setFlags](setflags).
 
 ### Example
@@ -46,8 +46,8 @@ local MSUDebugFlags = {
 <Mod>.Debug.printLog( _printText, _flagID = null ) // printWarning/printError
 // _printText and _flag ID are strings
 ```
-Substitutes for `this.logInfo`, `this.logWarning` and `this.logError`
-Print the log as `_printText` if debugging is enabled.
+Substitutes for `this.logInfo`, `this.logWarning` and `this.logError`\
+Print the log as `_printText` if debugging is enabled.\
 `_flagID` specifies a flag of the mod,
 and is set to default if left empty.
 
@@ -65,7 +65,7 @@ Sets (and creates if necessary) the flag `_flag` to `_flagBool`
 // _flagTable is a table of string : boolean entries
 // _flagTableBool is a boolean
 ```
-Calls `setFlag(key, value)` on each entry in `_flagTable`.
+Calls `setFlag(key, value)` on each entry in `_flagTable`.\
 If `_flagTableBool` is not null, calls `setFlag(key, _flagTableBool)`
 on each entry instead.
 
@@ -73,7 +73,7 @@ on each entry instead.
 ```squirrel
 <Mod>.Debug.isEnabled( _flagID = "default" )
 ```
-Returns true if debugging is enabled for `_flagID`.
+Returns true if debugging is enabled for `_flagID`.\
 Returns false otherwise.
 
 ## Example

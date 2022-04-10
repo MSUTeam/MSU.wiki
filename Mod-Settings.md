@@ -114,7 +114,7 @@ Add a [Settings Element](#settings-element) to `settingsPage`
 All setting elements are classes
 which inherit from `::MSU.Class.SettingsElement`.
 Custom elements *must* inherit from `SettingsElement`
-or a descendant of it.
+its descendant.
 
 ### Set Description for Tooltip
 ```squirrel
@@ -153,7 +153,7 @@ local doNotUse = ::MSU.Class.AbstractSetting( _id, _value, _name = null );
 // _id and _name are strings
 // _name defaults to _id
 ```
-`_id` *must* be unique for all [Settings Elements](#settings-element) in a mod.
+`_id` *must* be unique for all [Settings Elements](#settings-element) in a mod.\
 `_value` sets the default value for the Setting.
 
 ### Get Value
@@ -214,7 +214,7 @@ either by the user or by code.
 function lock( _lockReason = "" )
 // _lockReason is a string
 ```
-Prevents the setting from being changed by the user or by other code.
+Prevents the setting from being changed by the user or by other code.\
 A `_lockReason` can be given which will show up in the tooltip.
 
 #### Unlock
@@ -227,7 +227,7 @@ Unlocks the setting
 ```squirrel
 function isLocked()
 ```
-Return true if setting is locked.
+Return true if setting is locked.\
 Returns false otherwise.
 
 #### getLockReason
@@ -259,9 +259,9 @@ local myRangeSetting = ::MSU.Class.RangeSetting( _id, _value, _min, _max, _step,
 // _value, _min, _max and _step are integers or floats
 // _name defaults to _id
 ```
-`_value` is the default value of the Range Setting.
-`_min` is the minimum user set value.
-`_max` is the maximum user set value.
+`_value` is the default value of the Range Setting.\
+`_min` is the minimum user set value.\
+`_max` is the maximum user set value.\
 `_step` is the increment size for changes to the setting.
 
 
