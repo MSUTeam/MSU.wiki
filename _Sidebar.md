@@ -7,6 +7,7 @@
     - [[Keybinds]]
     - [[Mod Settings]]
     - [[Serialization]]
+    - [[Persistent Data]]
 * [[Items]]
     - [[Item Actions|Item-Actions]]
     - [[Weapons]]
