@@ -18,20 +18,6 @@
 * [[UI]]
 * [[Miscellaneous]]
 * [[Hooks]]
-    * [[Hooks template]]
-    * entity
-        - tactical
-            - [[actor]]
-        - world
-            - [[party]]
-            - [[player_party]]
-    * scenarios
-        - [[scenario_manager]]
-        - world
-            - [[starting_scenario]]
-            - [[rangers_scenario]]
-    * retinue
-        - followers
-            - [[scout_follower]]
+
 
 
