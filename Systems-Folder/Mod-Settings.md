@@ -283,7 +283,7 @@ local myStringSetting = ::MSU.Class.StringSetting( _id, _value, _name = null )
 
 
 ## <a name="keybind-setting">Keybind Setting (extends [String Setting](#string-setting))</a>
-An advanced setting mostly used by the Keybinds System [TODO LINK].
+An advanced setting mostly used by the [[Keybinds System|Keybinds]].
 Accepts user input by accepting pressed keys.
 
 ### Constructor

@@ -1,0 +1,25 @@
+MSU adds a variety of systems
+all of which are interacted with using a Mod object
+and its addons.
+
+Currently MSU adds the following systems:
+### [[Debug]]
+Adds improved debugging functionality allowing the modder to leave
+debugging code in their released mod and turn it on/off programmatically
+or with user input
+### [[Keybinds]]
+Allows a mod to easily add a user-configurable function
+to be run when a user presses a specific key-combination.
+
+### [[Mod Settings]]
+A save-compatible, automated way
+of managing and displaying player-configurable mod settings.
+
+### [[Serialization]]
+Adds an easy way for a modder to handle serialization changes
+across different mod versions.
+
+### [[Persistent Data]]
+Adds a way to store mod data across saves
+with the use of an [external python program](TODO-LINK)
+developed by the MSU Team ([TaroEld](www.github.com/TaroEld)).
