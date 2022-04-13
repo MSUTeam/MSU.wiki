@@ -1,5 +1,5 @@
 MSU adds a variety of systems
-all of which are interacted with using a Mod object
+all of which are interacted with using a [[Mod]] object
 and its addons.
 
 Currently MSU adds the following systems:
