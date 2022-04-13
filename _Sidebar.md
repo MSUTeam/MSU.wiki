@@ -2,7 +2,6 @@
     - [[New Squirrel Classes]]
 * [[Systems]]
     - [[Mod]]
-    - [[Registry]]
     - [[Debug]]
     - [[Keybinds]]
     - [[Mod Settings]]
