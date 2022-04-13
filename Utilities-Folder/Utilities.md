@@ -263,3 +263,19 @@ The primary use case of this function is when it is unknown whether an object is
 ::logInfo(::MSU.isIn("Faces", _targetEntity.m, true)) // prints true because "Faces" exists in human.nut which player.nut inherits from
 ```
 
+## Utils
+File path: `msu/utilities/utils.nut`
+### serialize
+```squirrel
+::MSU.Utils.serialize( _object, _out )
+// _object is a table or array
+// _out is the C++ object passed to squirrel onSerialize functions
+```
+Easily serializes `_object` saving all of its data in the Battle Brothers save.
+
+### deserialize
+```squirrel
+::MSU.Utils.deserialize( _in )
+// _in is the C++ object passed to squirrel onDeserialize functions
+```
+Deserializes a table or array [serialized](#serialize) using `::MSU.Utils.serialize`.
