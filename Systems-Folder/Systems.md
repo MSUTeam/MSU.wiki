@@ -22,4 +22,4 @@ across different mod versions.
 ### [[Persistent Data]]
 Adds a way to store mod data across saves
 with the use of an [external python program](TODO-LINK)
-developed by the MSU Team ([TaroEld](www.github.com/TaroEld)).
+developed by the MSU Team ([TaroEld](https://www.github.com/TaroEld)).
