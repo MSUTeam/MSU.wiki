@@ -14,12 +14,11 @@ except for the functions listed below.
 ```squirrel
 local orderedMap = ::MSU.Class.OrderedMap();
 ```
-Creates a new empty OrderedMap
-
+Creates a new empty Ordered Map
 
 ### Sorting
 ```squirrel
-orderedMap.sort(function( _key1, _value1, _key2, _value2 ) {
+<OrderedMap>.sort(function( _key1, _value1, _key2, _value2 ) {
     // return 1 if (_key1, _value1) should be ordered before (_key2, _value2)
     // return 0 if they are equal
     // return -1 if (_key2, _value2) should be ordered before (_key1, _value1)
@@ -31,21 +30,92 @@ The keys and values are the keys and values for the table.
 
 ### In/Contains
 ```squirrel
-orderedMap.contains( _value );
+<OrderedMap>.contains( _value );
 // Returns a bool
 ```
-When using `in` on an OrderedMap,
+When using `in` on an Ordered Map,
 squirrel checks if the value is contains in the class instance.
 Since there is no way to overwrite this behavior,
 `contains` has to be used to check if the OrderedMap contains a value.
 
 ### Shuffle
 ```squirrel
-orderedMap.shuffle();
-// Randomly shuffles the OrderedMap
+<OrderedMap>.shuffle();
 ```
 Since `::MSU.Array.shuffle()` does not work on an OrderedMap,
-this function is added for convenience.
+this function randomly shuffles the Ordered Map.
+
+### Reverse
+```squirrel
+<OrderedMap>.reverse();
+```
+Works just like `<Array>.reverse()` and reverses the order of its elements.
+
+### Apply
+```squirrel
+<OrderedMap>.apply( _function )
+// function is a function with _key, _val, _idx parameters
+// _key is a key in the OrderedMap
+// _val is a value in the OrderedMap corresponding to _key
+// idx is an int
+```
+Works just like `<Array>.apply(_function)`
+except for the different function parameters.
+Iterates over all the elements in the Ordered Map,
+calling `_function` on them and passing:\
+`_key`: the current key being iterated over\
+`_value`: the current value being iterated over\
+`_idx`: the internal position of being iterated over
+
+### Filter
+```squirrel
+<OrderedMap>.filter( _function )
+// _function is a function with _key, _val parameters
+```
+TODO
+
+### Map
+```squirrel
+<OrderedMap>.map( _function )
+// _function is a function with _key, _val, _idx parameters
+// _key is a key in the OrderedMap
+// _val is a value in the OrderedMap corresponding to _key
+// idx is an int
+```
+Works just like `<Array>.map(_function)`
+except for the different function parameters.
+Iterates over all the elements in the Ordered Map,
+calling `_function` on them and adding them to a new Ordered Map.
+Then returns the new Ordered Map.\
+`_key`: the current key being iterated over\
+`_value`: the current value being iterated over\
+`_idx`: the internal position of being iterated over
+
+### values
+```squirrel
+<OrderedMap>.values()
+```
+Returns an array of the values in the Ordered Map.
+
+### keys
+```squirrel
+<OrderedMap>.keys()
+```
+Returns an array of the keys in the Ordered Map.
+
+### onSerialize
+```squirrel
+<OrderedMap>.onSerialize( _out )
+// _out is the C++ object passed to squirrel onSerialize functions
+```
+Serializes the Ordered Map.
+
+### onDeserialize
+```squirrel
+<OrderedMap>.onDeserialize( _in )
+// _in is the C++ object passed to squirrel onDeserialize functions
+```
+Deserializes the Ordered Map.
 
 ### Example
 ```squirrel
