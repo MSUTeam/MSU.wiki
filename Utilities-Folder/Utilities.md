@@ -6,6 +6,7 @@
 * [Tile](#tile)
 * [Type Checkers](#type-checkers)
 * [Miscellaneous](#miscellaneous)
+* [Utils](#Utils)
 
 ## Array
 File path: `msu/utilities/array.nut`
@@ -16,7 +17,11 @@ File path: `msu/utilities/array.nut`
 // _start is the start index of the range, inclusive
 // _end is the end index of the range, exclusive
 ```
-Returns a random element from `_array` within the range specified by the optional parameters `_start` and `_end`. If `_start` is negative, then the range starts at `_array.len() + _start` inclusive. If `_end` is null, then the range ends at `_array.len()` exclusive. If `_end` is negative then the range ends at  `_array.len() + _end` exclusive.
+Returns a random element from `_array`
+within the range specified by the optional parameters `_start` and `_end`.\
+If `_start` is negative, the range starts at `_array.len() + _start` inclusive.\
+If `_end` is null, then the range ends at `_array.len()` exclusive.\
+If `_end` is negative then the range ends at  `_array.len() + _end` exclusive.
 
 ### shuffle
 ```squirrel
@@ -32,7 +37,13 @@ Does not return the array as it is passed by reference.
 // _array is an array
 // _member is a key if _array contains tables
 ```
-Sorts the `_array` in descending order in place. Does not return the array as it is passed by reference. If `_member` is not null then it assumes that `_array` contains tables and will sort them based on the value of `_member`. If the value of `_member` is a function then sorts based on the return value of `_member()`, therefore, it must be a function with no arguments.
+Sorts the `_array` in descending order in place.
+Does not return the array as it is passed by reference.\
+If `_member` is not null then it assumes that `_array` contains tables
+and will sort them based on the value of `_member`.
+If the value of `_member` is a function,
+ sorts based on the return value of `_member()`.
+ It must therefore be a function with no arguments.
 
 ### sortAscending
 ```squirrel
@@ -40,7 +51,13 @@ Sorts the `_array` in descending order in place. Does not return the array as it
 // _array is an array
 // _member is a key if _array contains tables
 ```
-Sorts the `_array` in ascending order in place. Does not return the array as it is passed by reference. If `_member` is not null then it assumes that `_array` contains tables and will sort them based on the value of `_member`. If the value of `_member` is a function then sorts based on the return value of `_member()`, therefore, it must be a function with no arguments.
+Sorts the `_array` in ascending order in place.
+Does not return the array as it is passed by reference.\
+If `_member` is not null then it assumes that `_array` contains tables
+and will sort them based on the value of `_member`.
+If the value of `_member` is a function,
+sorts based on the return value of `_member()`.
+It must therefore be a function with no arguments.
 
 ## Exceptions
 File path: `msu/utilities/exceptions.nut`
@@ -49,7 +66,10 @@ MSU defines some exceptions to be thrown when appropriate,
 these are used widely within the MSU codebase
 to make it easier to debug issues in implementations.
 
-These are all functions in the table `::MSU.Exception` and accept a single argument which is then converted to a string via `.tostring()` and printed in the exception's text.
+These are all functions in the table `::MSU.Exception`
+and accept a single argument
+which is then converted to a string via `.tostring()`
+and printed in the exception's text.
 
 ### `KeyNotFound( _key )`
 Thrown when attempting to access a value of a table/instance
@@ -68,7 +88,8 @@ Vanilla fails silently in these situations which can be undesirable
 when trying to debug a mod.
 
 ### `InvalidValue( _string = "" )`
-Thrown when the type of a passed argument is correct but its value is unacceptable.
+Thrown when the type of a passed argument is correct
+but its value is unacceptable.
 
 ### `InvalidType( _string = "" )`
 Thrown when the type of a passed argument doesn't match
@@ -89,9 +110,9 @@ File path: `msu/utilities/log.nut`
 // _advanced is a boolean
 ```
 Prints the entire stack trace at the point where it is called,
-including a list of all variables.
+including a list of all variables.\
 Also prints the elements of any arrays or tables
-up to `_maxDepth` and `_maxLen`.
+up to `_maxDepth` and `_maxLen`.\
 If `_advanced` is set to true,
 it also prints the memory address of each object passed by reference.
 
@@ -104,8 +125,8 @@ it also prints the memory address of each object passed by reference.
 ```
 Prints `_data` so that if it is an array or table,
 any elements inside of it will also be displayed as appropriate
-for their type.
-Prints the elements of any arrays or tables up to `_maxDepth`.
+for their type.\
+Prints the elements of any arrays or tables up to `_maxDepth`.\
 If `_advanced` is set to true,
 it also prints the memory address of each object passed by reference.
 
@@ -161,10 +182,10 @@ Returns `_string` with the first instance of `_find` replaced with `_replace`.
 ::MSU.String.isInteger( _string )
 // _string is a string
 ```
-Returns true if `_string` can be losslessly cast to an integer,
+Returns `true` if `_string` can be losslessly cast to an integer,
 this handles leading 0s and other edge cases corrently
-unlike something like `string == string.tointeger().tostring()`.
-Returns false otherwise.
+unlike something like `string == string.tointeger().tostring()`.\
+Returns `false` otherwise.
 
 ## Tile
 
@@ -176,11 +197,11 @@ File path: `msu/utilities/tile.nut`
 // _tile is a Battle Brother tile table
 // _force is a boolean
 ```
-Returns false if there is no corpse on the tile.
-If there is a corpse on the tile,
-then it returns true if that corpse can resurrect or if `_false` is set to true.
-This function can be hooked by mods to add additional functionality.
+Returns `true` if there is a corpse on the tile and,
+it can be resurrected or if `_force` is set to true.\
+Returns `false` otherwise.
 
+This function can be hooked by mods to add additional functionality.
 
 ## Type Checkers
 
@@ -191,8 +212,8 @@ File path: `msu/utilities/type_checkers.nut`
 ::MSU.requireXYZ( ... )
 // ... is any number of any variable type
 ```
-Does nothing if all passed arguments are of type XYZ,
-throws a `::MSU.Exception.InvalidType` if they are not.
+Does nothing if all passed arguments are of type XYZ.\
+Throws a `::MSU.Exception.InvalidType` if they are not.
 
 ### Current list
 ```squirrel
@@ -215,7 +236,7 @@ throws a `::MSU.Exception.InvalidType` if they are not.
 // ... is any number of any variable type
 ```
 Does nothing if all variables passed in `...`
-are any one of the types in `_typeArray`.
+are any one of the types in `_typeArray`.\
 Throws `::MSU.Exception.InvalidType` if they are not.
 
 ### requireAnyTypeExcept
