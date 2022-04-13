@@ -42,6 +42,15 @@ Adds the given item type to the item.
 ```
 Sets the `this.m.ItemType` of the item to `_t`.
 
+### Checking if an item is all of the passed item types
+```squirrel
+<item.isAllItemTypes( _t )
+// _t is a | separated list of ItemTypes in the ::Const.Items.ItemType table
+```
+Returns `true` if item is *all* of the item types `_t`,
+rather than *any*, like vanilla `isItemType`.
+Returns `false` otherwise.
+
 ### Removing an item type from an item
 ```squirrel
 <item>.removeItemType( _t )
