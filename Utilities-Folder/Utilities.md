@@ -218,6 +218,16 @@ Does nothing if all variables passed in `...`
 are any one of the types in `_typeArray`.
 Throws `::MSU.Exception.InvalidType` if they are not.
 
+### requireAnyTypeExcept
+```squirrel
+::MSU.requireAnyTypeExcept( _typeArray, ... )
+// _typeArray is an array,
+// ... is any number of any variable type
+```
+Does nothing if all variables passed in `...`
+are not any of the types in `_typeArray`.\
+Throws `::MSU.Exception.InvalidType` if they are.
+
 ## Miscellaneous
 
 File path: `msu/utilities/misc.nut`
