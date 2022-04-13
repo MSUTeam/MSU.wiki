@@ -10,22 +10,10 @@ for example MSU stores its mod object in `::MSU.Mod`.
 // _name defaults to _id
 ```
 `_version` is a [Semantic Version](https://semver.org/), eg `1.0.0`.
-The mod will handle any semantic version according to specification.
+MSU will handle any semantic version according to specification.
 `_id` is the same ID used to register the mod with [mod_hooks](https://www.nexusmods.com/battlebrothers/mods/42) using
 `::mods_registerMod`.
 `_name` is how the mod will be identified to users within MSU systems
 like ModSettings.
-
-
-## register
-```squirrel
-<Mod>.register( _system, ... )
-// _system is a MSU system instance
-```
-`_system` could be any one of the MSU systems,
-for example `::MSU.System.ModSettings`
-which wouldn't need any additional parameters.
-
-See specific systems for what kinds of arguments they require or accept.
 
 TODO List of systems

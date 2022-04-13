@@ -1,4 +1,3 @@
-* [Registration](#registration)
 * [Info](#info)
     - [Key Combinations](#key-combinations)
         + [Example](#key-combinations-example)
@@ -16,13 +15,6 @@ This system allows a mod to easily add a user-configurable function
 to be run when a user presses a specific key-combination.
 It works closely with the [[Mod Settings]] system
 to make the keybinds modifiable.
-
-
-
-## Registration
-```squirrel
-<Mod>.register(::MSU.System.Keybinds);
-```
 
 ## Info
 
@@ -188,8 +180,6 @@ to allow for better organization of keybinds.
 ```squirrel
 local mymod = ::MSU.Class.Mod("myID", "1.0.0", "Pretty Name");
 // Create a mod
-mymod.register(::MSU.System.Keybinds);
-// Register with Keybinds
 mymod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
 {
     ::logInfo("hi");

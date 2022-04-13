@@ -1,4 +1,3 @@
-* [Registration](#registration)
 * [Checking Savegame Version](#checking-savegame-version)
 * [Example](#example)
 
@@ -12,14 +11,6 @@ if (_in.getMetaData().getVersion() >= someVersion)
 }
 ```
 
-# Registration
-```squirrel
-<Mod>.register(::MSU.System.Serialization);
-```
-It is strongly recommended to register with serialization
-if your mod will be making any changes to savegames
-so that in the future you can use the below functions to improve compatibility.
-
 # Checking Savegame Version
 ```squirrel
 <Mod>.Serialization.isSavedVersionAtLeast( _version, _metaData )
@@ -31,12 +22,11 @@ so that in the future you can use the below functions to improve compatibility.
 on the `_in` argument passed to `onDeserialize` function.
 
 This function returns true if the loaded savegame had at least `_version`
-of our mod when it was saved (and was registered with serialization).
+of our mod when it was saved.
 
 # Example
 ```squirrel
 local mymod = ::MSU.Class.Mod("mymod", "2.1.1", "My Mod");
-
 
 ::mods_hookBaseClass("items/item.nut", function(o)
 {

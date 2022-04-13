@@ -1,4 +1,3 @@
-* [Registration](#registration)
 * [Settings Panel](#settings-panel)
 * [Settings Page](#settings-page)
 * [Settings Element](#settings-element)
@@ -18,7 +17,7 @@ which allows modders to easily set up user-configuration for their mods.
 It creates a [Panel](#settings-panel) for your mod, accessible via the new mod options button
 inside the vanilla menu.
 It then allows you to create between 1 and 5 pages for your mod
-(with one used automatically by keybinds if you are registered with it)
+(with one used automatically by the [[Keybinds System|Keybinds]] if you add keybinds)
 to group the settings you create together.
 All within squirrel.
 
@@ -33,13 +32,6 @@ which are called when the value of the setting is changed to a new value.
 These settings are automatically (de)serialized when loading/saving a game.
 
 ![ModSettings Preview](https://user-images.githubusercontent.com/50383024/158608984-4f666a58-5ef9-4d16-adb4-fccea737538a.png)
-
-## Registration
-```squirrel
-<Mod>.register(::MSU.System.ModSettings);
-```
-Automatically creates a [Settings Panel](#settings-panel) for the mod.
-
 
 ## System Functions
 Functions inside of `<Mod>.ModSettings`
@@ -74,7 +66,7 @@ Returns the setting with ID `_settingID`
 
 
 ## Settings Panel
-A Settings Panel is created for each mod when it registers with Mod Settings.
+A Settings Panel is created for each mod.
 For now each mod can only have a single panel linked to it,
 the default name of which is the name of the Mod.
 To get the settings panel for your mod use
@@ -329,13 +321,14 @@ If `_name` isn't changed, the divider will be a simple horizontal line.
 
 ## Example
 ```squirrel
-::YourNamespace.Mod.register(::MSU.System.ModSettings);
+local yourmod = ::MSU.Class.Mod("yourmod", "1.0.0");
+
 local page = ::MSU.Class.SettingsPage("page", "Page Name 0");
 // create a page
-::YourNamespace.Mod.ModSettings.addPage(page);
+yourmod.ModSettings.addPage(page);
 // add the page to your mod panel
 local page1 = ::MSU.Class.SettingsPage("page1", "Page Name 1");
-::YourNamespace.Mod.ModSettings.addPage(page1)
+yourmod.ModSettings.addPage(page1)
 
 local testRange = ::MSU.Class.RangeSetting("testrange", 100, 0, 400, 10, "TestRange0");
 // create a range setting
@@ -365,7 +358,7 @@ local testEnum2 = ::MSU.Class.EnumSetting("testenum2", "hi", ["hi", "hello", "go
 page.add(testEnum2);
 
 // We can then get the values of a setting at any time using
-local value = ::YourNamespace.Mod.ModSettings.getSetting("testenum2");
+local value = yourmod.ModSettings.getSetting("testenum2");
 // value should be "hi"
 ```
 With this example you should be able to create this mod panel.
