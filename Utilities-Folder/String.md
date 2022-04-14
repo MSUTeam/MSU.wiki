@@ -17,7 +17,7 @@ Returns `_string` with the first character capitalized.
 // _string, _find and _replace are strings
 // _all is a boolean
 ```
-Returns `_string` with the first instance of `_find` replaced with `_replace`. 
+Returns `_string` with the first instance of `_find` replaced with `_replace`. \
 If `_all` is true, replaces every instance of `_find` with `_replace`
 
 ### isInteger
