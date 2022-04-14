@@ -19,12 +19,12 @@ like ModSettings.
 
 ## System Addons
 [Debug](Debug)
-    - [printLog/printWarning/printError](Debug#printxyz)
-    - [setFlag](Debug#setFlag)
-    - [setFlags](Debug#setFlags)
-    - [enable](Debug#enable)
-    - [disable](Debug#disable)
-    - [isEnabled](Debug#isEnabled)
+    - [printLog/printWarning/printError](Debug#printxyz)\
+    - [setFlag](Debug#setFlag)\
+    - [setFlags](Debug#setFlags)\
+    - [enable](Debug#enable)\
+    - [disable](Debug#disable)\
+    - [isEnabled](Debug#isEnabled)\
 
 [Keybinds](Keybinds)
 
