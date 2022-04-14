@@ -133,4 +133,5 @@ it can be done using the following function:
 `_categories` will become the new `this.m.Categories` of the weapon.\
 If `_setupWeaponType` is true,
 MSU will automatically rebuild the WeaponType of the system
-based on the new categories string.
+based on the new categories string. For this it is necessary that all `/`-separated
+strings in `_categories` are keys in `::Const.Items.WeaponType`.
