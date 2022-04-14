@@ -1,3 +1,4 @@
+* [Flags](#flags)
 * [printXYZ](#printxyz)
 * [setFlag](#setflag)
 * [setFlags](#setflags)
@@ -7,11 +8,18 @@
 MSU adds functionality to improve the debugging capabilites of the user.
 It allows the user to leave debugging information in the code,
 but turn off specific parts when distributing the mod.
+
+## Flags
 Every mod has a default flag.
 This allows for simple syntax, such as `<Mod>.printLog("text")`.
 If you want more granularity,
 you can add further flags to turn debug on and off
 for specific areas of the mod.
+For example,
+you might want a flag to govern only AI-related events.
+You would [<Mod>.Debug.setFlag("ai", true](#setFlag) in the definition of your mod.
+In the AI files, you would then use [<Mod>.Debug.printLog("My unit is thinking", "ai")](#printxyz) .
+This will only print if the `ai` flag is set to true.
 
 ## <a name="printxyz">printLog/printWarning/printError</a>
 ```squirrel
