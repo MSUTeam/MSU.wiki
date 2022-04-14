@@ -70,10 +70,12 @@ Now, both strings will be printed.
 
 ## Reading commands
 Every command can only be read and executed once per game start.
+This is a limitation of the `include()` function 
+that is used to read and execute the files.
 ```squirrel
-<Mod>.PersistentData.loadSetting( _settingID )
+<Mod>.PersistentData.loadSetting( _fileID )
 ```
-This will load and execute the file with the ID `_settingID` belonging to your mod.
+This will load and execute the file with the ID `_fileID` belonging to your mod.
 
 ```squirrel
 <Mod>.PersistentData.loadAllSettings()
