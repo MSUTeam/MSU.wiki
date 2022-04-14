@@ -8,7 +8,8 @@ File path: `msu/utilities/utils.nut`
 // _object is a table or array
 // _out is the C++ object passed to squirrel onSerialize functions
 ```
-Easily serializes `_object` saving all of its data in the Battle Brothers save.
+Easily serializes `_object` saving all of its data in the Battle Brothers save. 
+Will recursively serialize objects within a data structure such as a table.
 
 ### deserialize
 ```squirrel
