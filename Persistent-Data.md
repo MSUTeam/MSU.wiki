@@ -80,7 +80,7 @@ Now, both strings will be printed.
 
 If you pass an array for `_payload`, each entry will be added to the file with a linebreak inbetween.
 ```squirrel
-<Mod>.PersistentData.writeToLog("Test", ["array", "of", "strings"]);
+<Mod>.PersistentData.writeToLog("Test", ["array", "of", "strings"]);
 ```
 will translate to
 ```
