@@ -155,7 +155,7 @@ function addFlags( ... )
 `("NewCampaign", "NewCampaignOnly")`
 
 
-## <a name="abstract-setting">Abstract Setting (extends [Settings Element](#settings-element)) (Abstract TODO LINK)</a>
+## <a name="abstract-setting">Abstract Setting (extends [Settings Element](#settings-element)) (Abstract)</a>
 Should not be initialized directly;
 used as a parents for other settings.
 All custom Settings should inherit from AbstractSetting.
