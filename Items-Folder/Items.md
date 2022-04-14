@@ -1,3 +1,15 @@
+* [New Functions](#new-functions)
+	* [onAfterUpdateProperties](onAfterUpdateProperties)
+	* [getSkills](getSkills)
+* [Item Types](#item-types)
+	* [Create a new item type](#create-a-new-item-type)
+		* [Example](#create-itemtype-example)
+	* [Get an ItemType's name](#get-itemtype-name)
+	* [Add an item type to an item](#add-itemtype-to-item)
+	* [Set the item type of an item](#set-itemtype-of-item)
+	* [Check the item type of an item](#check-itemtype-of-item)
+	* [Remove an item type from an item](#remove-itemtype-from-item)
+
 # New functions
 ### onAfterUpdateProperties
 ```squirrel
@@ -8,7 +20,7 @@ when the `onAfterUpdate` functions for skills are run.
 Similar to the `onUpdateProperties` function of items,
 this function is called via the `generic_item` skill
 that each item adds to the actor when that item is equipped.
-Hence, the `SkillOrder` of this function being called is `this.Const.SkillOrder.Item`.
+Hence, the `SkillOrder` of this function being called is `::Const.SkillOrder.Item`.
 
 ### getSkills
 ```squirrel
@@ -25,7 +37,7 @@ For example, you could add a new Cultist item type
 and have it show "Cultist Item" in the tooltips of relevant items
 to help the user identify such items.
 
-### Creating a new ItemType
+### Create a new ItemType
 ```squirrel
 ::Const.Items.addNewItemType( _itemType, _name = "" )
 // _itemType and _name are strings
@@ -34,7 +46,15 @@ to help the user identify such items.
 `_name` if not empty will be used in the expanded tooltips of items
 with this item type to identify their types.
 
-### Getting an ItemType's name
+#### <a name=create-itemtype-example>Example</a>
+```squirrel
+::Const.Items.addNewItemType( "Cultist", _name = "Cultist Item" )
+```
+The above code will create a new ItemType called Cultist which can
+then be added to items via `<item>.addItemType(::Const.Items.ItemType.Cultist)`
+and will show up as "Cultist Item" under the name of the item in its tooltip.
+
+### <a name=get-itemtype-name>Get an ItemType's name</a>
 ```squirrel
 ::Const.Items.getItemTypeName( _itemType )
 // _itemType is an ItemType in the ::Const.Items.ItemType table
@@ -42,33 +62,42 @@ with this item type to identify their types.
 Returns the name of the given `_itemType`.
 Throws an exception if `_itemType` is not a valid ItemType.
 
-### Adding an item type to an item
+### <a name=add-itemtype-to-item>Add an item type to an item</a>
 ```squirrel
 <item>.addItemType( _t )
 // _t is an ItemType in the ::Const.Items.ItemType table
 ```
 Adds the given item type to the item.
 
-### Setting the item type of an item
+### <a name=set-itemtype-of-item>Set the item type of an item</a>
 ```squirrel
 <item>.setItemType( _t )
 // _t is an ItemType in the ::Const.Items.ItemType table
 ```
 Sets the `this.m.ItemType` of the item to `_t`.
 
-### Checking if an item is all of the passed item types
+### <a name=check-itemtype-of-item>Check the item type of an item</a>
 ```squirrel
-<item>.isAllItemTypes( _t )
-// _t is a | separated list of ItemTypes in the ::Const.Items.ItemType table
+<item>.isItemType( _t, _any = true, _only = false )
+// _t is a key in ::Const.Items.ItemType
+// _any and _only are booleans
 ```
-Returns `true` if item is *all* of the item types `_t`,
-rather than *any*, like vanilla `isItemType`.
-Returns `false` otherwise.
+MSU hooks the vanilla `isItemType` function to expand its functionality.\
+`_t` can be a list of `|` separated keys as well.\
+If `_any` and not `_only` returns `true` if `_t` is any
+of the types in `this.m.ItemType`.\
+If `_any` and `_only`, returns true if `this.m.ItemType` has no types
+that aren't in `_t`.\
+If not `_any` and not `_only`,
+returns `true` if all of the types in `_t` are in `this.m.ItemType`.\
+If not `_any` and `_only`,
+return true if `_t == this.m.ItemType`
 
-### Removing an item type from an item
+### <a name=remove-itemtype-from-item>Remove an item type from an item</a>
 ```squirrel
 <item>.removeItemType( _t )
 // _t is an ItemType in the ::Const.Items.ItemType table
 ```
 Removes `_t` from the `ItemType` of this item.
-Throws `::MSU.Exception.KeyNotFound` if `<item>.isAllItemTypes(_it)` is `false`.
+Throws `::MSU.Exception.KeyNotFound` if any of the item types in `_t`
+are not present in the item.
