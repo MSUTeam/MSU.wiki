@@ -23,7 +23,7 @@ Returns `_string` with the first instance of `_find` replaced with `_replace`.
 ::MSU.String.isInteger( _string )
 // _string is a string
 ```
-Returns `true` if `_string` can be losslessly cast to an integer,
-this handles leading 0s and other edge cases corrently
+Returns `true` if `_string` can be losslessly cast to an integer.
+This handles leading 0s and other edge cases correctly,
 unlike something like `string == string.tointeger().tostring()`.\
 Returns `false` otherwise.
