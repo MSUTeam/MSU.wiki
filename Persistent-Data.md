@@ -24,21 +24,26 @@ This will include the ID of the mod the setting belongs to.
 
 ## Writing commands
 ```squirrel
-<Mod>.PersistentData.writeToLog( _settingID, _payload )
+<Mod>.PersistentData.writeToLog( _fileID, _payload )
 ```
 With this function, 
 the modder can instruct the PersistentDataSystem 
 to write a command to the log.
-`_settingID` is a string variable.
+`_fileID` is a string variable.
 `_payload` can be either a string, 
 or an array of variables that will be transformed to strings.
 
-`_settingID` can be any string. 
-At this time, BBParser recognizes the following commands:
+`_fileID` can be any string. 
+It refers to the type of command.
+It is used to identify commands 
+for the purpose of [reading](#reading-commands) them, 
+as well as for instructing BBParser to treat the command in a specific way.
+
+At this time, BBParser recognizes the following fileIDs:
 * `ModSetting`: Used automatically by the [[Mod Settings]] system.
 * `Keybind`: Used automatically by the [[Keybinds]] system.
-* `String` / `*`: Any setting that is not one of the above is treated as a String setting.
-The `String` setting takes one
+* `String` / `*`: Any ID that is not one of the above is treated as a String ID.
+The `String` setting takes one `_payload` argument of type string.
 By default, any string setting will overwrite the settings file of that type.
 This will avoid the settings file filling up with functionally equivalent commands.
 
@@ -76,9 +81,11 @@ This will load and execute the file with the ID `_settingID` belonging to your m
 This will load and execute every file belonging to your mod.
 
 ## Example
+```squirrel
 // this will write the command to the log
 myMod.PersistentData.writeToLog("VerboseMode", "this.Const.AI.VerboseMode = true;");
 
 // this will read and execute the command with ID `VerboseMode`
 myMod.PersistentData.loadSetting("VerboseMode");
 // VerboseMode will now be set to 'true'
+```
