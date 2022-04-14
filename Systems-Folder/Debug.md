@@ -2,6 +2,8 @@
 * [printXYZ](#printxyz)
 * [setFlag](#setflag)
 * [setFlags](#setflags)
+* [enable](#enable)
+* [disable](#disable)
 * [isEnabled](#isenabled)
 * [Example](#example)
 
@@ -14,16 +16,21 @@ Every mod has a default flag.
 This allows for simple syntax, such as `<Mod>.printLog("text")`.
 
 If you want more granularity,
-you can add further flags to turn debug on and off
+you can [add further flags](#setFlag) to turn debug on and off
 for specific areas of the mod.
 For example,
 you might want a flag to govern only AI-related events.
 You would write 
 ```squirrel
-[<Mod>.Debug.setFlag("ai", true](#setFlag)
-``` in the definition of your mod.
-In the AI files, you would then use [<Mod>.Debug.printLog("My unit is thinking", "ai")](#printxyz) .
-This will only print if the `ai` flag is set to true.
+<Mod>.Debug.setFlag("ai", true)
+``` 
+in the definition of your mod.
+In the AI files, you would then use 
+```squirrel
+<Mod>.Debug.printLog("My unit is thinking", "ai")
+```
+This will only [print](#printxyz) if the `ai` flag is set to true.
+All flags can be enabled or disabled at once via [enable()](#enable) and [disable()](#disable)
 
 ## <a name="printxyz">printLog/printWarning/printError</a>
 ```squirrel
@@ -52,6 +59,20 @@ Sets (and creates if necessary) the flag `_flag` to `_flagBool`
 Calls `setFlag(key, value)` on each entry in `_flagTable`.\
 If `_flagTableBool` is not null, calls `setFlag(key, _flagTableBool)`
 on each entry instead.
+
+## enable
+```squirrel
+<Mod>.Debug.enable()
+```
+This sets all the debug flags to true.
+By default, this will only concern the default flag.
+
+## disable
+```squirrel
+<Mod>.Debug.disable()
+```
+This sets all the debug flags to false.
+By default, this will only concern the default flag.
 
 ## isEnabled
 ```squirrel
