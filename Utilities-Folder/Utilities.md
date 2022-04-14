@@ -29,3 +29,6 @@ Manipulating and interacting with squirrel objects and BB Classes.
 
 ## [[Utils]]
 Other functions not related to any of the categories above.
+
+## [[New Squirrel Classes]]
+New classes added by MSU.
