@@ -4,6 +4,7 @@ Each Battle Brothers mod using MSU should have a mod object.
 We recommend storing a mod object in something like`::YourNamespace.Mod`,
 for example MSU stores its mod object in `::MSU.Mod`.
 A mod object can also be retrieved via `::MSU.getMod(_modID)`.
+When referencing a mod object in this wiki, we will be using `<Mod>` as an alias.
 
 ## Constructor
 ```squirrel
