@@ -1,7 +1,11 @@
 * [Description](#description)
 * [Mod Settings and Keybinds](#mod-settings-and-keybinds)
 * [Writing commands](#writing-commands)
+    * [writeToLog](#writeToLog)
+    * [String ID](#string-id)
 * [Reading commands](#reading-commands)
+    * [loadFile](#loadFile)
+    * [loadAllFiles](#loadAllFiles)
 * [Example](#example)
 
 ## Description
@@ -25,6 +29,7 @@ a command will automatically be printed to the log.
 This will include the ID of the mod the setting belongs to.
 
 ## Writing commands
+#### writeToLog
 ```squirrel
 <Mod>.PersistentData.writeToLog( _fileID, _payload )
 ```
@@ -45,7 +50,9 @@ At this time, BBParser recognizes the following fileIDs:
 * `ModSetting`: Used automatically by the [[Mod Settings]] system.
 * `Keybind`: Used automatically by the [[Keybinds]] system.
 * `String` / `*`: Any ID that is not one of the above is treated as a String ID.
-The `String` setting takes one `_payload` argument of type string.
+
+#### String ID
+The `String` ID takes one `_payload` argument of type string.
 By default, any string setting will overwrite the settings file of that type.
 This will avoid the settings file filling up with functionally equivalent commands.
 
@@ -73,12 +80,15 @@ Now, both strings will be printed.
 ## Reading commands
 Every command can only be read and executed once per game start.
 This is a limitation of the `include()` function 
-that is used to read and execute the files.
+that is used to read and execute the files. 
+
+#### loadSetting
 ```squirrel
 <Mod>.PersistentData.loadSetting( _fileID )
 ```
 This will load and execute the file with the ID `_fileID` belonging to your mod.
 
+#### loadAllSettings
 ```squirrel
 <Mod>.PersistentData.loadAllSettings()
 ```
