@@ -12,7 +12,7 @@ It allows the user to leave debugging information in the code,
 but turn off specific parts when distributing the mod.
 
 ## Flags
-Every mod has a default flag.
+Every mod has a default flag that is passed to the debug functions.
 This allows for simple syntax, such as `<Mod>.printLog("text")`.
 
 If you want more granularity,
