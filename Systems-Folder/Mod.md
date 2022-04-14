@@ -1,4 +1,5 @@
-The mod object is how a mod interacts with MSU [systems](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/Systems).
+The mod object is the primary way for a mod to interact with MSU [systems](https://github.com/Battle-Brothers-Legends/mod_MSU/wiki/Systems). It holds information about your mod, such as an ID and the current version. It provides access to the various systems via 'addons', which are convenience functions that allow you to execute many common actions while passing the ID of your mod.
+
 Each Battle Brothers mod using MSU should have a mod object.
 We recommend storing a mod object in something like`::YourNamespace.Mod`,
 for example MSU stores its mod object in `::MSU.Mod`.
