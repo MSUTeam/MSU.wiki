@@ -52,7 +52,7 @@ At this time, BBParser recognizes the following fileIDs:
 * `String` / `*`: Any ID that is not one of the above is treated as a String ID.
 
 #### String ID
-The `String` ID takes one `_payload` argument of type string.
+The `String` ID takes either one `_payload` argument of type string, or an array of values of types `string, boolean, integer, float` that will be transformed to string.
 By default, any string setting will overwrite the settings file of that type.
 This will avoid the settings file filling up with functionally equivalent commands.
 
