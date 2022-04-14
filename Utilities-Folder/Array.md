@@ -18,7 +18,7 @@ Returns a random element from `_array`
 within the range specified by the optional parameters `_start` and `_end`.\
 If `_start` is negative, the range starts at `_array.len() + _start` inclusive.\
 If `_end` is null, then the range ends at `_array.len()` exclusive.\
-If `_end` is negative then the range ends at  `_array.len() + _end` exclusive.
+If `_end` is negative, then the range ends at  `_array.len() + _end` exclusive.
 
 ### shuffle
 ```squirrel
