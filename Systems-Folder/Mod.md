@@ -3,6 +3,7 @@ The mod object is the primary way for a mod to interact with MSU [systems](https
 Each Battle Brothers mod using MSU should have a mod object.
 We recommend storing a mod object in something like`::YourNamespace.Mod`,
 for example MSU stores its mod object in `::MSU.Mod`.
+A mod object can also be retrieved via `::MSU.getMod(_modID)`.
 
 ## Constructor
 ```squirrel
@@ -15,7 +16,8 @@ MSU will handle any semantic version according to specification.\
 `_id` is the same ID used to register the mod with [mod_hooks](https://www.nexusmods.com/battlebrothers/mods/42) using
 `::mods_registerMod`.\
 `_name` is how the mod will be identified to users within MSU systems
-like ModSettings.
+like ModSettings. 
+If it is left empty, it will be set to `_id`.
 
 ## System Addons
 [Debug](Debug)
