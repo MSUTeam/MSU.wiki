@@ -52,13 +52,10 @@ Sets (and creates if necessary) the flag `_flag` to `_flagBool`
 
 ## setFlags
 ```squirrel
-<Mod>.Debug.setFlags( _flagTable, _flagTableBool = null )
+<Mod>.Debug.setFlags( _flagTable)
 // _flagTable is a table of string : boolean entries
-// _flagTableBool is a boolean
 ```
-Calls `setFlag(key, value)` on each entry in `_flagTable`.\
-If `_flagTableBool` is not null, calls `setFlag(key, _flagTableBool)`
-on each entry instead.
+Calls `setFlag(key, value)` on each entry in `_flagTable`.
 
 ## enable
 ```squirrel
