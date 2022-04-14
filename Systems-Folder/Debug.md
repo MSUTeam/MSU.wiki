@@ -80,6 +80,8 @@ By default, this will only concern the default flag.
 ```
 Returns true if debugging is enabled for `_flagID`.\
 Returns false otherwise.
+This can be used to enable further debugging tools.
+For example, this could enable extra tooltips that the player is not supposed to see during normal gameplay.
 
 ## Example
 ```squirrel
