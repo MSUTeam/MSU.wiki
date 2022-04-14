@@ -1,3 +1,5 @@
+* [System Functions](#system-functions)
+* [JavaScript/UI Functions](#javascriptui-functions)
 * [Settings Panel](#settings-panel)
 * [Settings Page](#settings-page)
 * [Settings Element](#settings-element)
@@ -64,6 +66,25 @@ local mySetting = <Mod>.ModSettings.getSetting( _settingID );
 ```
 Returns the setting with ID `_settingID`
 
+## JavaScript/UI Functions
+MSU settings are mirrored on the JS side of the game.
+This means they are easily accessible and adjustable via JavaScript
+with minimal performance overhead.
+
+### getSettingValue
+```js
+MSU.getSettingValue (_modID, _settingsID)
+// _modID and _settingID are strings
+```
+Returns the value of setting `_settingID` for the mod `_modID`.
+
+### setSettingValue
+```js
+MSU.setSettingValue (_modID, _settingsID, _value)
+// _modID and _settingID are strings
+// _value is any acceptable value for the setting
+```
+Sets the setting `_settingID` for the mod `_modID` to `_value`.
 
 ## Settings Panel
 A Settings Panel is created for each mod.
