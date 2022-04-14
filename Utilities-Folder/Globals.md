@@ -1,5 +1,9 @@
 * [isNull](#isnull)
+* [getMember](#getmember)
+* [getField](#getfield)
 * [isIn](#isin)
+* [isKindOf](#iskindof)
+* [asWeakTableRef](#asweaktableref)
 
 File path: `msu/utilities/misc.nut`
 
@@ -10,6 +14,24 @@ File path: `msu/utilities/misc.nut`
 ```
 Return true if `_object` is null or an instance of the Battle Brothers `WeakTableRef` class whose table is null.
 Returns false otherwise.
+
+### getMember
+```squirrel
+::MSU.getMember( _object, _key )
+// _object is a bb object or WeakTableRef
+// _key is a key in _object
+```
+Returns the value of `_key` in `_object`,
+with proper handling for when `_object` is a WeakTableRef.
+
+### getField
+```squirrel
+::MSU.getField( _object, _key )
+// _object is a bb object or WeakTableRef
+// _key is a key in _object
+```
+Returns the value of `_key` in `_object.m`,
+with proper handling for when `_object` is a WeakTableRef.
 
 ### isIn
 ```squirrel
@@ -33,3 +55,23 @@ The primary use case of this function is when it is unknown whether an object is
 ::logInfo(::MSU.isIn("Faces", _targetEntity.m)) // prints false
 ::logInfo(::MSU.isIn("Faces", _targetEntity.m, true)) // prints true because "Faces" exists in human.nut which player.nut inherits from
 ```
+
+### isKindOf
+```squirrel
+::MSU.isKindOf( _object, _className )
+// _object is a bb object or a WeakTableRef
+// _className is a string
+```
+Returns true if `_object` is a bb instance of the bb class `_className`.\
+Returns `false` otherwise.
+
+This is superior to both [mod_hooks](https://www.nexusmods.com/battlebrothers/mods/42) `mods_isClass`
+and vanilla `isKindOf` because it properly handles a WeakTableRef.
+
+### asWeakTableRef
+```squirrel
+::MSU.asWeakTableRef( _object )
+// _object is a bb object or a WeakTableRef
+```
+Returns a WeakTableRef to `_object`,
+if `_object` is already a WeakTableRef then returns `_object`.
