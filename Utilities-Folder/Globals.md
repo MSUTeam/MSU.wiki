@@ -5,7 +5,7 @@
 * [isKindOf](#iskindof)
 * [asWeakTableRef](#asweaktableref)
 
-File path: `msu/utilities/misc.nut`
+File path: `msu/utilities/globals.nut`
 
 ### isNull
 ```squirrel
