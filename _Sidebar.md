@@ -3,7 +3,7 @@
     - [[Exceptions]]
     - [[Logging]]
     - [[Math]]
-    - [[Miscellaneous/Global|Misc]]
+    - [[Globals]]
     - [[Skills]]
     - [[String]]
     - [[Tile]]
