@@ -13,7 +13,7 @@ but turn off specific parts when distributing the mod.
 
 ## Flags
 Every mod has a default flag that is passed to the debug functions.
-This allows for simple syntax, such as `<Mod>.printLog("text")`.
+This allows for simple syntax, such as `<Mod>.printLog("text")` or `if (<Mod>.Debug.isEnabled())`.
 
 If you want more granularity,
 you can [add further flags](#setFlag) to turn debug on and off
