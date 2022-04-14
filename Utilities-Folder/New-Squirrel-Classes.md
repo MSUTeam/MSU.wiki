@@ -65,14 +65,21 @@ Iterates over all the elements in the Ordered Map,
 calling `_function` on them and passing:\
 `_key`: the current key being iterated over\
 `_value`: the current value being iterated over\
-`_idx`: the internal position of being iterated over
+`_idx`: the internal position of the `_key` being iterated over
 
 ### Filter
 ```squirrel
 <OrderedMap>.filter( _function )
-// _function is a function with _key, _val parameters
+// _function is a function with _key, _val, _idx parameters
 ```
-TODO
+Works just like `<Array>.filter(_function)`
+except for the different function parameters.
+Iterates over all the elements in the Ordered Map,
+and adding them to a new Ordered Map if `_function` returns `true`.
+Then returns the new Ordered Map.\
+`_key`: the current key being iterated over\
+`_value`: the current value being iterated over\
+`_idx`: the internal position of the `_key` being iterated over
 
 ### Map
 ```squirrel
@@ -89,7 +96,7 @@ calling `_function` on them and adding them to a new Ordered Map.
 Then returns the new Ordered Map.\
 `_key`: the current key being iterated over\
 `_value`: the current value being iterated over\
-`_idx`: the internal position of being iterated over
+`_idx`: the internal position of the `_key` being iterated over
 
 ### values
 ```squirrel
