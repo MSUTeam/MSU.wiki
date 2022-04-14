@@ -26,6 +26,7 @@ it also prints the memory address of each object passed by reference.
 Prints `_data` so that if it is an array or table,
 any elements inside of it will also be displayed as appropriate
 for their type.\
-Prints the elements of any arrays or tables up to `_maxDepth`.\
+Calls itself recursively on the elements of any arrays or tables
+up to `_maxDepth`.\
 If `_advanced` is set to true,
 it also prints the memory address of each object passed by reference.

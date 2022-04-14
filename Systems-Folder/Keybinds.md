@@ -124,7 +124,7 @@ when any [key combination](#key-combinations) in `_keyCombinations`
 is in the correct `_keyState`
 and the game is in the [game state](#game-state) `_state`.
 
-### Javascript Keybind
+### JavaScript Keybind
 ```squirrel
 <Mod>.Keybinds.addJSKeybind( _id, _keyCombinations, _name = null, _description = "" )
 // _id, _keyCombinations, _name and _description are all strings
