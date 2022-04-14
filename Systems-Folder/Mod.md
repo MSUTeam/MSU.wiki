@@ -19,7 +19,11 @@ like ModSettings.
 
 ## System Addons
 [Debug](Debug)
+
 [Keybinds](Keybinds)
+
 [Mod Settings](Mod-Settings)
+
 [Serialization](Serialization)
+
 [Persistent Data](Persistent-Data)
