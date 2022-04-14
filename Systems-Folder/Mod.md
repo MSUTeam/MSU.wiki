@@ -16,3 +16,10 @@ MSU will handle any semantic version according to specification.\
 `::mods_registerMod`.\
 `_name` is how the mod will be identified to users within MSU systems
 like ModSettings.
+
+## System Addons
+[Debug](Debug)
+[Keybinds](Keybinds)
+[Mod Settings](Mod-Settings)
+[Serialization](Serialization)
+[Persistent Data](Persistent-Data)
