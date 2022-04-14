@@ -4,6 +4,7 @@
 * [InvalidValue](#invalidvalue)
 * [InvalidType](#invalidtype)
 * [DuplicateKey](#duplicatekey)
+* [Example](#Example)
 
 File path: `msu/utilities/exceptions.nut`
 
@@ -43,3 +44,19 @@ the type expected by the function.
 ### <a name=duplicatekey>`DuplicateKey( _key )`</a>
 Thrown when trying to set a key that already exists in a table,
  and the table is designed to rely on a single assignment to that key.
+
+ ### Example
+ ```squirrel
+ ::MSU.asWeakTableRef <- function( _object )
+{
+    if (typeof _object == "instance")
+    {
+        if (_object instanceof ::WeakTableRef) return _object;
+        throw ::MSU.Exception.InvalidType(_object);
+    }
+    return ::WeakTableRef(_object);
+}
+
+// The above code will throw the InvalidType exception if _object is an
+// instance of a class other than ::WeakTableRef.
+```
