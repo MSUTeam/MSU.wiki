@@ -15,6 +15,8 @@ might want to keep his planned builds between campaigns.
 It relies on [[BBParser]]
 to read through the log.html file 
 and find specific commands.
+Parsed commands will be saved in a `Battle Brothers\data\mod_config\<modID>\<fileID>.nut` file.
+For example: `Battle Brothers\data\mod_config\mod_msu\ModSetting.nut`
 
 ## Mod Settings and Keybinds
 The [[Mod Settings]] and [[Keybinds]] systems are integrated with PersistentData.
