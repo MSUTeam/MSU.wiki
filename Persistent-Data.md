@@ -16,7 +16,7 @@ but can be extended to other mod functionality as well.
 For example, 
 the user of [Plan your Perks](https://www.nexusmods.com/battlebrothers/mods/452)
 might want to keep his planned builds between campaigns.
-It relies on [[BBParser]]
+It relies on [BBParser](https://github.com/MSUTeam/BBParser)
 to read through the log.html file 
 and find specific commands.
 Parsed commands will be saved in a `Battle Brothers\data\mod_config\<modID>\<fileID>.nut` file.
