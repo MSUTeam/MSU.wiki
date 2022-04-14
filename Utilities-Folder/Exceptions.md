@@ -41,6 +41,5 @@ Thrown when the type of a passed argument doesn't match
 the type expected by the function.
 
 ### <a name=duplicatekey>`DuplicateKey( _key )`</a>
-Thrown when trying to add a value to a table at a key
-that already has a value assigned to it,
-and the table is designed to rely on a single assignment to a key.
+Thrown when trying to set a key that already exists in a table,
+ and the table is designed to rely on a single assignment to that key.
