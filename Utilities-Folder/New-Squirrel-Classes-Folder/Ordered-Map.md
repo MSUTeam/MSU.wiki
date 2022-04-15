@@ -27,13 +27,13 @@ local orderedMap = ::MSU.Class.OrderedMap( _table = null );
 ```
 If `_table` is `null`, the Ordered Map initializes empty,
 if it isn't, after initilization the Ordered Map calls
-`this.addTable(_table, true)`.
+`this.addTable(_table)`.
 
 ## Functions
 
 ### addTable
 ```squirrel
-<OrderedMap>.addTable( _table, _overwrite = false );
+<OrderedMap>.addTable( _table, _overwrite = true );
 // _table is a table
 // _overwrite is a boolean
 ```
