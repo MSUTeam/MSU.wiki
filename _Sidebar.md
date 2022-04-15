@@ -4,7 +4,7 @@
     - [[Logging]]
     - [[Math]]
     - [[Globals]]
-    - [[Skills]]
+    - [Skills](skills-utilities)
     - [[String]]
     - [[Tile]]
     - [[Type Checkers]]

@@ -15,6 +15,9 @@ Easily printing additional information to the console.
 ## [[Math]]
 Math related functions not included in `::Math`.
 
+## [Skills](skills-utilities)
+Some utility functions related to skills.
+
 ## [[String]]
 Simplifying string manipulation.
 
