@@ -1,6 +1,6 @@
 MSU adds a variety of systems
 all of which are interacted with using a [[Mod]] object
-and its addons.
+and its addons. Systems are accessed from a mod object using `<Mod>.SystemName`.
 
 Currently MSU adds the following systems:
 ### [[Debug]]

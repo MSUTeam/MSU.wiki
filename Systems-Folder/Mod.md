@@ -6,6 +6,9 @@ for example MSU stores its mod object in `::MSU.Mod`.
 A mod object can also be retrieved via `::MSU.getMod(_modID)`.
 When referencing a mod object in this wiki, we will be using `<Mod>` as an alias.
 
+* [Constructor](#constructor)
+* [Systems access](#systems-access)
+
 ## Constructor
 ```squirrel
 ::YourNamespace.Mod <- ::MSU.Class.Mod( _id, _version, _name = null);
@@ -20,19 +23,10 @@ MSU will handle any semantic version according to specification.\
 like ModSettings. 
 If it is left empty, it will be set to `_id`.
 
-## System Addons
-[Debug](Debug)
-* [printLog/printWarning/printError](Debug#printxyz)
-* [setFlag](Debug#setFlag)
-* [setFlags](Debug#setFlags)
-* [enable](Debug#enable)
-* [disable](Debug#disable)
-* [isEnabled](Debug#isEnabled)
-
-[Keybinds](Keybinds)
-
-[Mod Settings](Mod-Settings)
-
-[Serialization](Serialization)
-
-[Persistent Data](Persistent-Data)
+## Systems access
+All the [[systems]] can be accessed via the mod object using the following syntax:
+* [[Debug]] - `<Mod>.Debug`
+* [[Keybinds]] - `<Mod>.Keybinds`
+* [[Mod Settings]] - `<Mod>.ModSettings`
+* [[Serialization]] - `<Mod>.Serialization`
+* [[Persistent Data]] - `<Mod>.PersistentData`
