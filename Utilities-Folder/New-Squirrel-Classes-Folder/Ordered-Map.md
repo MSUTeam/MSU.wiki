@@ -33,7 +33,7 @@ if it isn't, after initilization the Ordered Map calls
 
 ### addTable
 ```squirrel
-<OrderedMap>.addAraddTableray( _table, _overwrite = false );
+<OrderedMap>.addTable( _table, _overwrite = false );
 // _table is a table
 // _overwrite is a boolean
 ```
