@@ -26,7 +26,7 @@ local orderedMap = ::MSU.Class.OrderedMap( _table = null );
 // _table is a table
 ```
 If `_table` is `null`, the Ordered Map initializes empty,
-if it isn't, after initilization the Ordered Map calls
+if it isn't, after initialization the Ordered Map calls
 `this.addTable(_table)`.
 
 ## Functions

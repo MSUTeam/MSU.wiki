@@ -30,7 +30,7 @@ local weightedContainer = ::MSU.Class.WeightedContainer( _array = null );
 // _array is an array
 ```
 If `_array` is `null`, the Weighted Container initializes empty,
-if it isn't, after initilization the Weighted Container calls
+if it isn't, after initialization the Weighted Container calls
 `this.addArray(_array)`.
 
 ## Forced Elements
