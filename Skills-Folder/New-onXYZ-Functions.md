@@ -103,7 +103,7 @@ onAffordablePreview( _skill, _movementTile )
 // _skill is the skill whose use is being previewed. Will be null if the preview is a movement instead of skill usage.
 // _movementTile is the furthest tile that can be moved to while previewing a movement. Will be null if if the preview is a skill usage instead of movement.
 ```
-This allows skills to modify the preview costs of other skills. See [modifying preview costs]() for details (TODO).
+This allows skills to modify the preview costs of other skills. See [[Affordability Preview]] for details.
 
 ## Other
 ### onAfterDamageReceived
