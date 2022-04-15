@@ -72,7 +72,7 @@ after the weapon has been created:
 // _weaponType is a key in ::Const.Items.WeaponType
 // _setupCategories is a boolean
 ```
-`_weaponType` can also be a list of `|` separates keys.\
+`_weaponType` can also be a list of `|` separated keys.\
 If `_setupCategories` is true,
 MSU will recreate the `this.m.Categories` of the weapon.
 
