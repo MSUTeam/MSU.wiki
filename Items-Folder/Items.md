@@ -1,6 +1,6 @@
 * [New Functions](#new-functions)
-	* [onAfterUpdateProperties](onAfterUpdateProperties)
-	* [getSkills](getSkills)
+	* [onAfterUpdateProperties](#onAfterUpdateProperties)
+	* [getSkills](#getSkills)
 	* [getStaminaModifier](#getStaminaModifier)
 * [Item Types](#item-types)
 	* [Create a new item type](#create-a-new-item-type)
