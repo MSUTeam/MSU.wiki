@@ -129,7 +129,7 @@ and calls `_function` on them.
 // _weight is its corresponding weight
 ```
 Iterates over all the elements of the Weighted Container
-and adds the the return value of calling `function` on them
+and adds the the return value of calling `_function` on them
 to a new Weighted Container which it then returns.
 
 ### filter
