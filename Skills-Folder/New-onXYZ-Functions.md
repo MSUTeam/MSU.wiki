@@ -73,7 +73,7 @@ onOtherActorDeath( _killer, _victim, _skill, _deathTile, _corpseTile, _fatalityT
 // _killer is an actor who killed _victim. Can be null if there is no killer
 // _victim is the dying actor
 // _skill is the skill used to kill
-// _deathTile is the tile on which the dying entity was placed when the killing blow was struck. It will be null if the actor died while `isPlacedOnMap()` is false
+// _deathTile is the tile on which the dying entity was placed when the killing blow was struck
 // _corpseTile is the tile on which the dying entity's corpse spawned. Can be null if no valid corpse tile existed
 // _fatalityType is the type of fatality of this kill
 ```
