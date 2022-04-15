@@ -1,3 +1,4 @@
+* [Description](#description)
 * [Flags](#flags)
 * [printXYZ](#printxyz)
 * [setFlag](#setflag)
@@ -6,6 +7,8 @@
 * [disable](#disable)
 * [isEnabled](#isenabled)
 * [Example](#example)
+
+## Description
 
 MSU adds functionality to improve the debugging capabilites of the user.
 It allows the user to leave debugging information in the code,

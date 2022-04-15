@@ -1,5 +1,8 @@
-* [Checking Savegame Version](#checking-savegame-version)
+* [Description](#description)
+* [Checking Savegame Version of Mod](#checking-savegame-version-of-mod)
 * [Example](#example)
+
+## Description
 
 The serialization system adds an easy way for a modder to handle serialization
 across different mod versions,
@@ -11,7 +14,7 @@ if (_in.getMetaData().getVersion() >= someVersion)
 }
 ```
 
-# Checking Savegame Version
+## Checking Savegame Version of Mod
 ```squirrel
 <Mod>.Serialization.isSavedVersionAtLeast( _version, _metaData )
 // _version is a string
@@ -24,7 +27,7 @@ on the `_in` argument passed to the `onDeserialize` function.
 This function returns true if the loaded savegame had at least `_version`
 of our mod when it was saved.
 
-# Example
+## Example
 ```squirrel
 local mymod = ::MSU.Class.Mod("mymod", "2.1.1", "My Mod");
 

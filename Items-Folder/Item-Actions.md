@@ -1,8 +1,11 @@
+* [Description](#description)
 * [Item action order](#item-action-order)
 * [Item action cost](#item-action-cost)
 * [onPayForItemAction](#onPayForItemAction)
 * [Example One](#example-one)
 * [Example Two](#example-two)
+
+## Description
 
 Item Action refers to swapping/equipping/removing items on a character during combat. MSU completely overhauls how the action point costs for this are handled. Now you can add skills that modify how many Action Points it costs to swap items, depending on what kind of items they are. This is accomplished via three things:
 

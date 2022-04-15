@@ -1,12 +1,15 @@
-Thanks to the flexibility of the [base values saving](skill-base-values) feature in MSU, it is possible to implement skills which incrementally modify the Action Point and Fatigue costs of skills based on their usage. For example, let's imagine a case where every use of the Thrust skill reduces the Fatigue Cost of the next Thrust attack by 15% or each tile moved reduces the Action Point cost of the next attack by 1.
-
-While this is implementable in code, this leads to an issue: while the player is previewing the use of a skill, or a movement, the UI updates the affordability prediction of the skills. For example if a skill costs 6 AP, and if the player is moving 2 tiles, this will reduce the AP cost of the skill to 4, but after having completed the move the player will be left with 4 AP, even though the skill will be affordable, the UI will predict the skill to be not affordable as it assumes that the skill costs 6 AP. Only after having completed the move will the UI update properly as the skill's cost is reduced to 4 AP at that time. This is highly misleading for the player. MSU solves this problem by allowing you to specify in such skills how they should modify the affordability preview.
-
+* [Description](#description)
 * [onAffordablePreview](#onAffordablePreview)
 * [modifyPreviewField](#modifyPreviewField)
 * [modifyPreviewProperty](#modifyPreviewProperty)
 * [addPreviewApplicableFunction](#addPreviewApplicableFunction)
 * [Example](#example)
+
+## Description
+
+Thanks to the flexibility of the [base values saving](skill-base-values) feature in MSU, it is possible to implement skills which incrementally modify the Action Point and Fatigue costs of skills based on their usage. For example, let's imagine a case where every use of the Thrust skill reduces the Fatigue Cost of the next Thrust attack by 15% or each tile moved reduces the Action Point cost of the next attack by 1.
+
+While this is implementable in code, this leads to an issue: while the player is previewing the use of a skill, or a movement, the UI updates the affordability prediction of the skills. For example if a skill costs 6 AP, and if the player is moving 2 tiles, this will reduce the AP cost of the skill to 4, but after having completed the move the player will be left with 4 AP, even though the skill will be affordable, the UI will predict the skill to be not affordable as it assumes that the skill costs 6 AP. Only after having completed the move will the UI update properly as the skill's cost is reduced to 4 AP at that time. This is highly misleading for the player. MSU solves this problem by allowing you to specify in such skills how they should modify the affordability preview.
 
 ### onAffordablePreview
 ```squirrel

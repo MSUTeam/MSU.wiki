@@ -1,11 +1,4 @@
-MSU adds a robust and flexible `DamageType` system for skills. The purpose of this system is to allow skills to deal a variety of damage types and to streamline the injuries system. This system also eliminates the need to use `this.m.InjuriesOnBody` and `this.m.InjuriesOnHead` in skills. Only the `DamageType` needs to be defined.
-
-Each skill now has a parameter called `this.m.DamageType` which can be set during the skill’s `create()` function. This parameter is a [[weighted container]] which contains damage types as its elements.
-
-When attacking a target, the skill pulls a weighted random `DamageType` from its `this.m.DamageType`. The rolled damage type is then passed to the `_hitInfo` during `onBeforeTargetHit`. The type of injuries the skill can inflict is also determined at this point based on what type of damage it rolled, and which part of the body is going to be hit. The skill’s rolled damage type’s Probability is also passed to `_hitInfo`. This allows the target to access this information and receive different effects depending on how much weight of that `DamageType` the skill has.
-
-MSU also adds the damage types of a skill to the skill’s tooltip automatically including their relative probabilities. This info is hidden by default but can be enabled by enabling the "ExpandedSkillDescriptions" setting of the MSU mod.
-
+* [Description](#description)
 * [Damage type](#damage-type)
     * [Create a new damage type](#create-a-new-damage-type)
     * [Get a damage type's name](#get-a-damage-types-name)
@@ -16,6 +9,16 @@ MSU also adds the damage types of a skill to the skill’s tooltip automatically
     * [Get a skill's damage type](#get-a-skills-damage-type)
     * [Working with a skill's damage type](#working-with-a-skills-damage-type)
     * [Getting damage type info during an attack](#getting-damage-type-info-during-an-attack)
+
+## Description
+
+MSU adds a robust and flexible `DamageType` system for skills. The purpose of this system is to allow skills to deal a variety of damage types and to streamline the injuries system. This system also eliminates the need to use `this.m.InjuriesOnBody` and `this.m.InjuriesOnHead` in skills. Only the `DamageType` needs to be defined.
+
+Each skill now has a parameter called `this.m.DamageType` which can be set during the skill’s `create()` function. This parameter is a [[weighted container]] which contains damage types as its elements.
+
+When attacking a target, the skill pulls a weighted random `DamageType` from its `this.m.DamageType`. The rolled damage type is then passed to the `_hitInfo` during `onBeforeTargetHit`. The type of injuries the skill can inflict is also determined at this point based on what type of damage it rolled, and which part of the body is going to be hit. The skill’s rolled damage type’s Probability is also passed to `_hitInfo`. This allows the target to access this information and receive different effects depending on how much weight of that `DamageType` the skill has.
+
+MSU also adds the damage types of a skill to the skill’s tooltip automatically including their relative probabilities. This info is hidden by default but can be enabled by enabling the "ExpandedSkillDescriptions" setting of the MSU mod.
 
 ## Damage type
 Damage types are contained in a new table created by MSU: `::Const.Damage.DamageType`. By default the following damage types are defined which correspond to the kinds of injuries attacks can inflict in vanilla BB:

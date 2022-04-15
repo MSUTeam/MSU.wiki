@@ -1,7 +1,12 @@
-Some features of MSU, such as [ItemType names](Items#create-a-new-item-type) and skill [DamageType names](Damage-Type#create-a-new-damage-type) only appear in tooltips if certain MSU settings are enabled. Therefore, if your mod depends on this information, you should **enable** the setting and **lock** it to prevent it from getting disabled.
-
+* [Description](#description)
+* [Settings](#settings)
 * [ExpandedSkillTooltips](#expandedskilltooltips)
 * [ExpandedItemTooltips](#expandeditemtooltips)
+
+## Description
+Some features of MSU, such as [ItemType names](Items#create-a-new-item-type) and skill [DamageType names](Damage-Type#create-a-new-damage-type) only appear in tooltips if certain MSU settings are enabled. Therefore, if your mod depends on this information, you should **enable** the setting and **lock** it to prevent it from getting disabled.
+
+## Settings
 
 ### ExpandedSkillTooltips
 ```squirrel

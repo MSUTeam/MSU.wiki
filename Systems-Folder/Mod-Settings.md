@@ -1,3 +1,4 @@
+* [Description](#description)
 * [System Functions](#system-functions)
 * [JavaScript/UI Functions](#javascriptui-functions)
 * [Settings Panel](#settings-panel)
@@ -11,6 +12,8 @@
         + [Keybind Setting](#keybind-setting)
     - [Settings Divider](#settings-divider)
 * [Example](#example)
+
+## Description
 
 This system is a save-compatible, automated way
 of managing and displaying mod settings

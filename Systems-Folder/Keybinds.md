@@ -1,3 +1,4 @@
+* [Description](#description)
 * [Info](#info)
     - [Key Combinations](#key-combinations)
         + [Example](#key-combinations-example)
@@ -10,6 +11,8 @@
 * [Add a divider](#add-a-divider)
 * [Example](#example)
 * [Key Reference](#key-reference)
+
+## Description
 
 This system allows a mod to easily add a user-configurable function
 to be run when a user presses a specific key-combination.
