@@ -43,7 +43,7 @@ This function can be used during [onAffordablePreview](#onAffordablePreview) of 
 
 ### addPreviewApplicableFunction
 ```squirrel
-<skill>.addPreviewApplicableFunction( _name )
+::MSU.Skills.addPreviewApplicableFunction( _name )
 // _name is a string which is the name of a function in skill.nut
 ```
 Makes this function subject to MSU's affordability preview modifications. This is essential, for example, for mods which may want to add new kinds of affordability calculation functions e.g. `<skill>.isAffordableBasedOnMana()` etc.
