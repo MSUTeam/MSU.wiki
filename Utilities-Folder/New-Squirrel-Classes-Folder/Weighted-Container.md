@@ -118,7 +118,7 @@ in the Weighted Container.
 // _item is an element of the Weighte Container
 // _weight is its corresponding weight
 ```
-Iterates over all elements in the Weighted Container
+Iterates over all the elements of the Weighted Container
 and calls `_function` on them.
 
 ### map
@@ -129,7 +129,8 @@ and calls `_function` on them.
 // _weight is its corresponding weight
 ```
 Iterates over all elements in the Weighted Container
-and adds them to a new Weighted Container after calling `_function` on them.
+and adds the the return value of calling `function` on them
+to a new Weighted Container which it then returns.
 
 ### filter
 ```squirrel
@@ -138,8 +139,9 @@ and adds them to a new Weighted Container after calling `_function` on them.
 // _item is an element of the Weighte Container
 // _weight is its corresponding weight
 ```
-Iterates over all elements in the Weighted Container
+Iterates over all the elements of the Weighted Container
 and adds them to a new Weighted Container if `_function` returns `true`.
+It returns this new Weighted Container.
 
 ### clear
 ```squirrel
