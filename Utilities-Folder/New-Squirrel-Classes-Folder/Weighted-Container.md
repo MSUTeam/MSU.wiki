@@ -37,7 +37,7 @@ if it isn't, after initilization the Weighted Container calls
 Any elements with negative weights are considered forced.
 Forced elements are elements that have effectively infinite weight.
 If any forced element is present, no non-forced elements can be rolled.
-Forced elements are considered having equal weight to each other.
+Forced elements are considered as having equal weight to each other.
 
 ## Excluded Elements
 Excluded elements are those passed as an array for a function
