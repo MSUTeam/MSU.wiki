@@ -182,6 +182,16 @@ function set( _value )
 ```
 Sets the value of the setting to `_value`.
 
+### setChangeLogging
+```squirrel
+function setChangeLogging( _bool )
+// _bool is a boolean
+```
+Sets whether the setting should use the [[Persistent Data]] system
+to save the setting across campaigns
+if the player is using [BBParser](https://www.github.com/MSUTeam/BBParser)
+`true` by default.
+
 ### Callbacks
 Setting callbacks are functions that accept a `_newValue` argument.
 These are called with `this` being the setting they are assigned to.
