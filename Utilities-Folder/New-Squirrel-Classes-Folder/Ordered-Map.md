@@ -56,7 +56,7 @@ The keys and values are the keys and values for the table.
 
 ### in / contains
 ```squirrel
-<OrderedMap>.contains( _value );
+<OrderedMap>.contains( _key );
 // Returns a bool
 ```
 When using `in` on an Ordered Map,
