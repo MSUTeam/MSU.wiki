@@ -153,7 +153,8 @@ This function is called when the time of day reaches Morning. This is different 
 ```squirrel
 onUpdateLevel()
 ```
-This function is called when the player character levels up.
+This function is called when the player character levels up.\
+Use `this.getContainer().getActor().getLevel()` to get the current level of the player.
 
 ### onEnterSettlement
 ```squirrel
