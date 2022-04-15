@@ -1,10 +1,14 @@
 MSU adds useful functionality to various miscellaneous classes.
 
+* [player](#player)
 * [turn_sequence_bar](#turn-sequence-bar)
 	* [Check active entity](#check-active-entity)
 * [tactical_entity_manager](#tactical_entity_manager)
 	* [Get all actors allied with a given faction](#get-all-actors-allied-with-a-given-faction)	
 	* [Get all actors hostile to a given faction](#get-all-actors-hostile-to-a-given-faction)
+
+## player
+A new slot is added to the `m` table of the `player` class: `this.m.LevelUpsSpent`. This is an integer and stores the value of the total number of attribute level ups spent by this character.
 
 ## turn_sequence_bar
 ### Check active entity
