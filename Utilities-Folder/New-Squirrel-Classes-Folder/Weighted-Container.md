@@ -128,7 +128,7 @@ and calls `_function` on them.
 // _item is an element of the Weighte Container
 // _weight is its corresponding weight
 ```
-Iterates over all elements in the Weighted Container
+Iterates over all the elements of the Weighted Container
 and adds the the return value of calling `function` on them
 to a new Weighted Container which it then returns.
 
