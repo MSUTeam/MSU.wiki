@@ -1,24 +1,55 @@
-MSU adds the following onXYZ functions to all skills. These functions are called on all skills of an actor whenever they trigger.
+* [Create a new skill event](#create-a-new-skill-event)
+* [MSU added events](#msu-added-events)
+  * [Skill execution](#Skill-execution)
+    * [onBeforeAnySkillExecuted](#Skill-execution)
+    * [onAnySkillExecuted](#Skill-execution)
+  * [Actor movement](#Actor-movement)
+    * [onMovementStarted](#onMovementStarted)
+    * [onMovementFinished](#onMovementFinished)
+    * [onMovementStep](#onMovementStep)
+  * [Actor death](#Actor-death)
+    * [onDeathWithInfo](#onDeathWithInfo)
+    * [onOtherActorDeath](#onOtherActorDeath)
+  * [Tooltips](#Tooltips)
+    * [onQueryTooltip](#onQueryTooltip)
+    * [onGetHitFactors](#onGetHitFactors)
+    * [onAffordablePreview](#onAffordablePreview)
+  * [Other](#Other)
+    * [onAfterDamageReceived](#onAfterDamageReceived)
+    * [onNewMorning](#onNewMorning)
+    * [onUpdateLevel](#onUpdateLevel)
+    * [onEnterSettlement](#onEnterSettlement)
 
-* [Skill execution](#Skill-execution)
-  * [onBeforeAnySkillExecuted](#Skill-execution)
-  * [onAnySkillExecuted](#Skill-execution)
-* [Actor movement](#Actor-movement)
-  * [onMovementStarted](#onMovementStarted)
-  * [onMovementFinished](#onMovementFinished)
-  * [onMovementStep](#onMovementStep)
-* [Actor death](#Actor-death)
-  * [onDeathWithInfo](#onDeathWithInfo)
-  * [onOtherActorDeath](#onOtherActorDeath)
-* [Tooltips](#Tooltips)
-  * [onQueryTooltip](#onQueryTooltip)
-  * [onGetHitFactors](#onGetHitFactors)
-  * [onAffordablePreview](#onAffordablePreview)
-* [Other](#Other)
-  * [onAfterDamageReceived](#onAfterDamageReceived)
-  * [onNewMorning](#onNewMorning)
-  * [onUpdateLevel](#onUpdateLevel)
-  * [onEnterSettlement](#onEnterSettlement)
+# Create a new skill event
+MSU allows modders to easily create new events in `skill.nut` without having to manually hook different files. This is done as follows:
+```squirrel
+::MSU.Skills.addEvent( _name, _function = null, _update = true, _aliveOnly = false )
+// _name is a string
+// _function is a function
+// _update is a boolean
+// _aliveOnly is a boolean
+```
+The above code will create a new event function in `skill.nut` and `skill_container.nut` with the name of `_name`. If `_function` is null, then a new empty function is used otherwise the passed function will be used as the event. If `_update` is true then skill_container `update()` is called at the end of the event. If `_aliveOnly` is true then the events will only be called as long as the actor is alive.
+
+### Example
+```squirrel
+::MSU.Skills.addEvent( "onSomeTrigger")
+```
+The above code will create a new event called "onSomeTrigger" which can then be triggered from any part of the code. For example, one could write in an actor file:
+```squirrel
+// inside some function
+this.getSkills().onSomeTrigger();
+```
+The function can then be overwritten manually just like other similar functions in individual skills. For example, in a new perk called myNewPerk, one can write:
+```squirrel
+function onSomeTrigger()
+{
+  // stuff to do when this event triggers
+}
+```
+
+# MSU added events
+MSU adds the following onXYZ functions to all skills. These functions are called on all skills of an actor whenever they trigger.
 
 ## Skill execution
 ```squirrel
