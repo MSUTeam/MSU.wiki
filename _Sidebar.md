@@ -24,6 +24,7 @@
     - [[Weapons]]
 * [[Skills]]
     - [[Base Values|Skill-Base-Values]]
+    - [[Damage Type]]
     - [[Injuries]]
     - [[New onXYZ Functions|New-onXYZ-Functions]]
 * [[Party Speed]]
