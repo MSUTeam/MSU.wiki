@@ -4,7 +4,7 @@
 * [InvalidValue](#invalidvalue)
 * [InvalidType](#invalidtype)
 * [DuplicateKey](#duplicatekey)
-* [Example](#Example)
+* [Example](#example)
 
 File path: `msu/utilities/exceptions.nut`
 
@@ -17,33 +17,51 @@ and accept a single argument
 which is then converted to a string via `.tostring()`
 and printed in the exception's text.
 
-### <a name=keynotfound>`KeyNotFound( _key )`</a>
+### KeyNotFound
+```squirrel
+::MSU.Exception.KeyNotFound( _key )
+```
 Thrown when attempting to access a value of a table/instance
 when the key doesn't exist.
 
-### <a name=notconnected>`NotConnected( _screen = "" )`</a>
+### NotConnected
+```squirrel
+::MSU.Exception.NotConnected( _screen = "" )
+```
 Thrown by a `ui_screen` if attempting to interact with a JSHandle
 that hasn't been initialized yet.
 Vanilla fails silently in these situations which can be undesirable
 when trying to debug a mod.
 
-### <a name=alreadyinstate>`AlreadyInState( _screen = "" )`</a>
+### AlreadyInState
+```squirrel
+::MSU.Exception.AlreadyInState( _screen = "" )
+```
 Thrown by a `ui_screen` if attempting to show a screen that is already shown
 or hide a screen that is already hidden.
 Vanilla fails silently in these situations which can be undesirable
 when trying to debug a mod.
 
-### <a name=invalidvalue>`InvalidValue( _string = "" )`</a>
+### InvalidValue
+```squirrel
+::MSU.Exception.InvalidValue( _string = "" )
+```
 Thrown when the type of a passed argument is correct
 but its value is unacceptable.
 
-### <a name=invalidtype>`InvalidType( _string = "" )`</a>
+### InvalidType
+```squirrel
+::MSU.Exception.InvalidType( _string = "" )
+```
 Thrown when the type of a passed argument doesn't match
 the type expected by the function.
 
-### <a name=duplicatekey>`DuplicateKey( _key )`</a>
-Thrown when trying to set a key that already exists in a table,
- and the table is designed to rely on a single assignment to that key.
+### DuplicateKey
+```squirrel
+::MSU.Exception.DuplicateKey( _key )
+```
+Thrown when trying to set a key that already exists in a table, 
+and the table is designed to rely on a single assignment to that key.
 
  ### Example
  ```squirrel
