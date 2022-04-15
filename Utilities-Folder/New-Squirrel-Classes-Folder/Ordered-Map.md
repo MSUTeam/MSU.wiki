@@ -97,6 +97,9 @@ calling `_function` on them and passing:\
 ```squirrel
 <OrderedMap>.filter( _function )
 // _function is a function with _key, _val, _idx parameters
+// _key is a key in the OrderedMap
+// _val is a value in the OrderedMap corresponding to _key
+// idx is an int
 ```
 Works just like `<Array>.filter(_function)`
 except for the different function parameters.
