@@ -10,6 +10,8 @@
     - [[Type Checkers]]
     - [[Utils]]
     - [[New Squirrel Classes]]
+        - [[Weighted Container]]
+        - [[Ordered Map]]
 * [[Systems]]
     - [[Mod]]
     - [[Debug]]

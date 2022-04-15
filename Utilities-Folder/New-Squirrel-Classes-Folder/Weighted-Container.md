@@ -1,0 +1,221 @@
+File Path: `msu/classes/weighted_container.nut`
+
+A Weighted Container is an easy way
+to store an array of values with assigned weights,
+and then randomly select a value from the container.
+
+* [Constructor](#constructor)
+* [Forced Elements](#forced-elements)
+* [Excluded Elements](#excluded-elements)
+* [Functions](#functions)
+    * [addArray](#addArray)
+    * [add](#add)
+    * [contains](#contains)
+    * [remove](#remove)
+    * [getWeight](#getWeight)
+    * [setWeight](#setWeight)
+    * [apply](#apply)
+    * [map](#map)
+    * [filter](#filter)
+    * [clear](#clear)
+    * [max](#max)
+    * [rand](#rand)
+    * [roll](#roll)
+    * [rollChance](#rollChance)
+    * [toArray](#toArray)
+
+## Constructor
+```squirrel
+local weightedContainer = ::MSU.Class.WeightedContainer( _array = null );
+// _array is an array
+```
+If `_array` is `null`, the Weighted Container initializes empty,
+if it isn't, after initilization the Weighted Container calls
+`this.addArray(_array)`.
+
+## Forced Elements
+Any elements with negative weights are considered forced.
+Forced elements are elements that have effectively infinite weight.
+If any forced element is present, no non-forced elements can be rolled.
+Forced elements are considered having equal weight to each other.
+
+## Excluded Elements
+Excluded elements are those passed as an array for a function
+to be completely excluded from the list of elements it considers.
+Their weight is effectively set to 0 for the lifetime of the function.
+
+## Functions
+
+### addArray
+```squirrel
+<WeightedContainer>.addArray( _array );
+// _array is an array of length 2 arrays
+```
+Calls `this.add(element[1], element[0])` on each element in the array.
+Therefore, each element in `_array` must be a length 2 array whose first element
+is the weight and the second element the item to be stored.
+
+### add
+```squirrel
+<WeightedContainer>.add( _item, _weight = 1 )
+// _item can be any data type
+// _weight is an integer or float
+```
+If `_item` is an element of the Weighted Container,
+increases its weight by `_weight`.
+Adds `_item` to the container with weight `_weight` otherwise.
+A negative weight makes an element [forced](#forced-elements).
+
+### contains
+```squirrel
+<WeightedContainer>.contains( _item )
+// _item can be any data type
+```
+Returns `true` if `_item` is an element of the Weighted Container.\
+Returns `false` otherwise.
+
+### remove
+```squirrel
+<WeightedContainer>.remove( _item )
+// _item can be any data type
+```
+Removes `_item` from the Weighted Container
+
+### getProbability
+```squirrel
+<WeightedContainer>.getProbability( _item, _exclude = null )
+// _item is an element in the Weighted Container
+// _exclude is an array
+```
+Returns the float probability of rolling `_item` when calling `roll()`.\
+`_exclude` is an array of elements in the Weighted Container that should be [excluded](#excluded-elements) from a roll.\
+Throws `::MSU.Exception.KeyNotFound` if `_item` doesn't exist
+in the Weighted Container.
+
+### getWeight
+```squirrel
+<WeightedContainer>.getWeight( _item )
+// _item is an elemnt of the Weighted Container
+```
+Returns the weight of `_item` in the container.\
+Throws `::MSU.Exception.KeyNotFound` if `_item` doesn't exist
+in the Weighted Container.
+
+### setWeight
+```squirrel
+<WeightedContainer>.setWeight( _item, _weight )
+// _item is an element of the Weighted Container
+// _weight is an integer or float
+```
+Sets the weight of `_item` to `_weight`.\
+Throws `::MSU.Exception.KeyNotFound` if `_item` doesn't exist
+in the Weighted Container.
+
+### apply
+```squirrel
+<WeightedContainer>.apply( _function )
+// _function is a function with _item, _weight parameters
+// _item is an element of the Weighte Container
+// _weight is its corresponding weight
+```
+Iterates over all elements in the Weighted Container
+and calls `_function` on them.
+
+### map
+```squirrel
+<WeightedContainer>.map( _function )
+// _function is a function with _item, _weight parameters
+// _item is an element of the Weighte Container
+// _weight is its corresponding weight
+```
+Iterates over all elements in the Weighted Container
+and adds them to a new Weighted Container after calling `_function` on them.
+
+### filter
+```squirrel
+<WeightedContainer>.filter( _function )
+// _function is a function with _item, _weight parameters
+// _item is an element of the Weighte Container
+// _weight is its corresponding weight
+```
+Iterates over all elements in the Weighted Container
+and adds them to a new Weighted Container if `_function` returns `true`.
+
+### clear
+```squirrel
+<WeightedContainer>.clear()
+```
+Clears the Weighted Container
+
+### max
+```squirrel
+<WeightedContainer>.max()
+```
+Returns the item with the highest weight,
+excluding [forced](#forced-elements) items.
+
+### rand
+```squirrel
+<WeightedContainer>.rand( _exclude = null )
+// _exclude is an array
+```
+Returns a completely random (ignoring weight) element from the container,
+while ignoring elements present in the `_exclude` array.
+
+### roll
+```squirrel
+<WeightedContainer>.roll( _exclude = null )
+// _exclude is an array
+```
+Returns a random (biased by weight) element from the array,
+with `_exclude` containing [excluded items](#excluded-elements)
+and [forced items](#forced-elements) being taken into account.
+
+### rollChance
+```squirrel
+<WeightedContainer>.rollChance( _chance, _exclude = null )
+// _chance is an integer
+// _exclude is an array
+```
+returns `<WeightedContainer>.roll(_exclude)` if a random number between 1 and 100
+is greater than `_chance`, otherwise returns null.
+
+### toArray
+```squirrel
+<WeightedContainer>.toArray( _itemsOnly = true )
+// _itemsOnly is a Boolean
+```
+Returns an array. If `_itemsOnly` is true then the array only contains the
+items stored in the weighted container. If `_itemsOnly` is false then the array
+contains arrays of length 2 where the first element is the item's weight and the
+second element is the item.
+
+### Other Features
+
+* Can be iterated over with a `foreach`.
+* Can be cloned.
+* Can be indexed like a table to get a value.
+* Has a `len()` method.
+* Has `onSerialize` and `onDeserialize` functions for easy save/load. TODO
+
+### Example
+```squirrel
+local weightedContainer = ::MSU.Class.WeightedContainer([
+    [1, "String Weight1"],
+    [4, "String Weight4"],
+    [10, "String Weight10"],
+    [1, 2] // Integer weight 1
+]);
+
+weightedContainer.add("New String Weight1");
+
+weightedContainer.addArray([
+    [3, 4], // Integer weight 3
+    [10, {}] // Table weight 10
+]);
+
+local randomValue = weightedContainer.roll();
+
+local maybeRandomValue = weightedContainer.rollChance(50);
+// has a 50% chance to be null
+```
