@@ -1,4 +1,4 @@
-# Actor 🟢
+# Actor
 ## `getActionPointsMax()`
 MSU modifies the vanilla `getActionPointsMax` function of `actor` to now return a floored value.
 

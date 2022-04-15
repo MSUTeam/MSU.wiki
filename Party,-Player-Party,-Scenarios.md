@@ -1,4 +1,4 @@
-# Party, Player Party, Scenarios 🟡
+# Party, Player Party, Scenarios
 MSU adds a robust movement speed system for parties on the world map. This is accomplished via new fields, new functions as well as some modified vanilla functions.
 
 ## `party`

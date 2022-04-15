@@ -1,4 +1,4 @@
-# Misc 🟢
+# Misc
 MSU adds useful functionality to various miscellaneous classes.
 
 ## `turn_sequence_bar`
