@@ -68,7 +68,7 @@ Since there is no way to overwrite this behavior,
 ```squirrel
 <OrderedMap>.shuffle();
 ```
-Since `::MSU.Array.shuffle(<array>)` does not work on an OrderedMap,
+Since `::MSU.Array.shuffle(<Array>)` does not work on an OrderedMap,
 this function **must** be used to randomly shuffles the Ordered Map.
 
 ### reverse
