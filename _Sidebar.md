@@ -31,6 +31,7 @@
 * [[Party Speed]]
 * [[UI]]
 * [[Miscellaneous]]
+* [[MSU Settings]]
 * [[Hooks]]
 
 
