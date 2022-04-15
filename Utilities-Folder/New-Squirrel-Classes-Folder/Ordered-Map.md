@@ -62,14 +62,14 @@ The keys and values are the keys and values for the table.
 When using `in` on an Ordered Map,
 squirrel checks if the key is contained in the class instance.
 Since there is no way to overwrite this behavior,
-`contains` **must** be used to check if the OrderedMap contains a key.
+`contains` **must be used** to check if the OrderedMap contains a key.
 
 ### shuffle
 ```squirrel
 <OrderedMap>.shuffle();
 ```
 Since `::MSU.Array.shuffle(<Array>)` does not work on an OrderedMap,
-this function **must** be used to randomly shuffles the Ordered Map.
+this function **must be used** to randomly shuffle the Ordered Map.
 
 ### reverse
 ```squirrel
