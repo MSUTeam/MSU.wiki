@@ -1,8 +1,15 @@
+* [pi](#pi)
 * [log2int](#log2int)
-* [normalDistDensity](#normaldistdensity)
 * [normalDist](#normaldist)
+* [normalDistNorm](#normalDistNorm)
 
 File path: `msu/utilities/math.nut`
+
+### pi
+```squirrel
+::MSU.Math.pi();
+```
+Returns the value of pi.
 
 ### log2int
 ```squirrel
@@ -11,20 +18,19 @@ File path: `msu/utilities/math.nut`
 ```
 Returns the base 2 logarithm of `_num` floored as an int.
 
-### normalDistDensity
-```squirrel
-::MSU.Math.normalDistDensity( _x, _mean, _stddev )
-// _x, _mean and _stddev are floats or integers
-```
-Returns the probability density of `_x`
-using the Normal Distribution for the provided mean value of `_mean`
-and standard deviation `_stdev`.
-
-
 ### normalDist
 ```squirrel
-::MSU.Math.normalDist( _x, _mean, _stdev )
-// _x, _mean and _stddev are floats or integers
+::MSU.Math.normalDist( _x, _mean, _std )
+// _x, _mean and _std are floats or integers
 ```
 Returns the value of the Normal Distribution for `_x`
-for the provided mean value of `_mean` and standard deviation `_stdev`.
+for the provided mean value of `_mean` and standard deviation `_std`.
+
+### normalDistNorm
+```squirrel
+::MSU.Math.normalDistNorm( _x, _mean, _std )
+// _x, _mean and _std are floats or integers
+```
+Returns the normalized (divide by maximum) value of the Normal Distribution 
+for `_x` for the provided mean value of `_mean`
+and standard deviation `_std`.
