@@ -1,6 +1,7 @@
 * [New Functions](#new-functions)
 	* [onAfterUpdateProperties](onAfterUpdateProperties)
 	* [getSkills](getSkills)
+	* [getStaminaModifier](#getStaminaModifier)
 * [Item Types](#item-types)
 	* [Create a new item type](#create-a-new-item-type)
 		* [Example](#create-itemtype-example)
@@ -28,6 +29,17 @@ Hence, the `SkillOrder` of this function being called is `::Const.SkillOrder.Ite
 ```
 Returns an array which contains the skills of this item
 that have been added to an actor after equipping the item.
+
+### getStaminaModifier
+```squirrel
+<item_container>.getSkills( _slots = null )
+// _slots is either a key in ::Const.ItemSlot or an array of keys in that table
+```
+If `_slots` is null, returns the total `StaminaModifier` of all items in every slot.\
+If `_slots` is a key in `::Const.ItemSlot` returns the total `StaminaModifier` of
+every item in all slots of that type.\
+If `_slots` is an array, then returns the total `StaminaModifier` of every in item
+in all slots of the given slot types.
 
 # Item Types
 MSU provides functions to safely **add a new ItemType** to the game,
