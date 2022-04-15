@@ -13,7 +13,7 @@ A new slot is added to the `m` table of the `player` class: `this.m.LevelUpsSpen
 ## turn_sequence_bar
 ### Check active entity
 ```squirrel
-`isActiveEntity( _entity )
+isActiveEntity( _entity )
 // _entity is a BB object
 ```
 Returns true if the current active entity is not null and is `_entity`.
@@ -21,7 +21,7 @@ Returns true if the current active entity is not null and is `_entity`.
 ## tactical_entity_manager
 ### Get all actors allied with a given faction
 ```squirrel
-`getInstancesAlliedWithFaction( _faction )
+getInstancesAlliedWithFaction( _faction )
 // _faction is a BB faction
 ```
 Returns an array containing all actors on the tactical map who are allied with `_faction`.
@@ -31,7 +31,7 @@ the tactical_entity_manager.
 
 ### Get all actors hostile to a given faction
 ```squirrel
-`getInstancesHostileWithFaction( _faction )
+getInstancesHostileWithFaction( _faction )
 // _faction is a BB faction
 ```
 Returns an array containing all actors on the tactical map who are allied with `_faction`.
