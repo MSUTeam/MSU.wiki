@@ -1,8 +1,8 @@
 File Path: `msu/classes/weighted_container.nut`
 
 A Weighted Container is an easy way
-to store an array of values with assigned weights,
-and then randomly select a value from the container.
+to store elements with assigned weights,
+and then randomly select an element from the container.
 
 * [Constructor](#constructor)
 * [Forced Elements](#forced-elements)
