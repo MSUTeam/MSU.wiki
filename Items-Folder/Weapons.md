@@ -3,7 +3,7 @@
     - [Get the name of a weapon type](#get-the-name-of-a-weapon-type)
     - [Add a type to a weapon](#add-a-type-to-a-weapon)
     - [Remove a type from a weapon](#remove-a-type-from-a-weapon)
-    - [Set a weapon's type](#set-the-weapons-type)
+    - [Set a weapon's type](#set-a-weapons-type)
     - [Check if a weapon has a certain type](#check-if-a-weapon-has-a-certain-type)
     - [Manually set weapon categories](#manually-set-weapon-categories)
 
