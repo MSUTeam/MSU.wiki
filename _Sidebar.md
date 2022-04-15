@@ -27,6 +27,7 @@
     - [[Damage Type]]
     - [[Injuries]]
     - [[New onXYZ Functions|New-onXYZ-Functions]]
+* [[Actor]]
 * [[Party Speed]]
 * [[UI]]
 * [[Miscellaneous]]
