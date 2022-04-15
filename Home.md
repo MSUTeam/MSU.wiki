@@ -1,9 +1,12 @@
 # Modding Standards & Utilities (MSU)
-Documentation for v0.6.27
+Documentation for v1.0.0
 
-This documentation follows a **Traffic Light** system:
-- Green 🟢 signifies stable features which are unlikely to undergo major save-breaking changes.
-- Yellow 🟡 signifies beta features which may undergo save-breaking changes.
-- Red 🔴 signifies experimental features which are under development and may undergo significant changes.
+MSU intends to not only make the Battle Brothers modding experience easier and more efficient, but also standardize many of its aspects to allow modders to write cleaner and more inter-mod compatible code. MSU does this by adding many useful features:
 
-The traffic light assigned to a main heading also applies to all of its sub-headings unless the sub-heading has its own traffic light.
+- Many [[utilities]] that allow faster coding, cleaner code and better functionality.
+- Several [[systems]] that allow mods to create their own [settings](mod-settings) and [[keybinds]] while providing enhanced [debugging](debug) capabilities. MSU also makes implementing save-breaking changes across mod versions a breeze thanks to the [[serialization]] system.
+- Groundbreaking functionality for [[skills]] modding for maximum inter-mod compatibility and greatly enhanced skill modding possibilities.
+- Many new functions in BB objects such as [[actor]], [[items]], [[weapons]] etc.
+- New squirrel classes such as [[weighted-container]] and [[ordered-map]].
+
+Use the **sidebar** to read about all the different features in MSU. For **new feature requests** and providing **feedback/bug reports** please create [issues](https://github.com/MSUTeam/mod_MSU/issues).
