@@ -5,6 +5,7 @@ MSU intends to not only make the Battle Brothers modding experience easier and m
 
 - Many [[utilities]] that allow faster coding, cleaner code and better functionality.
 - Several [[systems]] that allow mods to create their own [settings](mod-settings) and [[keybinds]] while providing enhanced [debugging](debug) capabilities. MSU also makes implementing save-breaking changes across mod versions a breeze thanks to the [[serialization]] system.
+- A [[Persistent Data]] system, working in tandem with the [BBParser](https://github.com/MSUTeam/BBParser) app, enabling mods to save data and settings across play sessions.
 - Groundbreaking functionality for [[skills]] modding for maximum inter-mod compatibility and greatly enhanced skill modding possibilities.
 - Many new functions in BB objects such as [[actor]], [[items]], [[weapons]] etc.
 - New squirrel classes such as [[weighted-container]] and [[ordered-map]].
