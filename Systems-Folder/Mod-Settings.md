@@ -264,7 +264,7 @@ function getLockReason()
 Returns the lock reason passed when calling `lock()`.
 
 ## <a name="boolean-setting">Boolean Setting (extends [Abstract Setting](#abstract-setting))</a>
-A simple checkbox style setting
+A simple checkbox style setting.
 
 ### Constructor
 ```squirrel
@@ -274,6 +274,28 @@ local myBooleanSetting = ::MSU.Class.BooleanSetting( _id, _value, _name = null )
 // _name defaults to _id
 ```
 
+## <a name="button-setting">Button Setting (extends [Abstract Setting](#abstract-setting))</a>
+A simple button setting.\
+When pressed, calls `onPressedCallback()`, which calls every defined callback.
+
+### Constructor
+```squirrel
+local myButtonSetting = ::MSU.Class.ButtonSetting( _id, null, _name = null )
+// _id and _name are strings
+// _value is inherently unused except for the Abstract Setting constructor, either pass null or some value you can use during callback
+// _name defaults to _id
+```
+
+## <a name="keybind-setting">Keybind Setting (extends [String Setting](#string-setting))</a>
+An advanced setting mostly used by the [[Keybinds System|Keybinds]].
+Accepts user input by accepting pressed keys.
+
+### Constructor
+```squirrel
+local myKeybindSetting = ::MSU.Class.KeybindSetting( _id, _value, _name = null )
+// _id, _value and _name are strings
+// _name defaults to _id
+```
 
 ## <a name="range-setting">Range Setting (extends [Abstract Setting](#abstract-setting))</a>
 A slider with a min and maximum value and allows for user values
@@ -292,38 +314,12 @@ local myRangeSetting = ::MSU.Class.RangeSetting( _id, _value, _min, _max, _step,
 `_step` is the increment size for changes to the setting.
 
 
-## <a name="enum-setting">Enum Setting (extends [Abstract Setting](#abstract-setting))</a>
-A button which allows cycling between a selection of values.
-
-### Constructor
-```squirrel
-local myEnumSetting = ::MSU.Class.EnumSetting( _id, _value, _array, _name = null )
-// _id, _name and _value are strings
-// _array is an array of strings
-// _name defaults to _id
-```
-`_array` is an array of possible values that the user should be able to select
-for the setting.
-
-
 ## <a name="string-setting">String Setting (extends [Abstract Setting](#abstract-setting))</a>
 A text box accepting any user input string.
 
 ### Constructor
 ```squirrel
 local myStringSetting = ::MSU.Class.StringSetting( _id, _value, _name = null )
-// _id, _value and _name are strings
-// _name defaults to _id
-```
-
-
-## <a name="keybind-setting">Keybind Setting (extends [String Setting](#string-setting))</a>
-An advanced setting mostly used by the [[Keybinds System|Keybinds]].
-Accepts user input by accepting pressed keys.
-
-### Constructor
-```squirrel
-local myKeybindSetting = ::MSU.Class.KeybindSetting( _id, _value, _name = null )
 // _id, _value and _name are strings
 // _name defaults to _id
 ```
