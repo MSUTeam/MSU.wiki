@@ -20,7 +20,7 @@ When referencing a mod object in this wiki, we will be using `<Mod>` as an alias
 ```
 `_version` is a [Semantic Version](https://semver.org/), eg `1.0.0`.
 MSU will handle any semantic version according to specification.\
-`_id` **must be** same ID used to register the mod with [mod_hooks](https://www.nexusmods.com/battlebrothers/mods/42) using
+`_id` **_must_** be the same ID used to register the mod with [mod_hooks](https://www.nexusmods.com/battlebrothers/mods/42) using
 `::mods_registerMod`.\
 `_name` is how the mod will be identified to users within MSU systems
 like ModSettings. 
