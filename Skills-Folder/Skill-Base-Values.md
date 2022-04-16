@@ -1,3 +1,18 @@
+* [Description](#description)
+* [Storing and setting base values](#storing-and-setting-base-values)
+    * [Soft reset](#soft-reset)
+    * [Hard reset](#hard-reset)
+    * [Reset a field](#reset-a-field)
+    * [Get a field's base value](#get-a-fields-base-value)
+    * [Set a field's base value](#set-a-fields-base-value)
+    * [Automated Resetting](#automated-resetting)
+    * [Example](#example)
+* [Scheduled changes](#scheduled-changes)
+    * [Usage](#usage)
+    * [Example](#example-scheduled-changes)
+
+## Description
+
 In vanilla BB, skills are often tightly coupled, so if one skill wants to modify a parameter in another skill, the two are tightly coupled via a function. Secondly, in vanilla BB, many parameters of skills cannot be changed in increments e.g. `ActionPointCost`. If a skill changes its `ActionPointCost` via an increment e.g. `+= 1` during its `onUpdate` or `onAfterUpdate` function, then the value of the `ActionPointCost` will continue to increase indefinitely every time that function is called. 
 
 Let's take a random attack skill, Thrust, as an example. Let's say we have a skill that modifies the AP cost of Thrust by -1. The way to do this in vanilla would be:
@@ -23,7 +38,7 @@ function onAfterUpdate( _properties )
 ```
 This method keeps things encapsulated. Thrust doesn't need to know anything about whether `ourSkill` exists or not. Furthermore, it allows modders to modify the parameters of Thrust without breaking compatibility.
 
-## Storing and resetting values
+## Storing and setting base values
 MSU stores the base values of a skill's `m` immediately when a skill is added via the skill container's `add` function. MSU provides several functions to reset the `m` table of a skill back to its base values.
 
 - Soft reset
@@ -51,17 +66,33 @@ This function resets the following fields of the skill's `m` table:
 ```
 This function is never automatically called, but can be manually called to reset every value in the `m` table back to its original value except the `Order`, `Type`, and `IsNew` fields and any field names passed in the optional `_exclude` array.
 
-### Resetting a particular field
+### Reset a field
 ```squirrel
 <skill>.resetField( _field );
 // _field is a string which is a key in the skill's m table
 ```
 This function can be used to reset a particular field back to its base value e.g. `<skill>.resetField(“Description”)`.
 
-### Misc
-The `HitChanceBonus` field of a skill is reset during a call to the skill container's `buildPropertiesForUse` function. This allows other skills to modify the `HitChanceBonus` of the skill in increments without having to worry about infinite runaway changes.
+### Get a field's base value
+```squirrel
+<skill>.getBaseValue( _field );
+// _field is a string which is a key in the skill's m table
+```
+Returns the stored base value of the `_field` slot in the skill's `m` table.
 
-### Use Cases
+### Set a field's base value
+```squirrel
+<skill>.setBaseValue( _field, _value );
+// _field is a string which is a key in the skill's m table
+// _value can be any data type
+```
+Sets the stored base value of the `_field` slot in the skill's `m` table to `_value`.
+
+### Automated Resetting
+- `softReset()` is called for all skills during the skill_container's `update()` function before `onUpdate` is called.
+- The `HitChanceBonus` field of a skill is reset during a call to the skill container's `buildPropertiesForUse` function using this skill. This allows other skills to modify the `HitChanceBonus` of the skill in increments without having to worry about infinite runaway changes.
+
+### Example
 This system allows changing a value in a skill’s m table in increments rather than assigning it particular values, which opens up possibilities for flexible and compatible modding. For example, now you can do:
 ```squirrel
 function onAfterUpdate( _properties )
@@ -71,14 +102,7 @@ function onAfterUpdate( _properties )
 ```
 In the original game, doing this will cause the action point cost of the skill to continue to reduce indefinitely on every call to this function. However, with the MSU resetting system, this will ensure that the skill’s action point cost is only reduced by 1 compared to its base cost. Another mod can then hook the same function and add or subtract from the cost in further increments.
 
-### Getting the saved base value of a field
-```squirrel
-<skill>.getBaseValue( _field );
-// _field is a string which is a key in the skill's m table
-```
-Returns the saved base value of the field `_field` in the skill's `m` table.
-
-### Scheduled Changes
+## Scheduled Changes
 Skills in Battle Brothers are updated in the order of their `SkillOrder`. Imagine we have two skills:
 
 - Skill A with `this.m.SkillOrder = this.Const.SkillOrder.First`
@@ -90,7 +114,7 @@ If you want skill A to modify something in skill B after skill B’s update, you
 
 Multiple changes to the same skill can be scheduled by using the function multiple times. Scheduled changes are executed in the `onAfterUpdate` function of the target skill after its base `onAfterUpdate` function (i.e. the one defined in the skill’s own file) has run.
 
-### Usage:
+### Usage
 ```squirrel
 <skill>.scheduleChange( _field, _change, _set = false );
 // _field is a string which is a key in the skill's m table
@@ -99,7 +123,7 @@ Multiple changes to the same skill can be scheduled by using the function multip
 ```
 If `_set` is `true`, sets the value of `_field` to `_change` and if `false` and if `_field` points to an integer or string value, adds `_change` to the value of `_field`.
 
-#### Example:
+### <a name=example-scheduled-changes>Example</a>
 The following code is written in skill A and will reduce the action point cost of skill B by 1 even if skill A updates before skill B:
 ```squirrel
 function onUpdate( _properties )
