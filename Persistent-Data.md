@@ -89,8 +89,8 @@ of
 strings
 ```
 
-## Reading commands
-Every command can only be read and executed once per game start.
+## Reading files
+Every file can only be read and executed once per game start.
 This is a limitation of the `include()` function 
 that is used to read and execute the files. 
 
@@ -112,6 +112,6 @@ This will load and execute every file belonging to your mod.
 myMod.PersistentData.writeToLog("VerboseMode", "this.Const.AI.VerboseMode = true;");
 
 // this will read and execute the command with ID `VerboseMode`
-myMod.PersistentData.loadSetting("VerboseMode");
+myMod.PersistentData.loadFile("VerboseMode");
 // VerboseMode will now be set to 'true'
 ```
