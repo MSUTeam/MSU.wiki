@@ -14,13 +14,14 @@ MSU comes with the following sets of injuries built-in
 
 ### Create/Expand a Set of Excluded Injuries
 ```squirrel
-::Const.Injury.ExcludedInjuries.add( _name, _injuries, _include = [] )
+::Const.Injury.ExcludedInjuries.add( _name, _injuries, _include = null )
 // _name is a string
 // _injuries and _include are arrays
 ```
 `_name` will become a key in `::Const.Injury.ExcludedInjuries`.\
 `_injuries` contains skillIDs of injuries to add.\
-`_include` contains keys in `::Const.Injury.ExcludedInjries`.
+`_include` contains keys in `::Const.Injury.ExcludedInjuries`.
+If `_include` is null then it defaults to an empty array.
 
 Creates an entry in the `::Const.Injury.ExcludedInjuries` table
 with `_name` as key and `{ Injuries = _injuries, Include = _include }` as value.
