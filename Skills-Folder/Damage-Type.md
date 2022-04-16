@@ -21,6 +21,8 @@ When attacking a target, the skill pulls a weighted random `DamageType` from its
 MSU also adds the damage types of a skill to the skill’s tooltip automatically including their relative probabilities. This info is hidden by default but can be enabled by enabling the "ExpandedSkillDescriptions" setting of the MSU mod.
 
 ## Damage type
+<img src="https://user-images.githubusercontent.com/55047920/163660213-c5d290d2-8246-480b-803b-3c6deb91231d.jpg" alt="img-damage-type" align="right" width="30%"/>
+
 Damage types are contained in a new table created by MSU: `::Const.Damage.DamageType`. By default the following damage types are defined which correspond to the kinds of injuries attacks can inflict in vanilla BB:
 - Cutting
 - Piercing
@@ -35,6 +37,7 @@ Damage types are contained in a new table created by MSU: `::Const.Damage.Damage
 // _injuriesOnBody is an array
 // _damageTypeName is a string
 ```
+
 
 `_damageType` is a string which will become a key in `::onst.Damage.DamageType`. `_injuriesOnHead` and `_injuriesOnBody` are arrays of strings where each entry is an ID of an injury skill. `_damageTypeName` is a string which can be used as the name of this damage type in tooltips; if not provided then `_damageType` is used as the name in tooltips.
 
