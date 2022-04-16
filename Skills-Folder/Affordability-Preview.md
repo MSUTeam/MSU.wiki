@@ -11,6 +11,9 @@ Thanks to the flexibility of the [base values saving](skill-base-values) feature
 
 While this is implementable in code, this leads to an issue: while the player is previewing the use of a skill, or a movement, the UI updates the affordability prediction of the skills. For example if a skill costs 6 AP, and if the player is moving 2 tiles, this will reduce the AP cost of the skill to 4, but after having completed the move the player will be left with 4 AP, even though the skill will be affordable, the UI will predict the skill to be not affordable as it assumes that the skill costs 6 AP. Only after having completed the move will the UI update properly as the skill's cost is reduced to 4 AP at that time. This is highly misleading for the player. MSU solves this problem by allowing you to specify in such skills how they should modify the affordability preview.
 
+![preview2](https://user-images.githubusercontent.com/55047920/163661185-48792d67-cff5-42c7-b43a-964e59dcc988.png)
+![preview3](https://user-images.githubusercontent.com/55047920/163661187-e4ab0e33-ec81-4bbe-8617-57da377053a1.png)
+
 ### onAffordablePreview
 ```squirrel
 function onAffordablePreview( _skill, _movementTile )
@@ -90,3 +93,4 @@ function onAffordablePreview ( _skill, _movementTile )
     }
 }
 ```
+![previewcost](https://user-images.githubusercontent.com/55047920/163661102-c090e19c-5da2-4e1d-bcd6-6fb5822b6669.png)
