@@ -6,10 +6,11 @@
 * [Settings Element](#settings-element)
     - [Abstract Setting](#abstract-setting)
         + [Boolean Setting](#boolean-setting)
-        + [Range Setting](#range-setting)
+        + [Button Setting](#button-setting)
         + [Enum Setting](#enum-setting)
-        + [String Setting](#string-setting)
         + [Keybind Setting](#keybind-setting)
+        + [Range Setting](#range-setting)
+        + [String Setting](#string-setting)
     - [Settings Divider](#settings-divider)
 * [Example](#example)
 
