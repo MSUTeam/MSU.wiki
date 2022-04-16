@@ -50,6 +50,8 @@ and have it show "Cultist Item" in the tooltips of relevant items
 to help the user identify such items.
 
 ### Create a new ItemType
+<img src="https://user-images.githubusercontent.com/55047920/163659614-4934ecb6-b62a-4885-977b-94d289e5fddd.png" alt="img-cultist-item" align="right" width="30%"/>
+
 ```squirrel
 ::Const.Items.addNewItemType( _itemType, _name = "" )
 // _itemType and _name are strings
