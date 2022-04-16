@@ -20,7 +20,7 @@ By default all skills are assigned `this.m.ItemActionOrder = ::Const.ItemActionO
 
 ## Item action cost
 ```squirrel
-`getItemActionCost( _items )
+getItemActionCost( _items )
 // _items is an array
 ```
 
@@ -30,7 +30,7 @@ This function can be defined in a skill, and programmed to suit the needs and ef
 
 ## onPayForItemAction
 ```squirrel
-`onPayForItemAction( _skill, _items )
+onPayForItemAction( _skill, _items )
 // _skill is a BB object
 // _items is an array
 ```

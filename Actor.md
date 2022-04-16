@@ -38,14 +38,14 @@ MSU adds a `::Const.FactionRelation` table with the following keys. This table i
 
 ### Get actors at a certain distance
 ```squirrel
-`<actor>.getActorsAtDistanceAsArray( _distance, _relation = ::Const.FactionRelation.Any )
+<actor>.getActorsAtDistanceAsArray( _distance, _relation = ::Const.FactionRelation.Any )
 // _distance is an integer
 // _relation is a key in ::Const.FactionRelation
 ```
 Returns an array of all actors at a distance of `_distance` from `<actor>` and who have the faction relation `_relation` with `<actor>`'s faction.
 
 ```squirrel
-`<actor>.getRandomActorAtDistance( _distance, _relation = ::Const.FactionRelation.Any )
+<actor>.getRandomActorAtDistance( _distance, _relation = ::Const.FactionRelation.Any )
 // _distance is an integer
 // _relation is a key in ::Const.FactionRelation
 ```
@@ -53,14 +53,14 @@ Returns a random actor at a distance of `_distance` from `<actor>` and who has t
 
 ### Get actors within a certain distance
 ```squirrel
-`<actor>.getActorsWithinDistanceAsArray( _distance, _relation = ::Const.FactionRelation.Any )
+<actor>.getActorsWithinDistanceAsArray( _distance, _relation = ::Const.FactionRelation.Any )
 // _distance is an integer
 // _relation is a key in ::Const.FactionRelation
 ```
 Returns an array of all actors within a distance of `_distance` inclusive from `<actor>` and who have the faction relation `_relation` with `<actor>`'s faction.
 
 ```squirrel
-`<actor>.getRandomActorWithinDistance( _distance, _relation = ::Const.FactionRelation.Any )
+<actor>.getRandomActorWithinDistance( _distance, _relation = ::Const.FactionRelation.Any )
 // _distance is an integer
 // _relation is a key in ::Const.FactionRelation
 ```
@@ -68,49 +68,49 @@ Returns a random actor within a distance of `_distance` inclusive from `<actor>`
 
 ### Get items
 ```squirrel
-`<actor>.getMainhandItem()
+<actor>.getMainhandItem()
 ```
 Returns the item currently equipped by `<actor>` in the Mainhand item slot. Returns null if no item is found in that slot.
 
 ```squirrel
-`<actor>.getOffhandItem()
+<actor>.getOffhandItem()
 ```
 Returns the item currently equipped by `<actor>` in the Offhand item slot. Returns null if no item is found in that slot.
 
 ```squirrel
-`<actor>.getHeadItem()
+<actor>.getHeadItem()
 ```
 Returns the item currently equipped by `<actor>` in the Head item slot. Returns null if no item is found in that slot.
 
 ```squirrel
-`<actor>.getBodyItem()
+<actor>.getBodyItem()
 ```
 Returns the item currently equipped by `<actor>` in the Body item slot. Returns null if no item is found in that slot.
 
 ### Check equipment
 ```squirrel
-`<actor>.isArmedWithOneHandedWeapon()
+<actor>.isArmedWithOneHandedWeapon()
 ```
 Returns true if `<actor>` is currently holding a One-Handed item in their Mainhand, otherwise returns false.
 
 ```squirrel
-`<actor>.isArmedWithTwoHandedWeapon()
+<actor>.isArmedWithTwoHandedWeapon()
 ```
 Returns true if `<actor>` is currently holding a Two-Handed item in their Mainhand, otherwise returns false.
 
 ```squirrel
-`<actor>.getRemainingArmorFraction( _bodyPart = null )
+<actor>.getRemainingArmorFraction( _bodyPart = null )
 // _bodyPart is a key in ::Const.BodyPart
 ```
 Returns a float which is the current remaining armor durability as a fraction of the maximum durability. If `_bodyPart` is null then it returns the total remaining armor fraction calculated using both head and body armor, otherwise only returns the fraction calculated for the specified slot.
 
 ### Check situation
 ```squirrel
-`<actor>.isEngagedInMelee()
+<actor>.isEngagedInMelee()
 ```
 Returns true only if `<actor>` is placed on the tactical map **and** there is an enemy who is exerting zone of control on `<actor>`. Otherwise returns false.
 
 ```squirrel
-`<actor>.isDoubleGrippingWeapon()
+<actor>.isDoubleGrippingWeapon()
 ```
 Returns true if `<actor>` has access to the `special.double_grip` skill and the skill is not hidden. Otherwise returns false.
