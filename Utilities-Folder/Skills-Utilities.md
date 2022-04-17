@@ -1,5 +1,6 @@
 * [addEvent](#addEvent)
 * [addPreviewApplicableFunction](#addPreviewApplicableFunction)
+* [Add or Remove soft reset fields](#add-or-remove-soft-reset-fields)
 
 File path: `msu/utilities/skills.nut`
 
@@ -21,3 +22,17 @@ The above code will create a new event function in `skill.nut` and `skill_contai
 // _name is a string which is the name of a function in skill.nut
 ```
 Makes this function subject to MSU's affordability preview modifications. This is essential, for example, for mods which may want to add new kinds of affordability calculation functions e.g. `<skill>.isAffordableBasedOnMana()` etc. See [[Affordability Preview]] for details and an example.
+
+### Add or Remove soft reset fields
+For details on the automated resetting of fields to their base values see [[Skill Base Values]].
+```squirrel
+::MSU.Skills.addToSoftReset( _field )
+// _field is a key in the m table of skill.nut
+```
+Adds the `_field` member of skill.m to the list of fields to be reset during every call to `softReset()`. Does nothing if `_field` is already in the list.
+
+```squirrel
+::MSU.Skills.removeFromSoftReset( _field )
+// _field is a key in the m table of skill.nut
+```
+Removes the `_field` member of skill.m from the list of fields be reset during every call to `softReset()`. Does nothing if `_field` does not exist in the list.

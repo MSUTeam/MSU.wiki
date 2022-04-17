@@ -49,7 +49,7 @@ MSU stores the base values of a skill's `m` immediately when a skill is added vi
 ```squirrel
 <skill>.softReset();
 ```
-This function resets the following fields of the skill's `m` table:
+This function resets the following fields of the skill's `m` table, but more fields can be [added or removed](skills-utilities#add-or-remove-soft-reset-fields) by modders.
 
 - ActionPointCost
 - FatigueCost
