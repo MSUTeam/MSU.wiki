@@ -3,6 +3,8 @@
 
 File path: `msu/utilities/skills.nut`
 
+This page is about Skills Utilities in the `::MSU.Skills` namespace. For detailed features related to **skills modding** see the [[Skills]] page.
+
 ### addEvent
 ```squirrel
 ::MSU.Skills.addEvent( _name, _function = null, _update = true, _aliveOnly = false )
