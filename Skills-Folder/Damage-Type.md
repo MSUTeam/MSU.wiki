@@ -39,7 +39,7 @@ Damage types are contained in a new table created by MSU: `::Const.Damage.Damage
 ```
 
 
-`_damageType` is a string which will become a key in `::onst.Damage.DamageType`. `_injuriesOnHead` and `_injuriesOnBody` are arrays of strings where each entry is an ID of an injury skill. `_damageTypeName` is a string which can be used as the name of this damage type in tooltips; if not provided then `_damageType` is used as the name in tooltips.
+`_damageType` is a string which will become a key in `::Const.Damage.DamageType`. `_injuriesOnHead` and `_injuriesOnBody` are arrays of strings where each entry is an ID of an injury skill. `_damageTypeName` is a string which can be used as the name of this damage type in tooltips; if not provided then `_damageType` is used as the name in tooltips.
 
 ### <a name=get-a-damage-types-name>Get a damage type's name</a>
 ```squirrel
