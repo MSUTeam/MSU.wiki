@@ -1,0 +1,2 @@
+- For bug reports or feature requests, please create [issues](https://github.com/MSUTeam/mod_MSU/issues).
+- If you would like to **join the team**, write to us at msu.team@protonmail.com.
