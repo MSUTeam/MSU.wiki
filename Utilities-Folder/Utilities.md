@@ -4,6 +4,9 @@ under the following namespaces.
 ## [[Array]]
 Functions related to interacting with and manipulating an array.
 
+## [[Table]]
+Functions related to interacting with and manipulating a table.
+
 ## [[Exceptions]]
 MSU defines some exceptions to be thrown when appropriate,
 these are used widely within the MSU codebase

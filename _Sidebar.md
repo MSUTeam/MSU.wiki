@@ -1,5 +1,6 @@
 * [[Utilities]]
     - [[Array]]
+    - [[Table]]
     - [[Exceptions]]
     - [[Logging]]
     - [[Math]]
