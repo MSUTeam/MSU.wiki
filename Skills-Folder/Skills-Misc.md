@@ -1,7 +1,53 @@
-* [Create/Expand a Set of Excluded Injuries](#createexpand-a-set-of-excluded-injuries)
-* [Get a set of Excluded Injuries](#get-a-set-of-excluded-injuries)
-* [Add Excluded Injuries to Actor](#add-excluded-injuries-to-actor)
+* [Ranged Tooltip](#ranged-tooltip)
+* [Injuries](#injuries)
+    * [Create/Expand a Set of Excluded Injuries](#createexpand-a-set-of-excluded-injuries)
+    * [Get a set of Excluded Injuries](#get-a-set-of-excluded-injuries)
+    * [Add Excluded Injuries to Actor](#add-excluded-injuries-to-actor)
 
+## Ranged Tooltip
+```squirrel
+<skill>.getRangedTooltip()
+```
+MSU provides a very convenient function for automatically generating range and accuracy information for ranged skills in their tooltips. This way, all you have to do is define the following two fields in the skill's `m` table:
+- `AdditionalAccuracy`
+- `AdditionalHitChance`
+
+The tooltip generated then, automatically, has information such as:
+- "has a range of X tiles on even ground, Y if shooting down hill"
+- "has XX% chance to hit and YY% per tile of distance"
+
+X is `this.m.MaxRange`\
+Y can be one of the strings "more", "or", "less"  depending on if `this.m.MaxRangeBonus`
+is >0, ==0, <0 respectively.\
+XX is `this.m.AdditionalAccuracy`\
+YY is `this.m.AdditionalHitChance`
+
+### Example
+In your ranged skill, you can generate all the proper info about hit chance and range by doing the following:
+```squirrel
+function getTooltip()
+{
+    return this.getDefaultTooltip().extend(this.getRangedTooltip());
+}
+
+// or
+
+function getTooltip()
+{
+    local tooltip = this.getDefaultTooltip();
+
+    // add some more info to tooltip
+
+    // then:
+    tooltip.extend(this.getRangedTooltip());
+
+    // then add some more info to tooltip as necessary
+    
+    return tooltip;
+}
+```
+
+## Injuries
 MSU adds a system to exclude certain sets of injuries from certain entities easily.
 MSU comes with the following sets of injuries built-in
 (only include vanilla injuries):
