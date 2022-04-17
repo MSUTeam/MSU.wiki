@@ -153,10 +153,11 @@ except when creating a new campaign.
 
 #### Adding Flags
 ```squirrel
-function addFlags( ... )
+function addFlags( _array )
+// _array is an array
 ```
-`...` is an arbitrary number of string arguments, for example:
-`("NewCampaign", "NewCampaignOnly")`
+`_array` is an array of flags, for example:
+`["NewCampaign", "NewCampaignOnly"]`
 
 
 ## <a name="abstract-setting">Abstract Setting (extends [Settings Element](#settings-element)) (Abstract)</a>
