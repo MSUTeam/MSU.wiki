@@ -114,8 +114,8 @@ in the Weighted Container.
 ### apply
 ```squirrel
 <WeightedContainer>.apply( _function )
-// _function is a function with _item, _weight parameters
-// _item is an element of the Weighte Container
+// _function is a function with two arguments: _item, _weight
+// _item is an element of the Weighted Container
 // _weight is its corresponding weight
 ```
 Iterates over all the elements of the Weighted Container
@@ -124,8 +124,8 @@ and calls `_function` on them.
 ### map
 ```squirrel
 <WeightedContainer>.map( _function )
-// _function is a function with _item, _weight parameters
-// _item is an element of the Weighte Container
+// _function is a function with two arguments: _item, _weight
+// _item is an element of the Weighted Container
 // _weight is its corresponding weight
 ```
 Iterates over all the elements of the Weighted Container
@@ -135,8 +135,8 @@ to a new Weighted Container which it then returns.
 ### filter
 ```squirrel
 <WeightedContainer>.filter( _function )
-// _function is a function with _item, _weight parameters
-// _item is an element of the Weighte Container
+// _function is a function with two arguments: _item, _weight
+// _item is an element of the Weighted Container
 // _weight is its corresponding weight
 ```
 Iterates over all the elements of the Weighted Container
@@ -147,7 +147,7 @@ It returns this new Weighted Container.
 ```squirrel
 <WeightedContainer>.clear()
 ```
-Clears the Weighted Container
+Clears the Weighted Container.
 
 ### max
 ```squirrel
