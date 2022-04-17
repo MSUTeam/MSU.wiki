@@ -90,7 +90,7 @@ Sets the stored base value of the `_field` slot in the skill's `m` table to `_va
 
 ### Automated Resetting
 - `softReset()` is called for all skills during the skill_container's `update()` function before `onUpdate` is called.
-- The `HitChanceBonus` field of a skill is reset during a call to the skill container's `buildPropertiesForUse` function using this skill. This allows other skills to modify the `HitChanceBonus` of the skill in increments without having to worry about infinite runaway changes.
+- The `HitChanceBonus`, `AdditionalAccuracy` and `AdditionalHitChance` fields of a skill is reset during a call to the skill container's `buildPropertiesForUse` function using this skill. This allows other skills to modify the these fields of the skill in increments without having to worry about infinite runaway changes. As these values are [used in the generation of tooltips](#skills-misc#ranged-tooltip) as well, this helps ensure that the tooltips are properly generated.
 
 ### Example
 This system allows changing a value in a skill’s m table in increments rather than assigning it particular values, which opens up possibilities for flexible and compatible modding. For example, now you can do:
