@@ -5,11 +5,11 @@
 * [Item Types](#item-types)
 	* [Create a new item type](#create-a-new-item-type)
 		* [Example](#create-itemtype-example)
-	* [Get an ItemType's name](#get-itemtype-name)
-	* [Add an item type to an item](#add-itemtype-to-item)
-	* [Set the item type of an item](#set-itemtype-of-item)
-	* [Check the item type of an item](#check-itemtype-of-item)
-	* [Remove an item type from an item](#remove-itemtype-from-item)
+	* [Get an ItemType's name](#get-an-itemtypes-name)
+	* [Add an item type to an item](#add-an-item-type-to-an-item)
+	* [Set the item type of an item](#set-the-item-type-of-an-item)
+	* [Check the item type of an item](#check-the-item-type-of-an-item)
+	* [Remove an item type from an item](#remove-an-item-type-from-an-item)
 
 # New functions
 ### onAfterUpdateProperties
