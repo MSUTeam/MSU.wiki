@@ -6,11 +6,17 @@
 
 ## Ranged Tooltip
 ```squirrel
-<skill>.getRangedTooltip()
+<skill>.getRangedTooltip( _tooltip = null )
+_tooltip is an array
 ```
 MSU provides a very convenient function for automatically generating range and accuracy information for ranged skills in their tooltips. This way, all you have to do is define the following two fields in the skill's `m` table:
 - `AdditionalAccuracy`
 - `AdditionalHitChance`
+
+If `_tooltip` is passed, the function will return `_tooltip`
+with the ranged information added to the array.
+Otherwise it will create a new array
+and return a new tooltip array with just the ranged info below.
 
 The tooltip generated then, automatically, has information such as:
 - "has a range of X tiles on even ground, Y if shooting down hill"
@@ -27,7 +33,7 @@ In your ranged skill, you can generate all the proper info about hit chance and 
 ```squirrel
 function getTooltip()
 {
-    return this.getDefaultTooltip().extend(this.getRangedTooltip());
+    return this.getRangedTooltip(this.getDefaultTooltip());
 }
 
 // or
