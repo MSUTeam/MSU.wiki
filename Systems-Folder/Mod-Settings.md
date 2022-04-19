@@ -111,6 +111,11 @@ Add a [Settings Page](#settings-page) to `myPanel`
 
 ## Settings Page
 A Settings Page is a container for individual [Settings Elements](#settings-element).
+Each panel has UI space for 5 pages,
+but because of the way [flags](#flags) work we have not put a cap
+on the number of pages you can add
+since different pages may only be displayed at different times.
+Empty pages are not displayed.
 
 ### Constructor
 ```squirrel
