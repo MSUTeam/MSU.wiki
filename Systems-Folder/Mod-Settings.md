@@ -392,7 +392,8 @@ It is recommended to look at the already present implementations as a guide.
 
 
 ## <a name="settings-divider">Settings Divider (extends [Settings Element](#settings-element))</a>
-A horizontal line separating Mod Settings inside of a settings page.
+A horizontal line separating Mod Settings inside of a settings page. 
+A page can have multiple dividers, as long has they have different IDs.
 ### Constructor
 ```squirrel
 local myDivider = ::MSU.Class.SettingsDivider( _id );
@@ -400,7 +401,7 @@ local myDivider = ::MSU.Class.SettingsDivider( _id );
 ```
 
 ## <a name="settings-title">Settings Title (extends [Settings Element](#settings-element))</a>
-A title inside of a settings page.
+A title inside of a settings page. A page can have multiple titles, as long has they have different IDs.
 ### Constructor
 ```squirrel
 local myTitle = ::MSU.Class.SettingsDivider( _id, _name );
