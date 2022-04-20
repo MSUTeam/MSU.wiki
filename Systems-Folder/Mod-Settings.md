@@ -50,18 +50,13 @@ Returns the automatically created [Settings Panel](#settings-panel) for the mod.
 
 ### addPage
 ```squirrel
-<Mod>.ModSettings.addPage( _page );
-// _page is a ::MSU.Class.SettingsPage
+<Mod>.ModSettings.addPage( _pageID, _pageName = null );
+// _pageID is a string 
+// _pageName is an optional string
+// The arguments are passed to the SettingsPage constructor
 ```
-Adds `_page` to the [Settings Panel](#settings-panel) of your mod.
-
-### addPageElement
-```squirrel
-<Mod>.ModSettings.addPageElement( _pageID, _element )
-// _pageID is a string
-// _element is a ::MSU.Class.SettingsElement
-```
-Adds `_element` to the page with ID `_pageID` in your modPanel.
+Creates and adds a [::MSU.Class.SettingsPage](#settings-page) to the [Settings Panel](#settings-panel) of your mod.
+Returns the new SettingsPage.
 
 ### getSetting
 ```squirrel
@@ -126,11 +121,46 @@ local myPage = this.MSU.Class.SettingsPage( _id, _name = null );
 
 ### Adding a Settings Element to a Settings Page
 ```squirrel
-settingsPage.add( _settingElement );
+settingsPage.addElement( _settingElement );
 // _settingElement is a ::MSU.Class.SettingsElement
 ```
-Add a [Settings Element](#settings-element) to `settingsPage`
+Add a [Settings Element](#settings-element) to `settingsPage`.
+Returns the _settingElement
 
+```squirrel
+settingsPage.addDivider( _id );
+```
+Returns `addElement` while passing a new [Divider](#settings-divider).
+
+```squirrel
+settingsPage.addTitle( _id, _name );
+```
+Returns `addElement` while passing a new [Divider](#settings-title).
+
+```squirrel
+settingsPage.addBooleanSetting( _id, _value, _name = null );
+```
+Returns `addElement` while passing a new [Boolean Setting](#boolean-setting).
+
+```squirrel
+settingsPage.addButtonSetting( _id, _value, _name = null );
+```
+Returns `addElement` while passing a new [Button Setting](#button-setting).
+
+```squirrel
+settingsPage.addEnumSetting( _id, _value, _array, _name = null );
+```
+Returns `addElement` while passing a new [Enum Setting](#enum-setting).
+
+```squirrel
+settingsPage.addRangeSetting( _id, _value, _min, _max, _step, _name = null );
+```
+Returns `addElement` while passing a new [Range Setting](#range-setting).
+
+```squirrel
+settingsPage.addStringSetting( _id, _value, _name = null );
+```
+Returns `addElement` while passing a new [String Setting](#string-setting).
 
 ## <a name="settings-element">Settings Element (Abstract)</a>
 All setting elements are classes
@@ -345,16 +375,20 @@ It is recommended to look at the already present implementations as a guide.
 
 
 ## <a name="settings-divider">Settings Divider (extends [Settings Element](#settings-element))</a>
-A horizontal line separating Mod Settings inside of a settings page,
-allows an optional title.
-
+A horizontal line separating Mod Settings inside of a settings page.
 ### Constructor
 ```squirrel
-local myDivider = ::MSU.Class.SettingsDivider( _id, _name = "");
+local myDivider = ::MSU.Class.SettingsDivider( _id );
+// _id is a string
+```
+
+## <a name="settings-title">Settings Title (extends [Settings Element](#settings-element))</a>
+A title inside of a settings page.
+### Constructor
+```squirrel
+local myTitle = ::MSU.Class.SettingsDivider( _id, _name );
 // _id and _name are strings
 ```
-If `_name` isn't changed, the divider will be a simple horizontal line.
-
 
 ## Example
 ```squirrel
