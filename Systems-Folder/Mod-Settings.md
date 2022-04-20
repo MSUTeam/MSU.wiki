@@ -13,6 +13,7 @@
         + [String Setting](#string-setting)
     - [Settings Divider](#settings-divider)
     - [Settings Title](#settings-title)
+    - [Custom Settings](#custom-settings)
 * [Example](#example)
 
 ## Description
