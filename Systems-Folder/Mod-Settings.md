@@ -107,9 +107,9 @@ Add a [Settings Page](#settings-page) to `myPanel`
 
 ## Settings Page
 A Settings Page is a container for individual [Settings Elements](#settings-element).
-Each panel has UI space for 5 pages,
-but because of the way [flags](#flags) work we have not put a cap
-on the number of pages you can add
+Each panel has UI space for 5 pages.
+Due to the way [flags](#flags) work we have not put a cap
+on the number of pages you can add,
 since different pages may only be displayed at different times.
 Empty pages are not displayed.
 
@@ -166,8 +166,8 @@ Returns `addElement` while passing a new [String Setting](#string-setting).
 ## <a name="settings-element">Settings Element (Abstract)</a>
 All setting elements are classes
 which inherit from `::MSU.Class.SettingsElement`.
-Custom elements *must* inherit from `SettingsElement`
-its descendant.
+Custom elements *must* inherit from `SettingsElement` or
+its descendants.
 
 ### Set Description for Tooltip
 ```squirrel
@@ -178,12 +178,12 @@ Sets the description for the element,
 shown when the player hovers over the tooltip in the UI.
 
 ### Data
-Every Settings Element has a generic `Data` table to which any key:value pairs can be passed.\
+Every Settings Element has a generic `Data` table to which any key:value pairs can be passed.
 This table is also passed to the JS.
 
 ### Flags
 
-Settings Element flags allow for elements to show up only during certain screens.\
+Settings Element flags allow for elements to show up only during certain screens.
 
 Use the `NewCampaign` flag to specify that an element should show up
 when creating a new campaign.
