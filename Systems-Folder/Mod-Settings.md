@@ -416,7 +416,7 @@ local page = yourmod.ModSettings.addPage("page", "Page Name 0");
 local page1 = yourmod.ModSettings.addPage("page1", "Page Name 1");
 
 // add a range setting
-local testRange = page.addRangeSetting(testrange", 100, 0, 400, 10, "TestRange0");
+local testRange = page.addRangeSetting("testrange", 100, 0, 400, 10, "TestRange0");
 
 // add a bool setting
 local testBool = page.addBooleanSetting("testbool", true, "Test Bool Taro");
