@@ -49,6 +49,12 @@ local panel = <Mod>.ModSettings.getPanel();
 ```
 Returns the automatically created [Settings Panel](#settings-panel) for the mod.
 
+### getPanel
+```squirrel
+local panel = <Mod>.ModSettings.getPage( _pageID );
+```
+Returns the [Settings Page](#settings-page) with the id `_pageID` within the panel of `<Mod>`.
+
 ### addPage
 ```squirrel
 <Mod>.ModSettings.addPage( _pageID, _pageName = null );
@@ -65,6 +71,14 @@ local mySetting = <Mod>.ModSettings.getSetting( _settingID );
 // _settingID is a string
 ```
 Returns the setting with ID `_settingID`
+
+### hasSetting
+```squirrel
+local mySetting = <Mod>.ModSettings.hasSetting( _settingID );
+// _settingID is a string
+```
+Returns a boolean based on whether `<Mod>` has the setting with ID `_settingID`
+
 
 ## JavaScript/UI Functions
 MSU settings are mirrored on the JS side of the game.
