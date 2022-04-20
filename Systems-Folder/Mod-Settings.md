@@ -411,37 +411,30 @@ local myTitle = ::MSU.Class.SettingsDivider( _id, _name );
 ```squirrel
 local yourmod = ::MSU.Class.Mod("yourmod", "1.0.0");
 
-local page = ::MSU.Class.SettingsPage("page", "Page Name 0");
 // create a page
-yourmod.ModSettings.addPage(page);
-// add the page to your mod panel
-local page1 = ::MSU.Class.SettingsPage("page1", "Page Name 1");
-yourmod.ModSettings.addPage(page1)
+local page = yourmod.ModSettings.addPage("page", "Page Name 0");
+local page1 = yourmod.ModSettings.addPage("page1", "Page Name 1");
 
-local testRange = ::MSU.Class.RangeSetting("testrange", 100, 0, 400, 10, "TestRange0");
-// create a range setting
-page.add(testRange);
-// add setting to page
+// add a range setting
+local testRange = page.addRangeSetting(testrange", 100, 0, 400, 10, "TestRange0");
 
-local testBool = ::MSU.Class.BooleanSetting("testbool", true, "Test Bool Taro");
-// create a boolean (checkbox) setting
-page.add(testBool);
+// add a bool setting
+local testBool = page.addBooleanSetting("testbool", true, "Test Bool Taro");
 
-local testEnum = ::MSU.Class.EnumSetting("testenum", "goodbye", ["hi", "hello", "goodbye"], "TestEnum0");
-// create an enum setting
-testEnum.lock();
+// add an enum setting
+local testEnum = page.addEnumSetting("testenum", "goodbye", ["hi", "hello", "goodbye"], "TestEnum0");
 // lock the testEnum so its value can't be changed.
-page.add(testEnum);
+testEnum.lock();
 
-local divider = ::MSU.Class.SettingsDivider("divider");
-// create a settings divider with no title
-page.add(divider);
+// add a settings divider
+page.addDivider("divider");
 
-local testEnum1 = ::MSU.Class.EnumSetting("testenum1", "hi", ["hi", "hello", "goodbye"], "TestEnum01");
-testEnum1.setDescription("This is a description");
+// add another enum setting
+local testEnum1 = page.addEnumSetting("testenum1", "hi", ["hi", "hello", "goodbye"], "TestEnum01");
 // add a description to testEnum1
-page.add(testEnum1);
+testEnum1.setDescription("This is a description");
 
+// it is also possible to manually create and add the element to the page
 local testEnum2 = ::MSU.Class.EnumSetting("testenum2", "hi", ["hi", "hello", "goodbye"], "TestEnum02");
 page.add(testEnum2);
 
