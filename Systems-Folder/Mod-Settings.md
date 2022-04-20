@@ -4,6 +4,8 @@
 * [Settings Panel](#settings-panel)
 * [Settings Page](#settings-page)
 * [Settings Element](#settings-element)
+    - [Settings Divider](#settings-divider)
+    - [Settings Title](#settings-title)
     - [Abstract Setting](#abstract-setting)
         + [Boolean Setting](#boolean-setting)
         + [Button Setting](#button-setting)
@@ -11,7 +13,6 @@
         + [Keybind Setting](#keybind-setting)
         + [Range Setting](#range-setting)
         + [String Setting](#string-setting)
-    - [Settings Divider](#settings-divider)
 * [Example](#example)
 
 ## Description
@@ -135,7 +136,7 @@ Returns `addElement` while passing a new [Divider](#settings-divider).
 ```squirrel
 settingsPage.addTitle( _id, _name );
 ```
-Returns `addElement` while passing a new [Divider](#settings-title).
+Returns `addElement` while passing a new [Title](#settings-title).
 
 ```squirrel
 settingsPage.addBooleanSetting( _id, _value, _name = null );
@@ -176,9 +177,13 @@ function setDescription( _description )
 Sets the description for the element,
 shown when the player hovers over the tooltip in the UI.
 
+### Data
+Every Settings Element has a generic `Data` table to which any key:value pairs can be passed.\
+This table is also passed to the JS.
+
 ### Flags
 
-Settings Element flags allow for elements to show up only during certain screens.
+Settings Element flags allow for elements to show up only during certain screens.\
 
 Use the `NewCampaign` flag to specify that an element should show up
 when creating a new campaign.
@@ -187,13 +192,11 @@ Use the `NewCampaignOnly` flag to specify that a element should not show up
 except when creating a new campaign.
 
 #### Adding Flags
+Flags are added as key:value pairs to the Data table.
 ```squirrel
-function addFlags( _array )
-// _array is an array
+`setting.Data.NewCampaign <- true;`
+`setting.Data.NewCampaignOnly <- true;`
 ```
-`_array` is an array of flags, for example:
-`["NewCampaign", "NewCampaignOnly"]`
-
 
 ## <a name="abstract-setting">Abstract Setting (extends [Settings Element](#settings-element)) (Abstract)</a>
 Should not be initialized directly;
