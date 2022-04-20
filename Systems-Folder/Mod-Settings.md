@@ -4,8 +4,6 @@
 * [Settings Panel](#settings-panel)
 * [Settings Page](#settings-page)
 * [Settings Element](#settings-element)
-    - [Settings Divider](#settings-divider)
-    - [Settings Title](#settings-title)
     - [Abstract Setting](#abstract-setting)
         + [Boolean Setting](#boolean-setting)
         + [Button Setting](#button-setting)
@@ -13,6 +11,8 @@
         + [Keybind Setting](#keybind-setting)
         + [Range Setting](#range-setting)
         + [String Setting](#string-setting)
+    - [Settings Divider](#settings-divider)
+    - [Settings Title](#settings-title)
 * [Example](#example)
 
 ## Description
