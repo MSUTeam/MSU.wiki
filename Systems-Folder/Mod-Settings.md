@@ -50,11 +50,11 @@ local panel = <Mod>.ModSettings.getPanel();
 ```
 Returns the automatically created [Settings Panel](#settings-panel) for the mod.
 
-### getPanel
+### getPage
 ```squirrel
-local panel = <Mod>.ModSettings.getPage( _pageID );
+local page = <Mod>.ModSettings.getPage( _pageID );
 ```
-Returns the [Settings Page](#settings-page) with the id `_pageID` within the panel of `<Mod>`.
+Returns the [Settings Page](#settings-page) with the id `_pageID` within the panel of the mod.
 
 ### addPage
 ```squirrel
@@ -117,7 +117,8 @@ myPanel.add( _settingsPage );
 // _settingsPage is a ::MSU.Class.SettingsPage
 
 ```
-Add a [Settings Page](#settings-page) to `myPanel`
+Add a [Settings Page](#settings-page) to `myPanel`\
+It is recommended to add a page using [addPage](#addPage)
 
 
 ## Settings Page
