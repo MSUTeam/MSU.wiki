@@ -378,20 +378,6 @@ local myStringSetting = ::MSU.Class.StringSetting( _id, _value, _name = null )
 // _name defaults to _id
 ```
 
-
-## Custom Settings
-Additional Setting Types can be freely created by modders by:
-
-1) Creating a new setting class with a unique `Type`,
-extending [Abstract Setting](#abstract-setting)
-2) Defining a new JS var constructor for the setting called 'TypeSetting'
-where 'Type' is replaced with the `Type` member of the new class.
-3) Adding an unbindTooltip functino to that 'TypeSetting' var.
-4) Defining the layout of the setting in CSS.
-
-It is recommended to look at the already present implementations as a guide.
-
-
 ## <a name="settings-divider">Settings Divider (extends [Settings Element](#settings-element))</a>
 A horizontal line separating Mod Settings inside of a settings page. 
 A page can have multiple dividers, as long has they have different IDs.
@@ -408,6 +394,20 @@ A title inside of a settings page. A page can have multiple titles, as long has 
 local myTitle = ::MSU.Class.SettingsDivider( _id, _name );
 // _id and _name are strings
 ```
+
+
+## Custom Settings
+Additional Setting Types can be freely created by modders by:
+
+1) Creating a new setting class with a unique `Type`,
+extending [Abstract Setting](#abstract-setting)
+2) Defining a new JS var constructor for the setting called 'TypeSetting'
+where 'Type' is replaced with the `Type` member of the new class.
+3) Adding an unbindTooltip functino to that 'TypeSetting' var.
+4) Defining the layout of the setting in CSS.
+
+It is recommended to look at the already present implementations as a guide.
+
 
 ## Example
 ```squirrel
