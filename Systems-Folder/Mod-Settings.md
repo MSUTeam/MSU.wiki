@@ -439,7 +439,7 @@ local testEnum2 = ::MSU.Class.EnumSetting("testenum2", "hi", ["hi", "hello", "go
 page.add(testEnum2);
 
 // We can then get the values of a setting at any time using
-local value = yourmod.ModSettings.getSetting("testenum2");
+local value = yourmod.ModSettings.getSetting("testenum2").getValue();
 // value should be "hi"
 ```
 With this example you should be able to create this mod panel.
