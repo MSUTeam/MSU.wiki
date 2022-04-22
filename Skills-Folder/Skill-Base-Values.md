@@ -89,8 +89,8 @@ Returns the stored base value of the `_field` slot in the skill's `m` table.
 Sets the stored base value of the `_field` slot in the skill's `m` table to `_value`.
 
 ### Automated Resetting
-- `softReset()` is called for all skills during the skill_container's `update()` function before `onUpdate` is called.
-- The `HitChanceBonus`, `AdditionalAccuracy` and `AdditionalHitChance` fields of a skill is reset during a call to the skill container's `buildPropertiesForUse` function using this skill. This allows other skills to modify the these fields of the skill in increments without having to worry about infinite runaway changes. As these values are [used in the generation of tooltips](#skills-misc#ranged-tooltip) as well, this helps ensure that the tooltips are properly generated.
+- `softReset()` is called for all skills during the skill_container's `update()` function before any skill's `onUpdate` is called.
+- The `HitChanceBonus`, `AdditionalAccuracy` and `AdditionalHitChance` fields of a skill is reset during a call to the skill container's `buildPropertiesForUse` function using this skill. This allows other skills to modify these fields of the skill in increments without having to worry about infinite runaway changes. As these values are [used in the generation of tooltips](#skills-misc#ranged-tooltip) as well, this helps ensure that the tooltips are properly generated.
 
 ### Example
 This system allows changing a value in a skill’s m table in increments rather than assigning it particular values, which opens up possibilities for flexible and compatible modding. For example, now you can do:
@@ -112,7 +112,7 @@ Whenever the skill_container runs its `update()` or `buildPropertiesForUse` (whi
 
 If you want skill A to modify something in skill B after skill B’s update, you would have to change the order of skill A to be something later than that of skill B e.g. set skill A’s order to `this.Const.SkillOrder.Last`. Usually this is quite doable. However, there may be cases where you absolutely want skill A to be updated before skill B but still want skill A to be able to change something in skill B when skill B is updated. MSU allows you to do this via the `scheduleChange` function.
 
-Multiple changes to the same skill can be scheduled by using the function multiple times. Scheduled changes are executed in the `onAfterUpdate` function of the target skill after its base `onAfterUpdate` function (i.e. the one defined in the skill’s own file) has run.
+Multiple changes to the same skill can be scheduled by using the function multiple times. Scheduled changes are executed in the `update()` function of skill_container after the `onAfterUpdate` functions for all skills have run.
 
 ### Usage
 ```squirrel
