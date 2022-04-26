@@ -503,8 +503,8 @@ testPage.addStringSetting("TestString", "String Test", null);
 testPage.addColorPickerSetting("testRBGA", "20,40,60,1");
 
 // We can then get the values of a setting at any time using
-local value = yourmod.ModSettings.getSetting("testenum2").getValue();
-// value should be "hi"
+local value = yourmod.ModSettings.getSetting("testEnum").getValue();
+// value should be "goodbye"
 ```
 With this example you should be able to create this mod panel.
 ![modsettings preview](https://user-images.githubusercontent.com/34767248/165269649-611dbfbc-b494-407e-a391-e5b7f2b909e2.png)
