@@ -41,7 +41,6 @@ which are called when the value of the setting is changed to a new value.
 
 These settings are automatically (de)serialized when loading/saving a game.
 
-![modsettings preview](https://user-images.githubusercontent.com/34767248/165270379-1617e9f1-e359-4b3a-b241-bae0ea26b10a.png)
 
 ## System Functions
 Functions inside of `<Mod>.ModSettings`
