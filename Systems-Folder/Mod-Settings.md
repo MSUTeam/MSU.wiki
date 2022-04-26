@@ -507,4 +507,4 @@ local value = yourmod.ModSettings.getSetting("testEnum").getValue();
 // value should be "goodbye"
 ```
 With this example you should be able to create this mod panel.
-![modsettings preview](https://user-images.githubusercontent.com/34767248/165269649-611dbfbc-b494-407e-a391-e5b7f2b909e2.png)
+![modsettings preview](https://user-images.githubusercontent.com/34767248/165270162-a5802d7c-56e0-4722-a601-88f65f0124e7.png)
