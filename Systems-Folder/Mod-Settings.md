@@ -208,6 +208,7 @@ shown when the player hovers over the tooltip in the UI.
 ### Data
 Every Settings Element has a generic `Data` table to which any key:value pairs can be passed.
 This table is also passed to the JS.
+This table can be retrieved with `getData()`.
 
 ### Flags
 
@@ -412,7 +413,7 @@ A page can have multiple spacers, as long has they have different IDs.
 local mySpacer = ::MSU.Class.SettingsDivider( _id, _width, _height );
 // _id is a string
 // _width and _height are strings that define a valid css [width](https://developer.mozilla.org/en-US/docs/Web/CSS/width) and [height](https://developer.mozilla.org/en-US/docs/Web/CSS/height) statement. ex: "50%, "8rem"
-// default width of elements: 50%
+// default width of elements: 35rem; full width without scrolling: 72 rem
 // default height of elements: 8rem for full size, 4 rem for half size (boolean setting)
 ```
 
