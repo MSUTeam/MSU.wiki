@@ -7,11 +7,13 @@
     - [Abstract Setting](#abstract-setting)
         + [Boolean Setting](#boolean-setting)
         + [Button Setting](#button-setting)
+        + [Color Picker Setting](#color-picker-setting)
         + [Enum Setting](#enum-setting)
         + [Keybind Setting](#keybind-setting)
         + [Range Setting](#range-setting)
         + [String Setting](#string-setting)
     - [Settings Divider](#settings-divider)
+    - [Settings Spacer](#settings-spacer)
     - [Settings Title](#settings-title)
     - [Custom Settings](#custom-settings)
 * [Example](#example)
@@ -155,6 +157,11 @@ settingsPage.addTitle( _id, _name );
 Returns `addElement` while passing a new [Title](#settings-title).
 
 ```squirrel
+settingsPage.addSpacer( _id, _width, _height);
+```
+Returns `addElement` while passing a new [Spacer](#settings-spacer).
+
+```squirrel
 settingsPage.addBooleanSetting( _id, _value, _name = null );
 ```
 Returns `addElement` while passing a new [Boolean Setting](#boolean-setting).
@@ -163,6 +170,11 @@ Returns `addElement` while passing a new [Boolean Setting](#boolean-setting).
 settingsPage.addButtonSetting( _id, _value, _name = null );
 ```
 Returns `addElement` while passing a new [Button Setting](#button-setting).
+
+```squirrel
+settingsPage.addColorPickerSetting( _id, _value, _name = null );
+```
+Returns `addElement` while passing a new [Color Picker Setting](#color-picker-setting).
 
 ```squirrel
 settingsPage.addEnumSetting( _id, _value, _array, _name = null );
@@ -341,6 +353,19 @@ local myButtonSetting = ::MSU.Class.ButtonSetting( _id, null, _name = null )
 // _name defaults to _id
 ```
 
+## <a name="color-picker-setting">Color Picker Setting (extends [Abstract Setting](#abstract-setting))</a>
+A color picker setting.\
+This setting creates a popup screen in which the user can define a `rbga` value, \
+which can be used in css definitions.
+
+### Constructor
+```squirrel
+local myColorPickerSetting = ::MSU.Class.ColorPickerSetting( _id, _value, _name = null )
+// _id and _name are strings
+// _value is a string of comma-separated red,green,blue,alpha values. Ex: "1,2,3,0.3". This refers to the initial rgba values. 
+// _name defaults to _id
+```
+
 ## <a name="keybind-setting">Keybind Setting (extends [String Setting](#string-setting))</a>
 An advanced setting mostly used by the [[Keybinds System|Keybinds]].
 Accepts user input by accepting pressed keys.
@@ -377,6 +402,18 @@ A text box accepting any user input string.
 local myStringSetting = ::MSU.Class.StringSetting( _id, _value, _name = null )
 // _id, _value and _name are strings
 // _name defaults to _id
+```
+
+## <a name="settings-spacer">Settings Spacer (extends [Settings Element](#settings-element))</a>
+An empty spacer that can be used to space elements.
+A page can have multiple spacers, as long has they have different IDs.
+### Constructor
+```squirrel
+local mySpacer = ::MSU.Class.SettingsDivider( _id, _width, _height );
+// _id is a string
+// _width and _height are strings that define a valid css [width](https://developer.mozilla.org/en-US/docs/Web/CSS/width) and [height](https://developer.mozilla.org/en-US/docs/Web/CSS/height) statement. ex: "50%, "8rem"
+// default width of elements: 50%
+// default height of elements: 8rem for full size, 4 rem for half size (boolean setting)
 ```
 
 ## <a name="settings-divider">Settings Divider (extends [Settings Element](#settings-element))</a>
