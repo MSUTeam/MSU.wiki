@@ -450,38 +450,61 @@ It is recommended to look at the already present implementations as a guide.
 
 ## Example
 ```squirrel
+// create your mod
 local yourmod = ::MSU.Class.Mod("yourmod", "1.0.0");
 
 // create a page
-local page = yourmod.ModSettings.addPage("page", "Page Name 0");
-local page1 = yourmod.ModSettings.addPage("page1", "Page Name 1");
+local testPage = yourmod.ModSettings.addPage("Page", "Page Name ");
+// add a title
+testPage.addTitle("titleTest", "Test Title");
+// add a divider
+testPage.addDivider("dividertest");
 
-// add a range setting
-local testRange = page.addRangeSetting("testrange", 100, 0, 400, 10, "TestRange0");
+// create a boolean setting and add a callback on change
+local testBoolean = testPage.addBooleanSetting("TestBool", true, "Test Bool 1");
+testBoolean.addCallback(function(_data = null)
+{
+	::logInfo(this.ID + " was changed to " + _data);
+})
 
-// add a bool setting
-local testBool = page.addBooleanSetting("testbool", true, "Test Bool Taro");
+// create a boolean setting and set it to new campaign
+local testBoolean2 = testPage.addBooleanSetting("TestBool2", true, "Test Bool 2");
+testBoolean2.Data.NewCampaign <- true;
 
-// add an enum setting
-local testEnum = page.addEnumSetting("testenum", "goodbye", ["hi", "hello", "goodbye"], "TestEnum0");
-// lock the testEnum so its value can't be changed.
+// create a boolean setting and set it to new campaign only
+// this setting will only appear during the new campgin screen
+local testBoolean3 = testPage.addBooleanSetting("TestBool3", true, "Test Bool 3");
+testBoolean2.Data.NewCampaign <- true;
+testBoolean3.Data.NewCampaignOnly <- true;
+
+// create a range setting
+testPage.addRangeSetting("TestRange", 100, 10, 300, 10);
+
+// create an enum setting and lock it from changes
+local testEnum = testPage.addEnumSetting("TestEnum" , "goodbye", ["hi", "hello", "goodbye"]);
 testEnum.lock();
 
-// add a settings divider
-page.addDivider("divider");
+// create a spacer with the dimensions of a normal element
+testPage.addSpacer("TestSpacer1", "35rem", "8rem");
 
-// add another enum setting
-local testEnum1 = page.addEnumSetting("testenum1", "hi", ["hi", "hello", "goodbye"], "TestEnum01");
-// add a description to testEnum1
-testEnum1.setDescription("This is a description");
+// create a button setting with a callback to print out the ID when clicked
+local buttonTest = testPage.addButtonSetting("TestButton", "Click Me", null);
+buttonTest.addCallback(function(_data = null){
+	this.logInfo("Button " + this.ID + " was pressed");
+})
 
-// it is also possible to manually create and add the element to the page
-local testEnum2 = ::MSU.Class.EnumSetting("testenum2", "hi", ["hi", "hello", "goodbye"], "TestEnum02");
-page.add(testEnum2);
+// create a spacer that spans the page at half height
+testPage.addSpacer("TestSpacer2", "72rem", "4rem");
+
+// create a string setting
+testPage.addStringSetting("TestString", "String Test", null);
+
+// create a color picker setting
+testPage.addColorPickerSetting("testRBGA", "20,40,60,1");
 
 // We can then get the values of a setting at any time using
 local value = yourmod.ModSettings.getSetting("testenum2").getValue();
 // value should be "hi"
 ```
 With this example you should be able to create this mod panel.
-![ModSettings Preview](https://user-images.githubusercontent.com/50383024/158608984-4f666a58-5ef9-4d16-adb4-fccea737538a.png)
+![modsettings preview](https://user-images.githubusercontent.com/34767248/165269649-611dbfbc-b494-407e-a391-e5b7f2b909e2.png)
