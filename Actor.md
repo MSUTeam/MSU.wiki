@@ -5,9 +5,6 @@
 	* [Get actors at a certain distance](#get-actors-at-a-certain-distance)
 		* getActorsAtDistanceAsArray
 		* getRandomActorAtDistance
-	* [Get actors within a certain distance](#get-actors-within-a-certain-distance)
-		* getActorsWithinDistanceAsArray
-		* getRandomActorWithinDistance
 	* [Get items](#get-items)
 		* getMainhandItem
 		* getOffhandItem
@@ -28,28 +25,6 @@ MSU modifies the vanilla `getActionPointsMax` function of `actor` to now return 
 
 ## New Functions
 MSU adds several convenience functions to actor which allow for cleaner code and a faster modding experience.
-
-### Faction relation
-MSU adds a `::Const.FactionRelation` table with the following keys. This table is used in several new `actor` functions.
-- Any
-- SameFaction
-- Allied
-- Enemy
-
-### Get actors at a certain distance
-```squirrel
-<actor>.getActorsAtDistanceAsArray( _distance, _relation = ::Const.FactionRelation.Any )
-// _distance is an integer
-// _relation is a key in ::Const.FactionRelation
-```
-Returns an array of all actors at a distance of `_distance` from `<actor>` and who have the faction relation `_relation` with `<actor>`'s faction.
-
-```squirrel
-<actor>.getRandomActorAtDistance( _distance, _relation = ::Const.FactionRelation.Any )
-// _distance is an integer
-// _relation is a key in ::Const.FactionRelation
-```
-Returns a random actor at a distance of `_distance` from `<actor>` and who has the faction relation `_relation` with `<actor>`'s faction.
 
 ### Get actors within a certain distance
 ```squirrel
