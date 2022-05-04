@@ -22,6 +22,7 @@ Throws a `::MSU.Exception.InvalidType` if they are not.
 ::MSU.requireBool( ... )        // boolean
 ::MSU.requireTable( ... )       // table
 ::MSU.requireInstance( ... )    // instance
+::MSU.requireInstanceOf( _class, ... )    // instance of _class
 ::MSU.requireFunction( ... )    // function
 
 ::MSU.requireType( _type, ... ) // _type
