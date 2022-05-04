@@ -9,6 +9,7 @@ and then randomly select an element from the container.
 * [Excluded Elements](#excluded-elements)
 * [Functions](#functions)
     * [addArray](#addArray)
+    * [merge](#merge)
     * [add](#add)
     * [contains](#contains)
     * [remove](#remove)
@@ -54,6 +55,13 @@ Their weight is effectively set to 0 for the lifetime of the function.
 Calls `this.add(element[1], element[0])` on each element in the array.
 Therefore, each element in `_array` must be a length 2 array whose first element
 is the weight and the second element the item to be stored.
+
+### merge
+```squirrel
+<WeightedContainer>.merge( _otherContainer );
+// _otherContainer is an instance of WeightedContainer
+```
+Calls `this.add(item, weight)` on each item in `_otherContainer` to add it to this container
 
 ### add
 ```squirrel
