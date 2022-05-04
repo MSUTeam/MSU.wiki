@@ -24,6 +24,7 @@ and then randomly select an element from the container.
     * [roll](#roll)
     * [rollChance](#rollChance)
     * [toArray](#toArray)
+    * [len](#len)
 
 ## Constructor
 ```squirrel
@@ -200,13 +201,16 @@ items stored in the weighted container. If `_itemsOnly` is false then the array
 contains arrays of length 2 where the first element is the item's weight and the
 second element is the item.
 
+### len
+```squirrel
+<WeightedContainer>.len()
+```
+Returns an integer which is the number of items in this Weighted Container.
+
 ### Other Features
 
-* Can be iterated over with a `foreach`.
-* Can be cloned.
-* Can be indexed like a table to get a value.
-* Has a `len()` method.
-* Has `onSerialize` and `onDeserialize` functions for easy save/load. TODO
+* Can be cloned via the squirrel `clone` keyword.
+* Has `onSerialize( _out )` and `onDeserialize( _in )` functions for easy save/load.
 
 ### Example
 ```squirrel
