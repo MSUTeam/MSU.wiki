@@ -3,7 +3,7 @@
 * [requireOneFromTypes](#requireonefromtypes)
 * [requireAnyTypeExcept](#requireanytypeexcept)
 
-File path: `msu/utilities/type_checkers.nut`
+File path: `scripts/config/msu/type_checkers.nut`
 
 ### requireXYZ
 ```squirrel

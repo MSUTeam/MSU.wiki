@@ -2,7 +2,7 @@
 * [replace](#replace)
 * [isInteger](#isinteger)
 
-File path: `msu/utilities/string.nut`
+File path: `scripts/config/msu/string.nut`
 
 ### capitalizeFirst
 ```squirrel

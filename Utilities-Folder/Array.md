@@ -4,7 +4,7 @@
 * [sortDescending](#sortdescending)
 * [sortAscending](#sortascending)
 
-File path: `msu/utilities/array.nut`
+File path: `scripts/config/msu/array.nut`
 
 Functions related to interacting with and manipulating an array.
 

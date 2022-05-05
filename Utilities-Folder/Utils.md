@@ -1,7 +1,7 @@
 * [serialize](#serialize)
 * [deserialize](#deserialize)
 
-File path: `msu/utilities/utils.nut`
+File path: `scripts/config/msu/utils.nut`
 ### serialize
 ```squirrel
 ::MSU.Utils.serialize( _object, _out )

@@ -3,7 +3,7 @@
 * [normalDist](#normaldist)
 * [normalDistNorm](#normalDistNorm)
 
-File path: `msu/utilities/math.nut`
+File path: `scripts/config/msu/math.nut`
 
 ### pi
 ```squirrel

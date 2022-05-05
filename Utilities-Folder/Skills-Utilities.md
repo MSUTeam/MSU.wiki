@@ -2,7 +2,7 @@
 * [addPreviewApplicableFunction](#addPreviewApplicableFunction)
 * [Add or Remove soft reset fields](#add-or-remove-soft-reset-fields)
 
-File path: `msu/utilities/skills.nut`
+File path: `scripts/config/msu/skills.nut`
 
 This page is about Skills Utilities in the `::MSU.Skills` namespace. For detailed features related to **skills modding** see the [[Skills]] page.
 

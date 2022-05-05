@@ -1,6 +1,6 @@
 * [canResurrectOnTile](#canresurrectontile)
 
-File path: `msu/utilities/tile.nut`
+File path: `scripts/config/msu/tile.nut`
 
 ### canResurrectOnTile
 ```squirrel

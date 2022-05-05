@@ -6,7 +6,7 @@
 * [DuplicateKey](#duplicatekey)
 * [Example](#example)
 
-File path: `msu/utilities/exceptions.nut`
+File path: `scripts/config/msu/exceptions.nut`
 
 MSU defines some exceptions to be thrown when appropriate,
 these are used widely within the MSU codebase

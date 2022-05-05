@@ -7,7 +7,7 @@
 * [filter](#filter)
 * [map](#map)
 
-File path: `msu/utilities/table.nut`
+File path: `scripts/config/msu/table.nut`
 
 Functions related to interacting with and manipulating a table.
 

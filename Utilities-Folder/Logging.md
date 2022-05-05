@@ -1,7 +1,7 @@
 * [printStackTrace](#printstacktrace)
 * [printData](#printdata)
 
-File path: `msu/utilities/log.nut`
+File path: `scripts/config/msu/log.nut`
 
 ### printStackTrace
 ```squirrel
