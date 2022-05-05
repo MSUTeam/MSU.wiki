@@ -75,3 +75,15 @@ and vanilla `isKindOf` because it properly handles a WeakTableRef.
 ```
 Returns a WeakTableRef to `_object`,
 if `_object` is already a WeakTableRef then returns `_object`.
+
+### RegexMatch
+```squirrel
+::MSU.regexMatch( _capture, _string, _group )
+// _capture is a regexp().capture(_string) return array
+// _string is the _string used to produce _capture
+// _group is an integer
+```
+Used to simplify getting a specific group from a regex capture with groups.
+Returns the string from `_string` corresponding to group `_group`
+from `_capture`.
+Returns `null` if it doesn't exist
