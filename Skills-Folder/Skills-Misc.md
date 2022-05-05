@@ -28,6 +28,8 @@ is >0, ==0, <0 respectively.\
 XX is `this.m.AdditionalAccuracy`\
 YY is `this.m.AdditionalHitChance`
 
+MSU also causes Ranged Skills to show up in the Hit Factors tooltip if they have a non-zero `AdditionalAccuracy`, as long as the MSU [Expanded Skill Tooltips](msu-settings#expandedskilltooltips) setting is enabled.
+
 ### Example
 In your ranged skill, you can generate all the proper info about hit chance and range by doing the following:
 ```squirrel
