@@ -47,7 +47,7 @@ The primary use case of this function is when it is unknown whether an object is
 // if `_targetEntity` is an instance of `WeakTableRef`
 // containing a reference to a BB "player" class
 ::logInfo("getLevel" in _targetEntity) // prints false
-::logInfo("Level" in _targetEntity.m) // prints false
+::logInfo("Level" in _targetEntity.m) // prints true
 ::logInfo("Faces" in _targetEntity.m) // prints false
 
 ::logInfo(::MSU.isIn("getLevel", _targetEntity)) // prints true
