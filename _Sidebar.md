@@ -5,6 +5,7 @@
     - [[Logging]]
     - [[Math]]
     - [[Globals]]
+    - [[SemVer]]
     - [Skills](skills-utilities)
     - [[String]]
     - [[Tile]]

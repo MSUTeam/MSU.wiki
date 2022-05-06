@@ -18,6 +18,10 @@ Easily printing additional information to the console.
 ## [[Math]]
 Math related functions not included in `::Math`.
 
+## [[SemVer]]
+Functions relating to semantic versioning,
+used by MSU when working with mod versions.
+
 ## [Skills](skills-utilities)
 Some utility functions related to skills.
 
