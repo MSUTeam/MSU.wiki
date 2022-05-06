@@ -40,21 +40,14 @@ Returns -1 if `_version1 < _version2`.\
 Returns 1 if `_version1 > _version2`.\
 Returns 0 if they are equal.
 
-## compareStrings
+## compareVersionWithOperator
 ```squirrel
-::MSU.Semver.compareStrings( _version1, _version2 )
-// _version1 and _version2 are strings
-```
-`_version1` and `_version2` are Semantic Version strings.\
-Returns [compare](#compare) on the two versions after converting them to tables.
-
-## compareWithOperator
-```squirrel
-::MSU.Semver.compareWithOperator( _version1, _operator, _version2 )
-// _version1 and version2 are tables
+::MSU.Semver.compareVersionWithOperator( _version1, _operator, _version2 )
+// _version1 and version2 are tables or strings
 // _operator is a string or null
 ```
-`_version1` and `_version` are SemVer tables returned by [getTable](#getTable).\
+`_version1` and `_version` are either SemVer tables returned by [getTable](#getTable),
+or Semantic Version strings.\
 `_operator` is one of the following symbols:
 `<` `<=` `=` `null` `>=` `>`\
 The function returns `_version1 _operator _version2`,
@@ -64,19 +57,36 @@ The function returns `_version1 _operator _version2`,
 ```squirrel
 local table1 = ::MSU.Semver.getTable("1.0.0");
 local table2 = ::MSU.Semver.getTable("1.0.2");
-::logInfo(::MSU.compareWithOperator(table1, "<", table2)); // returns true
-::logInfo(::MSU.compareWithOperator(table1, "=", table2)); // returns false
-::logInfo(::MSU.compareWithOperator(table1, ">", table2)); // returns false
+::logInfo(::MSU.compareVersionWithOperator(table1, "<", table2)); // prints true
+::logInfo(::MSU.compareVersionWithOperator(table1, "=", table2)); // prints false
+::logInfo(::MSU.compareVersionWithOperator(table1, ">", table2)); // prints false
 ```
 
-## compareStringsWithOperator
+## compareMajorVersionWithOperator
 ```squirrel
-::MSU.SemVer.compareStringsWithOperator( _version1, _operator, _version2)
-// _version1, _operator and _version2 are strings
+::MSU.Semver.compareMajorVersionWithOperator( _version1, _operator, _version2 )
+// _version1 and version2 are tables or strings
+// _operator is a string or null
 ```
-`_version1` and `_version2` are Semantic Version strings.\
-Returns [compareWithOperator](#compareWithOperator) on the two versions
-after converting them to tables.
+`_version1` and `_version` are either SemVer tables returned by [getTable](#getTable),
+or Semantic Version strings.\
+`_operator` is one of the following symbols:
+`<` `<=` `=` `null` `>=` `>`\
+The function compares the MAJOR sections of the Semantic Versions
+and returns true or false depending on the operator.
+
+## compareMinorVersionWithOperator
+```squirrel
+::MSU.Semver.compareMinorVersionWithOperator( _version1, _operator, _version2 )
+// _version1 and version2 are tables or strings
+// _operator is a string or null
+```
+`_version1` and `_version` are either SemVer tables returned by [getTable](#getTable),
+or Semantic Version strings.\
+`_operator` is one of the following symbols:
+`<` `<=` `=` `null` `>=` `>`\
+The function compares the MAJOR and MINOR sections of the Semantic Versions
+and returns true or false depending on the operator.
 
 ## getVersionString
 ```squirrel
