@@ -1,9 +1,9 @@
 * [isSemver](#issemver)
 * [getTable](#getTable)
 * [compare](#compare)
-* [compareStrings](#comparestrings)
-* [compareWithOperator](#comparewithoperator)
-* [compareStringsWithOperator](#comparestringswithoperator)
+* [compareVersionWithOperator](#compareversionwithoperator)
+* [compareMajorVersionWithOperator](#comparemajorversionwithoperator)
+* [compareMinorVersionWithOperator](#compareminorversionwithoperator)
 * [getVersionString](#getversionstring)
 * [getShortVersionString](#getshortversionstring)
 
