@@ -1,4 +1,5 @@
 * [Ranged Tooltip](#ranged-tooltip)
+* [Get skills by function](#get-skills-by-function)
 * [Injuries](#injuries)
     * [Create/Expand a Set of Excluded Injuries](#createexpand-a-set-of-excluded-injuries)
     * [Get a set of Excluded Injuries](#get-a-set-of-excluded-injuries)
@@ -53,6 +54,22 @@ function getTooltip()
     
     return tooltip;
 }
+```
+
+## Get skills by function
+```squirrel
+<skill_container>.getSkillsByFunction( _function )
+// _function is a function that accepts a single argument and must return a boolean
+```
+Returns an array containing all the skills in the skill container for which `_function`
+returns true when the skill is passed as a parameter to `_function`.
+### Example
+```squirrel
+local ids = [ "some_id", "some_id_2", "some_id_3"];
+
+local skills = this.getContainer().getSkillsByFunction(@(skill) ids.find(skill.getID()) != null);
+
+// `skills` contains all the skills from the container whose id is present in the `ids` array
 ```
 
 ## Injuries
