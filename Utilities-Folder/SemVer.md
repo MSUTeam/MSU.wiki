@@ -35,7 +35,7 @@ with separate `Version`, `PreRelease` and `Metadata` arrays as values.
 // _version1 and _version2 are tables
 ```
 `_version1` and `_version` are SemVer tables returned by [getTable](#getTable).\
-Returns the equivalent of `_version1 <=> _version2` if they were integers:
+Returns the equivalent of `_version1 <=> _version2` if they were integers:\
 Returns -1 if `_version1 < _version2`.\
 Returns 1 if `_version1 > _version2`.\
 Returns 0 if they are equal.
