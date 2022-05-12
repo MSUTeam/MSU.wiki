@@ -53,7 +53,9 @@ Returns the name of the damage type as string. Throws the MSU [KeyNotFound](exce
 ::Const.Damage.getDamageTypeInjuries( _damageType )
 // _damageType is a key in ::Const.Damage.DamageType
 ```
-Returns a table `{ Head = [], Body = [] }` where Head and Body are arrays with tables as their entries with each table having the following keys: `ID`, `Threshold`, `Script` for the injury skills that this damage type can apply on the respective body part. For examples of how such tables are constructed see the `character_injuries.nut` file in vanilla.
+Returns a table `{ Head = [], Body = [] }` where Head and Body are arrays of tables with each table having the following keys: `ID`, `Threshold`, `Script` for the injury skills that this damage type can apply on the respective body part. For examples of how such tables are constructed see the `character_injuries.nut` file in vanilla.
+
+**Note:** The returned table is a back-end table that MSU uses for this damage type's injuries (as it is passed by reference) and any changes made to the returned table or its arrays will change the back-end table. If you want to avoid changing this table, use the [getApplicableInjuries](#get-injuries-applicable-to-a-situation) function instead which returns a new array.
 
 ### <a name=set-a-damage-types-injuries>Set a damage type's injuries</a>
 ```squirrel
