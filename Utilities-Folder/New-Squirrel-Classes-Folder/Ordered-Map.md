@@ -83,7 +83,7 @@ Works just like `<Array>.reverse()` and reverses the order of its elements.
 // function is a function with _key, _val, _idx parameters
 // _key is a key in the OrderedMap
 // _val is a value in the OrderedMap corresponding to _key
-// idx is an int
+// _idx is an int
 ```
 Works just like `<Array>.apply(_function)`
 except for the different function parameters.
@@ -99,7 +99,7 @@ calling `_function` on them and passing:\
 // _function is a function with _key, _val, _idx parameters
 // _key is a key in the OrderedMap
 // _val is a value in the OrderedMap corresponding to _key
-// idx is an int
+// _idx is an int
 ```
 Works just like `<Array>.filter(_function)`
 except for the different function parameters.
@@ -116,7 +116,7 @@ Then returns the new Ordered Map.\
 // _function is a function with _key, _val, _idx parameters
 // _key is a key in the OrderedMap
 // _val is a value in the OrderedMap corresponding to _key
-// idx is an int
+// _idx is an int
 ```
 Works just like `<Array>.map(_function)`
 except for the different function parameters.
