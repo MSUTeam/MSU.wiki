@@ -4,6 +4,8 @@
 * [modifyPreviewProperty](#modifyPreviewProperty)
 * [addPreviewApplicableFunction](#addPreviewApplicableFunction)
 * [Example](#example)
+    * [Simple Example](#simple-example)
+    * [Complex Example](#complex-example)
 
 ## Description
 
