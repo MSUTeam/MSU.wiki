@@ -1,7 +1,7 @@
-* [pi](#pi)
 * [log2int](#log2int)
 * [normalDist](#normaldist)
 * [normalDistNorm](#normalDistNorm)
+* [randf](#randf)
 
 File path: `scripts/config/msu/math.nut`
 
