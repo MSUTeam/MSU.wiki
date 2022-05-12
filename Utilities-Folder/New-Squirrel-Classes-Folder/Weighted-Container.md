@@ -188,8 +188,8 @@ and [forced items](#forced-elements) being taken into account.
 // _chance is an integer
 // _exclude is an array
 ```
-returns `<WeightedContainer>.roll(_exclude)` if a random number between 1 and 100
-is greater than `_chance`, otherwise returns null.
+Returns `<WeightedContainer>.roll(_exclude)` if a random number between 1 and 100
+is less than or equal to `_chance`, otherwise returns null.
 
 ### toArray
 ```squirrel
