@@ -52,6 +52,35 @@ This function can be used during [onAffordablePreview](#onAffordablePreview) to 
 Makes this function subject to MSU's affordability preview modifications. This is essential, for example, for mods which may want to add new kinds of affordability calculation functions e.g. `<skill>.isAffordableBasedOnMana()` etc.
 
 ### Example
+#### Simple Example
+Let's say we have a perk called MSU-Shot which reduces the Action Point cost of Aimed Shot by 1 every time it is used. We can accomplish this as follows:
+```squirrel
+// MSU-Shot modifies the ActionPointCost of Aimed Shot based on how many times it has been used
+function onAfterUpdate( _properties )
+{
+    local aimedShot = this.getContainer().getSkillById("actives.aimed_shot");
+    if (aimedShot != null)
+    {
+        aimedShot.m.ActionPointCost -= this.m.UseCount;
+    }
+}
+
+// Now we do the same thing in onAffordablePreview of MSU-Shot to modify the preview cost of Aimed Shot
+function onAffordablePreview( _skill, _movementTile )
+{
+    if (_skill != null && _skill == this) // i.e. the player is previewing the use of MSU-Shot
+    {
+        local aimedShot = this.getContainer().getSkillById("actives.aimed_shot");
+        if (aimedShot != null)
+        {
+            // set the preview to reduce the ActionPointCost based on current use count + 1
+            this.modifyPreviewField(aimedShot, "ActionPointCost", -(this.m.UseCount + 1), false);
+        }
+    }
+}
+```
+
+#### Complex Example
 Let's say we have a perk called MSU-Assault which reduces the Action Point cost of every melee attack skill by 1 and Fatigue cost by 10% for every 2 tiles moved. However, upon using a skill, any current bonus should be reset. In order to apply these changes to the affordability preview of such skills, we write the following code in the MSU-Assault script:
 ```squirrel
 // MSU-Assault modifies the ActionPointCost and FatigueCostMult of certain skills in its onAfterUpdate function
