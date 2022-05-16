@@ -17,3 +17,15 @@ Will recursively serialize objects within a data structure such as a table.
 // _in is the C++ object passed to squirrel onDeserialize functions
 ```
 Deserializes a table or array [serialized](#serialize) using `::MSU.Utils.serialize`.
+
+### getActiveState
+```squirrel
+::MSU.Utils.getActiveState()
+```
+Returns a weakref to the currently active state: `main_menu_state`, `tactical_state`, 'world_state'
+
+### getState( _stateName )
+```squirrel
+::MSU.Utils.getActiveState()
+```
+Returns a weakref to the state if it exists. Beware: states are dynamically created and destroyed by the game. If the state does not currently exists, returns null.
