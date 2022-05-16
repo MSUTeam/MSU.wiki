@@ -24,8 +24,9 @@ Deserializes a table or array [serialized](#serialize) using `::MSU.Utils.serial
 ```
 Returns a weakref to the currently active state: `main_menu_state`, `tactical_state`, 'world_state'
 
-### getState( _stateName )
+### getState( _id )
 ```squirrel
-::MSU.Utils.getActiveState()
+::MSU.Utils.getState(_id)
+// _id is the filename of the state: `main_menu_state`, `tactical_state`, 'world_state'
 ```
 Returns a weakref to the state if it exists. Beware: states are dynamically created and destroyed by the game. If the state does not currently exists, returns null.
