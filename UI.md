@@ -40,7 +40,7 @@ Both combined introduce a number of common members and methods, such as:
 
 ### ui_screen.js
 The javascript counterpart to `ui_screen.nut`
-Javascript inheritance is uncommon, due to the old version BB uses. We recommend you simply copy the code from the example below.
+JavaScript inheritance is uncommon, due to the old version BB uses. We recommend you simply copy the code from the example below.
 
 ## Example
 Squirrel:
@@ -113,6 +113,23 @@ MSU.capitalizeFirst( _string )
 ```
 Returns `_string` with the first character capitalized.
 
+### iterateObject
+```js
+MSU.iterateObject( _object, _function, _every )
+// _object is the object to be iterated
+// _function is the function that is applied to each key:value pair. _function requires two parameters that will be key and value.
+// every specifies if every should be used
+```
+This function iterates over the key:value pairs of an object and applies a function to them, using either `forEach` or `every`.
+
+### toggleDisplay
+```js
+MSU.toggleDisplay(_obj, _bool)
+// Object is the jQuery element that this should be applied to
+// _bool is an optional boolean parameter
+```
+Sets the `display-block` and `display-none` classes of an object. This is commonly used in the codebase to show or hide an element.
+If no `_bool` is supplied, the value is toggled. Otherwise, it is set to `display-block` (true) or `display-none` (false).
 ## Mod Settings
 The Mod Settings system has [helper functions](mod-settings#javascriptui-functions)
 to allow the modder to easily manipulate the system from the JS side.
