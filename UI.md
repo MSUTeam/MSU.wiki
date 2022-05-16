@@ -1,4 +1,5 @@
 * [Screens](#screens)
+* [Screen inheritance](#screens)
 * [Utilities](#utilities)
 * [Mod Settings](#mod-settings)
 * [Keybinds](#keybinds)
@@ -22,10 +23,43 @@ which should connect the 'JSHandle' to the corresponding JS screen.
 This registers a function to be executed on connection. Beware that the function will be called with a simple .call()\
 so you will need to `bindenv` if you require any local variables.
 
-### Example
+### Screen Inheritance
+MSU created screen templates for both squirrel and javascript that can be inherited to reduce the time and duplicate code required.
+
+## `ui_screen.nut`
+```squirrel
+this.my_mod_screen <- ::inherit("scripts/mods/msu/ui_screen", {...
 ```
-// create a new screen and set it in our mod table.
-::MyMod.Screen <- this.new("scripts/ui/screens/script_fight_screen");
+A squirrel screen template. Inherits from `js_connection`.
+Both combined introduce a number of common members and methods, such as:
+ - JSHandle management
+ - visibile / animating management
+ - connect/disconnect functions and listeners
+ - show/hide 
+ - basic popup management
+
+### ui_screen.js
+The javascript counterpart to `ui_screen.nut`
+Javascript inheritance is uncommon, due to the old version BB uses. We recommend you simply copy this code:
+```js
+var MyModScreen = function(_parent)
+{
+    MSUUIScreen.call(this);
+    // other constructor variables go here
+}
+
+MyModScreen.prototype = Object.create(MSUUIScreen.prototype);
+Object.defineProperty(MyModScreen.prototype, 'constructor', {
+    value: MyModScreen,
+    enumerable: false,
+    writable: true
+});
+```
+
+## Example
+```squirrel
+// create a new screen and set it in our mod table. This screen inherits from ui_screen.
+::MyMod.Screen <- this.new("scripts/ui/screens/my_mod_screen");
 // register the screen to be connected.
 ::MSU.UI.registerConnection(::MyMod.Screen);
 // register the screen to show as soon as it's connected. bindenv the screen itself.
@@ -33,7 +67,6 @@ so you will need to `bindenv` if you require any local variables.
 // add a keybind to the mod to call the show toggle function of the screen.
 ::MyMod.Mod.Keybinds.addSQKeybind("toggleScriptFightScreen", "ctrl+p", ::MSU.Key.State.All, ::MyMod.Screen.toggle.bindenv(::MyMod.Screen));
 ```
-
 ## Utilities
 MSU adds some useful debugging functions
 to the JavaScript section of the codebase
