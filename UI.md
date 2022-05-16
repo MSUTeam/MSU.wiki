@@ -43,6 +43,7 @@ The javascript counterpart to `ui_screen.nut`
 Javascript inheritance is uncommon, due to the old version BB uses. We recommend you simply copy the code from the example below.
 
 ## Example
+Squirrel:
 ```squirrel
 // create a new screen file
 this.my_mod_screen <- ::inherit("scripts/mods/msu/ui_screen", {
@@ -66,6 +67,8 @@ this.my_mod_screen <- ::inherit("scripts/mods/msu/ui_screen", {
 // add a keybind to the mod to call the show toggle function of the screen.
 ::MyMod.Mod.Keybinds.addSQKeybind("toggleScriptFightScreen", "ctrl+p", ::MSU.Key.State.All, ::MyMod.Screen.toggle.bindenv(::MyMod.Screen));
 ```
+
+JavaScript:
 ```js
 // make sure the name of the variable matches the ID of the squirrel screen
 var MyModScreen = function(_parent)
