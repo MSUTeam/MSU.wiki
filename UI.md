@@ -1,5 +1,5 @@
 * [Screens](#screens)
-* [Screen inheritance](#screens)
+* [Screen inheritance](#screen-inheritance)
 * [Utilities](#utilities)
 * [Mod Settings](#mod-settings)
 * [Keybinds](#keybinds)
