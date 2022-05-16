@@ -1,6 +1,26 @@
+* [Screens](#screens)
 * [Utilities](#utilities)
 * [Mod Settings](#mod-settings)
 * [Keybinds](#keybinds)
+
+## Screens
+MSU adds features to drastically reduce the time and effort required to make new UI screens.
+
+### registerConnection
+```squirrel
+::MSU.UI.registerConnection(_screen);
+// _screen must be the squirrel UI screen
+```
+This registers a screen to be connected. This will call .connect() on the screen,\
+which should connect the 'JSHandle' to the corresponding JS screen.
+
+### addOnConnectCallback(_function)
+```squirrel
+::MSU.UI.addOnConnectCallback(_function);
+// _screen must be a function
+```
+This registers a function to be executed on connectionto be connected. This will call .connect() on the screen,\
+which should connect the 'JSHandle' to the corresponding JS screen.
 
 ## Utilities
 MSU adds some useful debugging functions
