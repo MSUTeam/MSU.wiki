@@ -124,8 +124,8 @@ This function iterates over the key:value pairs of an object and applies a funct
 
 ### toggleDisplay
 ```js
-MSU.toggleDisplay(_obj, _bool)
-// Object is the jQuery element that this should be applied to
+MSU.toggleDisplay(_object, _bool)
+// _object is the jQuery element that this should be applied to
 // _bool is an optional boolean parameter
 ```
 Sets the `display-block` and `display-none` classes of an object. This is commonly used in the codebase to show or hide an element.
