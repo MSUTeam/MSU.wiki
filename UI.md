@@ -19,8 +19,20 @@ which should connect the 'JSHandle' to the corresponding JS screen.
 ::MSU.UI.addOnConnectCallback(_function);
 // _screen must be a function
 ```
-This registers a function to be executed on connectionto be connected. This will call .connect() on the screen,\
-which should connect the 'JSHandle' to the corresponding JS screen.
+This registers a function to be executed on connection. Beware that the function will be called with a simple .call()\
+so you will need to `bindenv` if you require any local variables.
+
+### Example
+```
+// create a new screen and set it in our mod table.
+::MyMod.Screen <- this.new("scripts/ui/screens/script_fight_screen");
+// register the screen to be connected.
+::MSU.UI.registerConnection(::MyMod.Screen);
+// register the screen to show as soon as it's connected. bindenv the screen itself.
+::MSU.UI.addOnConnectCallback(::MyMod.Screen.show.bindenv(::MyMod.Screen));
+// add a keybind to the mod to call the show toggle function of the screen.
+::MyMod.Mod.Keybinds.addSQKeybind("toggleScriptFightScreen", "ctrl+p", ::MSU.Key.State.All, ::MyMod.Screen.toggle.bindenv(::MyMod.Screen));
+```
 
 ## Utilities
 MSU adds some useful debugging functions
