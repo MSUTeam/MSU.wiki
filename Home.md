@@ -11,3 +11,5 @@ MSU intends to not only make the Battle Brothers modding experience easier and m
 - New squirrel classes such as [[weighted-container]] and [[ordered-map]].
 
 Use the **sidebar** to read about all the different features in MSU. For **new feature requests** and providing **feedback/bug reports** please create [issues](https://github.com/MSUTeam/mod_MSU/issues).
+
+See the [[Getting Started]] page to begin making a mod with MSU in mind.
