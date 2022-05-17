@@ -14,5 +14,5 @@ The next step is queueing your mod after MSU. To do this, use `mod_msu` as the q
 ::mods_queue(::MyCoolMod.ID, "mod_msu", function()
 {
 ```
-If you want to use [[systems]], you will need to define a mod object. See the [[systems]] page for a detailed explanation. Example:
+If you want to use [[systems]], you will need to define a mod object. See the [[Mod]] page for a detailed explanation. Example:
 `::MyCoolMod.Mod <- ::MSU.Class.Mod(::MyCoolMod.ID, ::MyCoolMod.Version, ::MyCoolMod.Name);`
