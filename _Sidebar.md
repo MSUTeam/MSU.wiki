@@ -35,7 +35,3 @@
 * [[UI]]
 * [[Miscellaneous]]
 * [[MSU Settings]]
-* [[Hooks]]
-
-
-
