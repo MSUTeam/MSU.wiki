@@ -4,6 +4,7 @@
 * [isIn](#isin)
 * [isKindOf](#iskindof)
 * [asWeakTableRef](#asweaktableref)
+* [regexMatch](#regexmatch)
 
 File path: `scripts/config/msu/globals.nut`
 
