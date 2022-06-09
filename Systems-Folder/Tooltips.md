@@ -6,13 +6,13 @@
 
 ## Description
 
-This system allows for easy adding and managing of tooltips for UI elements.
+This system allows for easy adding and managing of tooltips for UI elements.\
 Without this system, a modder needed to hook certain vanilla tooltip functions
 to check for the presence of certain tooltip IDs.
-It was generally tedious to set up and manage.
-With this system, you just pass a table that reflects a certain logical structure.
+It was generally tedious to set up and manage.\
+With this system, you just pass a table that reflects a certain logical structure.\
 Each endpoint of the table is a tooltip class instance
-that allows for features such as dynamic content. 
+that allows for features such as dynamic content. \
 On the UI side, you pass an ID that corresponds to this structure.
 
 ## System Functions
