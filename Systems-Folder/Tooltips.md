@@ -53,7 +53,10 @@ constructor( _title, _text, _data = null )
 `_title` and `_text` can be either strings or functions.
 They are used to create the title and the text of the element.
 If they are functions, the data of the js tooltip will be passed to it, see [Example](#example).
+
 `_data` is an extra data table that can be passed, to also be used in the generating functions.
+It will be stored within the `Data` key, as in `tooltip.Data.myExtraData`
+This is not to be confused with the _data that is passed from js.
 
 ## getUIData( _data )
 ```squirrel
