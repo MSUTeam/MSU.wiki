@@ -120,6 +120,13 @@ Example data:
         MyTotallyDynamicElement = ::MSU.Class.CustomTooltip(function(_data){
             return ::<Mod>.getSomeUIData();
         })
+        My = {
+            Very = {
+                Nested = {
+                    Element = ::MSU.Class.BasicTooltip("I", "am the deepest")
+                }
+            }
+        }
     }
 }
 ```
@@ -136,4 +143,5 @@ this.MyAbortButton.bindTooltip({ contentType: 'msu-generic', modId: "mod_myCoolM
 ...
 this.mMyElementWithJSData.bindTooltip({ contentType: 'msu-generic', modId: "mod_myCoolMod", elementId: "MyOtherElement.MyElementWithJSData", color:"red"});
 this.mMyTotallyDynamicElement.bindTooltip({ contentType: 'msu-generic', modId: "mod_myCoolMod", elementId: "MyOtherElement.MyTotallyDynamicElement"});
+this.mMyNestedElement.bindTooltip({ contentType: 'msu-generic', modId: "mod_myCoolMod", elementId: "My.Very.Nested.Element"});
 ```
