@@ -24,7 +24,6 @@ Functions inside of `<Mod>.Tooltips`
 ```
 Sets a tooltip table to be used by the JS side. See the [Example](#example)
 
-```
 ### getTooltip
 ```squirrel
 <Mod>.Tooltips.getTooltip( _identifier )
