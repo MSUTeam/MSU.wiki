@@ -19,6 +19,9 @@ of managing and displaying player-configurable mod settings.
 Adds an easy way for a modder to handle serialization changes
 across different mod versions.
 
+### [[Tooltips]]
+Adds an easy way for a modder to add UI tooltips.
+
 ### [[Persistent Data]]
 Adds a way to store mod data across saves
 with the use of [BBParser](https://github.com/MSUTeam/BBParser) 
