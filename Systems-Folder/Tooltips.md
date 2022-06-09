@@ -1,6 +1,8 @@
 * [Description](#description)
 * [System Functions](#system-functions)
-* [JavaScript/UI Functions](#javascriptui-functions)
+* [Tooltip](#tooltip)
+* [JavaScript](#javascript)
+* [Example](#example)
 
 ## Description
 
