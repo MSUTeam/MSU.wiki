@@ -20,6 +20,7 @@
     - [[Keybinds]]
     - [[Mod Settings]]
     - [[Serialization]]
+    - [[Tooltips]]
     - [[Persistent Data]]
 * [[Items]]
     - [[Item Actions|Item-Actions]]
