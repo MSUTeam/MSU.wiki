@@ -92,11 +92,11 @@ passing the js UI element data.
 
 ## JavaScript
 At this point, there are no special functions to be used to use the system in JS.
-Thus, you still bind a tooltip by using `bindTooltip`.
-There are still some things to consider, though.
-The `contentType` of the tooltip needs to be `msu-generic`.
-There needs to be a `modId` key that corresponds to the MSU/modhooks id of your mod, such as `mod_msu`.
-The `elementId` needs to refer to the structure of the table passed by [setTooltips](#settooltips).
+Thus, you still bind a tooltip by using `bindTooltip`.\
+There are still some things to consider, though.\
+The `contentType` of the tooltip needs to be `msu-generic`.\
+There needs to be a `modId` key that corresponds to the MSU/modhooks id of your mod, such as `mod_msu`.\
+The `elementId` needs to refer to the structure of the table passed by [setTooltips](#settooltips).\
 Any extra key:value pairs that you want to use in the tooltip will also be passed here.
 
 ## Example
