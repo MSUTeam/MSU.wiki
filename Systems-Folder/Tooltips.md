@@ -29,6 +29,7 @@ Sets a tooltip table to be used by the JS side. See the [Example](#example)
 <Mod>.Tooltips.getTooltip( _identifier )
 ```
 Returns the [Tooltip](#tooltip) with the id `_identifier` within your mod.
+The id refers to the table structure, so it is the same as indexing the table.
 
 ## Tooltip
 A tooltip is a new class that is used to generate the UI values of the UI element tooltip.
