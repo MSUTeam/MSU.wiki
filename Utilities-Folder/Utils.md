@@ -30,3 +30,22 @@ Returns a weakref to the currently active state: `main_menu_state`, `tactical_st
 // _id is the filename of the state: `main_menu_state`, `tactical_state`, 'world_state'
 ```
 Returns a weakref to the state if it exists. Beware: states are dynamically created and destroyed by the game. If the state does not currently exists, returns null.
+
+## Timer
+A simple timer to benchmark code
+```squirrel
+::MSU.Utils.Timer(_id)
+```
+Starts a timer. 
+Also returns the timer class instance, although you don't need to keep it at hand.
+```squirrel
+::MSU.Utils.Timer(_id).get(_msg = "");
+```
+Gets the currently elapsed time of the timer with _id.
+Prints to log.
+Optionally prints a message.
+```squirrel
+::MSU.Utils.Timer(_id).stop(_msg = "");
+```
+Stops and deletes the timer, optionally printing a message.
+An equal functionality with the same syntax exists for JS.
