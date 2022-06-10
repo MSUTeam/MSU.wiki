@@ -1,5 +1,8 @@
 * [serialize](#serialize)
 * [deserialize](#deserialize)
+* [getActiveState](#getActiveState)
+* [getState](#getState)
+* [Timer](#timer)
 
 File path: `scripts/config/msu/utils.nut`
 ### serialize
