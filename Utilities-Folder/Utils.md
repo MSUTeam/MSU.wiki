@@ -51,4 +51,4 @@ Optionally prints a message.
 ::MSU.Utils.Timer(_id).stop(_msg = "");
 ```
 Stops and deletes the timer, optionally printing a message.
-An equal functionality with the same syntax exists for JS.
+An equal functionality with the same syntax (except ::, so just MSU.Timer()) exists for JS.
