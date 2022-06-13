@@ -144,7 +144,6 @@ settingsPage.addElement( _settingElement );
 ```
 Add a [Settings Element](#settings-element) to `settingsPage`.
 Returns the _settingElement
-
 ```squirrel
 settingsPage.addDivider( _id );
 ```
@@ -364,6 +363,19 @@ local myColorPickerSetting = ::MSU.Class.ColorPickerSetting( _id, _value, _name 
 // _id and _name are strings
 // _value is a string of comma-separated red,green,blue,alpha values. Ex: "1,2,3,0.3". This refers to the initial rgba values. 
 // _name defaults to _id
+```
+
+## <a name="enum-setting">Enum Setting (extends [Abstract Setting](#abstract-setting))</a>
+An enum setting.\
+Allows the user to select any value from the specified range of values
+passed in the array.
+
+### Constructor
+```squirrel
+local myEnumSetting = ::MSU.Class.EnumSetting( _id, _value, _valuesArray, _name = null)
+// _id and _name are strings
+// _value is any value from a possible selection in _valuesArray
+// _valuesArray is an array of possible values for the setting
 ```
 
 ## <a name="keybind-setting">Keybind Setting (extends [String Setting](#string-setting))</a>
