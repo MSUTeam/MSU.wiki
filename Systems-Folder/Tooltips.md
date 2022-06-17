@@ -132,7 +132,7 @@ Example data:
 ```
 Passing this table:
 ```squirrel
-<Mod>.Tooltips.setTable(<Mod>.TooltipIdentifiers)
+<Mod>.Tooltips.setTooltips(<Mod>.TooltipIdentifiers)
 ```
 
 Using the table in js:
