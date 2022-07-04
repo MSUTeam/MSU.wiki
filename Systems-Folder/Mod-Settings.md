@@ -264,6 +264,10 @@ the value it sets is `true` after initialization.
 
 ### Callbacks
 Setting callbacks are functions that accept a `_newValue` argument.
+Callbacks are called when the setting changes.
+BEWARE: This is also the case when the setting is set due to BBParser. 
+The game will be in the main_menu_state at this time, and things like this.World will not exist.
+You have to make sure that the callback function can deal with this, for example by checking the state with getActiveState().
 These are called with `this` being the setting they are assigned to.
 ```squirrel
 local callback = function (_newValue)
