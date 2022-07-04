@@ -25,7 +25,7 @@ Deserializes a table or array [serialized](#serialize) using `::MSU.Utils.serial
 ## State Management
 A quick word about state management: It appears that states are created and destroyed as you switch between them.
 This does not make it very convenient to check or utilize them.
-If you need to know if the game is currently in x state,/
+If you need to know if the game is currently in x state,
 you can use `getActiveState` below, and then compare its className to the available states:
 `main_menu_state`, `tactical_state`, `world_state`
 Example:
