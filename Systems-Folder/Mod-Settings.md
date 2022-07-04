@@ -5,6 +5,7 @@
 * [Settings Page](#settings-page)
 * [Settings Element](#settings-element)
     - [Abstract Setting](#abstract-setting)
+        + [Callbacks](#callbacks)
         + [Boolean Setting](#boolean-setting)
         + [Button Setting](#button-setting)
         + [Color Picker Setting](#color-picker-setting)
