@@ -21,16 +21,26 @@ Will recursively serialize objects within a data structure such as a table.
 ```
 Deserializes a table or array [serialized](#serialize) using `::MSU.Utils.serialize`.
 
+
+## State Management
+A quick word about state management: It appears that states are created and destroyed as you switch between them.
+This does not make it very convenient to check or utilize them.
+If you need to know if the game is currently in x state,/
+you can use `getActiveState` below, and then compare its className to the available states:
+`main_menu_state`, `tactical_state`, `world_state`
+Example:
+`if (::MSU.Utils.getActiveState().ClassName == "main_menu_state")`
+
 ### getActiveState
 ```squirrel
 ::MSU.Utils.getActiveState()
 ```
-Returns a weakref to the currently active state: `main_menu_state`, `tactical_state`, 'world_state'
+Returns a weakref to the currently active state: `main_menu_state`, `tactical_state`, `world_state`
 
 ### hasState( _id )
 ```squirrel
 ::MSU.Utils.hasState(_id)
-// _id is the filename of the state: `main_menu_state`, `tactical_state`, 'world_state'
+// _id is the filename of the state: `main_menu_state`, `tactical_state`, `world_state`
 ```
 Returns true if the state is in the MSU table and is not null. Otherwise, returns false.
 States get destroyed when switched (mostly), so when going to world_state, main_menu_state ceases to exist.
@@ -38,7 +48,7 @@ States get destroyed when switched (mostly), so when going to world_state, main_
 ### getState( _id )
 ```squirrel
 ::MSU.Utils.getState(_id)
-// _id is the filename of the state: `main_menu_state`, `tactical_state`, 'world_state'
+// _id is the filename of the state: `main_menu_state`, `tactical_state`, `world_state`
 ```
 Returns a weakref to the state if it exists. Beware: states are dynamically created and destroyed by the game. If the state does not currently exists, returns null.
 
