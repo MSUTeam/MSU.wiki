@@ -124,27 +124,30 @@ in the Weighted Container.
 ```squirrel
 <WeightedContainer>.apply( _function )
 // _function is a function with two arguments: _item, _weight
+// _function must return the new weight for _item
 // _item is an element of the Weighted Container
 // _weight is its corresponding weight
 ```
 Iterates over all the elements of the Weighted Container
-and calls `_function` on them.
+and calls `_function` on them. For each iteration the function is passed the item as its first parameter and its corresponding weight as the second parameter. `_function` must return the new weight for the item, which is then set as the item's weight.
 
 ### map
 ```squirrel
 <WeightedContainer>.map( _function )
 // _function is a function with two arguments: _item, _weight
+// _function must return a length 2 array with [ weight, item ] as its elements
 // _item is an element of the Weighted Container
 // _weight is its corresponding weight
 ```
 Iterates over all the elements of the Weighted Container
 and adds the the return value of calling `_function` on them
-to a new Weighted Container which it then returns.
+to a new Weighted Container which it then returns. To accomplish this, `_function` must return an array of length 2 of the format `[weight, item]` where `item` is the new item that will be added to the returned Weighted Container and `weight` is its weight.
 
 ### filter
 ```squirrel
 <WeightedContainer>.filter( _function )
 // _function is a function with two arguments: _item, _weight
+// _function must return a Boolean
 // _item is an element of the Weighted Container
 // _weight is its corresponding weight
 ```
