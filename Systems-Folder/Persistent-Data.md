@@ -94,15 +94,15 @@ Every file can only be read and executed once per game start.
 This is a limitation of the `include()` function 
 that is used to read and execute the files. 
 
-#### loadSetting
+#### loadFile
 ```squirrel
-<Mod>.PersistentData.loadSetting( _fileID )
+<Mod>.PersistentData.loadFile( _fileID )
 ```
 This will load and execute the file with the ID `_fileID` belonging to your mod.
 
-#### loadAllSettings
+#### loadAllFiles
 ```squirrel
-<Mod>.PersistentData.loadAllSettings()
+<Mod>.PersistentData.loadAllFiles()
 ```
 This will load and execute every file belonging to your mod.
 
