@@ -20,9 +20,9 @@ which should connect the 'JSHandle' to the corresponding JS screen.
 ::MSU.UI.addOnConnectCallback(_function);
 // _function must be a function
 ```
-This registers a function to be executed on\
-after all JS code in !mods_preload is run and all screens are connected.
-The function will be called with a simple .call()\
+This registers a function to be executed on
+after all JS code in !mods_preload is run and all screens are connected.\
+The function will be called with a simple .call()
 so you will need to `bindenv` if you require any local variables.
 
 ### Screen Inheritance
