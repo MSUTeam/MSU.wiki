@@ -18,9 +18,11 @@ which should connect the 'JSHandle' to the corresponding JS screen.
 ### addOnConnectCallback(_function)
 ```squirrel
 ::MSU.UI.addOnConnectCallback(_function);
-// _screen must be a function
+// _function must be a function
 ```
-This registers a function to be executed on connection. Beware that the function will be called with a simple .call()\
+This registers a function to be executed on\
+after all JS code in !mods_preload is run and all screens are connected.
+The function will be called with a simple .call()\
 so you will need to `bindenv` if you require any local variables.
 
 ### Screen Inheritance
@@ -33,7 +35,7 @@ this.my_mod_screen <- ::inherit("scripts/mods/msu/ui_screen", {...
 A squirrel screen template. Inherits from `js_connection`.
 Both combined introduce a number of common members and methods, such as:
  - JSHandle management
- - visibile / animating management
+ - visible / animating management
  - connect/disconnect functions and listeners
  - show/hide 
  - basic popup management
