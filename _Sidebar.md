@@ -23,6 +23,8 @@
     - [[Tooltips]]
     - [[Persistent Data]]
 * [[Items]]
+    - [[New Functions|Items-New-Functions]]
+    - [[ItemTypes]]
     - [[Item Actions|Item-Actions]]
     - [[Weapons]]
 * [[Skills]]
