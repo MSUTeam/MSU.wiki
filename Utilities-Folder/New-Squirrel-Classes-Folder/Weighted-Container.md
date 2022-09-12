@@ -213,7 +213,7 @@ Returns an integer which is the number of items in this Weighted Container.
 ### Other Features
 
 * Can be cloned via the squirrel `clone` keyword.
-* Has `onSerialize( _out )` and `onDeserialize( _in )` functions for easy save/load.
+* Has `onSerialize( _out )` and `onDeserialize( _in )` functions for easy save/load. Note: These functions only support the data type `string` for "items" in the WeightedContainer.
 
 ### Example
 ```squirrel
