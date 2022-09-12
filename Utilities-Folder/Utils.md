@@ -12,15 +12,14 @@ File path: `scripts/config/msu/utils.nut`
 // _out is the C++ object passed to squirrel onSerialize functions
 ```
 Easily serializes `_object` saving all of its data in the Battle Brothers save. 
-Will recursively serialize objects within a data structure such as a table.
+Will recursively serialize objects within a data structure such as a table. **Note:** All tables being serialized this way **must** have all of their keys be of the `string` data type.
 
 ### deserialize
 ```squirrel
 ::MSU.Utils.deserialize( _in )
 // _in is the C++ object passed to squirrel onDeserialize functions
 ```
-Deserializes a table or array [serialized](#serialize) using `::MSU.Utils.serialize`.
-
+Deserializes a table or array [serialized](#serialize) using `::MSU.Utils.serialize`. **Note:** All tables being deserialized this way **must** have all of their keys be of the `string` data type.
 
 ## State Management
 A quick word about state management: It appears that states are created and destroyed as you switch between them.
