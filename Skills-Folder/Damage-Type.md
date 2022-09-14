@@ -102,13 +102,13 @@ MSU adds the following two slots to the `::Const.Tactical.HitInfo` table:
 - `DamageType`
 - `DamageTypeProbability`
 
-When a skill is used to attack a target, the damage type of the skill is rolled using the `msu_injuries_handler_effect.nut` using the `onBeforeTargetHit` function, which adds the rolled `DamageType` and its `DamageTypeProbability` to the `_hitinfo`. These parameters can then be accessed by all skills which have access to the `_hitInfo`.
+When a skill is used to attack a target, the damage type of the skill is rolled. The rolled `DamageType` and its `DamageTypeProbability` are added to the `_hitinfo`. These parameters can then be accessed by all skills which have access to the `_hitInfo`.
 
 For example, if a skill should only do something when the attacker attacked with Cutting damage using a skill which has more than 50% probability for cutting damage.
 ```squirrel
-function onBeforeTargetHit( _skill, _targetEntity, _hitInfo )`
+function onBeforeTargetHit( _skill, _targetEntity, _hitInfo )
 {
-    if (_hitInfo.DamageType == this.Const.Damage.DamageType.Cutting && _hitInfo.DamageTypeProbability > 0.5)
+    if (_hitInfo.DamageType == ::Const.Damage.DamageType.Cutting && _hitInfo.DamageTypeProbability > 0.5)
     {
         // Do stuff
     }
