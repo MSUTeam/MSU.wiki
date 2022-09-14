@@ -63,7 +63,7 @@ The primary use case of this function is when it is unknown whether an object is
 // _object is a bb object or a WeakTableRef
 // _className is a string
 ```
-Returns true if `_object` is a bb instance of the bb class `_className`.\
+Returns `true` if `_object` is a BB instance of the BB class `_className`.\
 Returns `false` otherwise.
 
 This is superior to both [mod_hooks](https://www.nexusmods.com/battlebrothers/mods/42) `mods_isClass`
@@ -72,12 +72,12 @@ and vanilla `isKindOf` because it properly handles a WeakTableRef.
 ### asWeakTableRef
 ```squirrel
 ::MSU.asWeakTableRef( _object )
-// _object is a bb object or a WeakTableRef
+// _object is a BB object or a WeakTableRef
 ```
-Returns a WeakTableRef to `_object`,
-if `_object` is already a WeakTableRef then returns `_object`.
+Returns a WeakTableRef to `_object`.
+If `_object` is already a WeakTableRef then returns `_object`.
 
-### RegexMatch
+### regexMatch
 ```squirrel
 ::MSU.regexMatch( _capture, _string, _group )
 // _capture is a regexp().capture(_string) return array
@@ -87,4 +87,4 @@ if `_object` is already a WeakTableRef then returns `_object`.
 Used to simplify getting a specific group from a regex capture with groups.
 Returns the string from `_string` corresponding to group `_group`
 from `_capture`.
-Returns `null` if it doesn't exist
+Returns `null` if it doesn't exist.
