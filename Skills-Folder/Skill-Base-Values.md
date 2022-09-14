@@ -39,7 +39,7 @@ function onAfterUpdate( _properties )
 This method keeps things encapsulated. Thrust doesn't need to know anything about whether `ourSkill` exists or not. Furthermore, it allows modders to modify the parameters of Thrust without breaking compatibility.
 
 ## Storing and setting base values
-MSU stores the base values of a skill's `m` immediately when a skill is added via the skill container's `add` function. MSU provides several functions to reset the `m` table of a skill back to its base values.
+MSU stores the base values of a skill's `m` table immediately when a container is assigned to the skill via the `setContainer` function (which happens during the skill container's `add` function). MSU provides several functions to reset the `m` table of a skill back to its base values.
 
 - Soft reset
 - Hard reset
