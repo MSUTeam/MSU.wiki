@@ -141,7 +141,7 @@ This allows skills to modify the preview costs of other skills. See [[Affordabil
 ```squirrel
 onAfterDamageReceived()
 ```
-This function is called after the actor has received damage.
+This function is called after the actor has received damage as long as the actor is still alive.
 
 ### onNewMorning
 ```squirrel
