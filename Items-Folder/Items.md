@@ -1,1 +1,1 @@
-MSU provides various functionality for items, this includes [new function](items-new-functions) and an expanded system for [[ItemTypes]].
+MSU provides various functionality for items such as [new functions](items-new-functions), a flexible [item actions](item-actions) system, and an expanded system for [[ItemTypes]] and a new [WeaponTypes](weapons) system.
