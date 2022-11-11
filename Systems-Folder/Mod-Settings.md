@@ -267,7 +267,7 @@ the value it sets is `true` after initialization.
 Callbacks are called when the setting changes.
 BEWARE: This is also the case when the setting is set due to BBParser. 
 The game will be in the main_menu_state at this time, and things like this.World will not exist.
-You have to make sure that the callback function can deal with this, for example by checking the state with `::MSu.Utils.getActiveState()`.
+You have to make sure that the callback function can deal with this, for example by checking the state with `::MSU.Utils.getActiveState()`.
 
 `_newValue`, the value that the setting is changed to, will be passed to the callback function.
 Callbacks are called with the environment (`this`) being the setting they are assigned to.
