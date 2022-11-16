@@ -1,8 +1,11 @@
 * [serialize](#serialize)
 * [deserialize](#deserialize)
-* [getActiveState](#getActiveState)
-* [getState](#getState)
+* [State Management](#state-management)
+  * [getActiveState](#getActiveState)
+  * [hasState](#hasState)
+  * [getState](#getState)
 * [Timer](#timer)
+
 
 File path: `scripts/config/msu/utils.nut`
 ### serialize
@@ -36,7 +39,7 @@ Example:
 ```
 Returns a weakref to the currently active state: `main_menu_state`, `tactical_state`, `world_state`
 
-### hasState( _id )
+### hasState
 ```squirrel
 ::MSU.Utils.hasState(_id)
 // _id is the filename of the state: `main_menu_state`, `tactical_state`, `world_state`
@@ -44,7 +47,7 @@ Returns a weakref to the currently active state: `main_menu_state`, `tactical_st
 Returns true if the state is in the MSU table and is not null. Otherwise, returns false.
 States get destroyed when switched (mostly), so when going to world_state, main_menu_state ceases to exist.
 
-### getState( _id )
+### getState
 ```squirrel
 ::MSU.Utils.getState(_id)
 // _id is the filename of the state: `main_menu_state`, `tactical_state`, `world_state`
