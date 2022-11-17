@@ -3,6 +3,9 @@
   * [Skill execution](#Skill-execution)
     * [onBeforeAnySkillExecuted](#Skill-execution)
     * [onAnySkillExecuted](#Skill-execution)
+  * [Items](#items)
+    * [onEquip](#onequip)
+    * [onUnequip](#onunequip)
   * [Actor movement](#Actor-movement)
     * [onMovementStarted](#onMovementStarted)
     * [onMovementFinished](#onMovementFinished)
@@ -61,6 +64,21 @@ onAnySkillExecuted( _skill, _targetTile, _targetEntity, _forFree )
 // _forFree is a boolean which is true if the skill usage is for free
 ```
 The first function is called before the used skill's `use` function triggers, whereas the second function is called after the `use` function is complete.
+
+## Items
+### onEquip
+```squirrel
+onEquip( _item )
+// _item is the item being equipped
+```
+This event is called after the item has been equipped.
+
+### onUnequip
+```squirrel
+onUnequip( _item )
+// _item is the item being unequipped
+```
+This event is called before the item is unequipped.
 
 ## Actor movement
 ### onMovementStarted
