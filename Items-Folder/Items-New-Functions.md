@@ -1,5 +1,6 @@
 * [New Functions](#new-functions)
 	* [onAfterUpdateProperties](#onAfterUpdateProperties)
+    * [onAnySkillUsed](#onAnySkillUsed)
 	* [getSkills](#getSkills)
 	* [getStaminaModifier](#getStaminaModifier)
 
@@ -14,6 +15,15 @@ Similar to the `onUpdateProperties` function of items,
 this function is called via the `generic_item` skill
 that each item adds to the actor when that item is equipped.
 Hence, the `SkillOrder` of this function being called is `::Const.SkillOrder.Item`.
+
+## onAnySkillUsed
+```squirrel
+onAnySkillUsed( _skill, _targetEntity, _properties )
+// _skill is the skill being used
+// _targetEntity is the target actor for the _skill
+// _properties is the properties of the skill user
+```
+This function is analogous to the `onAnySkillUsed` function for skills and can be used to modify the `_properties` of the user before the skill is executed.
 
 ### getSkills
 ```squirrel
