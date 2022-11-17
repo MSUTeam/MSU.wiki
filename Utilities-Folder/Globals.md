@@ -1,4 +1,5 @@
 * [isNull](#isnull)
+* [isEqual](#isEqual)
 * [getMember](#getmember)
 * [getField](#getfield)
 * [isIn](#isin)
@@ -15,6 +16,13 @@ File path: `scripts/config/msu/globals.nut`
 ```
 Return true if `_object` is null or an instance of the Battle Brothers `WeakTableRef` class whose table is null.
 Returns false otherwise.
+
+### isEqual
+```squirrel
+::MSU.isEqual( _1, _2 )
+// _1 and _2 can be any data type
+```
+Returns true if `_1` and `_2` are equal. Properly handles instances of the vanilla `WeakTableRef` class. If either parameter is an instance of `WeakTableRef` it will use the table which the instance has a reference to. It is highly recommended to use this function instead of `==` or `!=` when comparing BB classes as they could be `WeakTableRef` instances.
 
 ### getMember
 ```squirrel
