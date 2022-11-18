@@ -1,4 +1,5 @@
 * [Ranged Tooltip](#ranged-tooltip)
+* [AI Behavior](#ai-behavior)
 * [Get skills by function](#get-skills-by-function)
 * [Injuries](#injuries)
     * [Create/Expand a Set of Excluded Injuries](#createexpand-a-set-of-excluded-injuries)
@@ -53,6 +54,23 @@ function getTooltip()
     // then add some more info to tooltip as necessary
     
     return tooltip;
+}
+```
+
+## AI Behavior
+```squirrel
+<skill>.m.AIBehaviorScript = ""
+// The value must be the path of an ai behavior script file
+```
+This allows specifiying an AI behavior within the skill file which will be automatically added to the AI character when this skill is added to that character.
+### Example
+```squirrel
+// Inside a skill file
+function create()
+{
+    // ...
+    this.m.AIBehaviorScript = "scripts/ai/tactical/behaviors/ai_rally";
+    // ...
 }
 ```
 
