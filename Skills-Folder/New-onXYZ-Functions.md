@@ -20,6 +20,7 @@
     * [onGetHitFactorsAsTarget](#onGetHitFactorsAsTarget)
     * [onAffordablePreview](#onAffordablePreview)
   * [Other](#Other)
+    * [onSkillsUpdated](#onSkillsUpdated)
     * [onAfterDamageReceived](#onAfterDamageReceived)
     * [onNewMorning](#onNewMorning)
     * [onUpdateLevel](#onUpdateLevel)
@@ -174,6 +175,14 @@ onAffordablePreview( _skill, _movementTile )
 This allows skills to modify the preview costs of other skills. See [[Affordability Preview]] for details.
 
 ## Other
+### onSkillsUpdated
+```squirrel
+onSkillsUpdated()
+```
+This function is called at the end of the skill container's `update()` function and triggers another `update()` after this event. This is useful to do things based on the `CurrentProperties` of the character after an entire `update()` call has set up the properties.
+Note: because of this, it is possible in MSU to add/remove skills in the `update()` function unlike vanilla - as MSU triggers an additional `update()` after every `update()`.
+**Warning: Do not modify the CurrentProperties of a character in this function.**
+
 ### onAfterDamageReceived
 ```squirrel
 onAfterDamageReceived()
