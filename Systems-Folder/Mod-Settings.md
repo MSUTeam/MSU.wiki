@@ -241,6 +241,12 @@ Flags are added as key:value pairs to the Data table.
 `setting.Data.NewCampaignOnly <- true;`
 ```
 
+### getMod
+```squirrel
+<SettingsElement>.getMod()
+```
+Returns the [[Mod]] object this setting element belongs to.
+
 ## <a name="abstract-setting">Abstract Setting (extends [Settings Element](#settings-element)) (Abstract)</a>
 Should not be initialized directly;
 used as a parents for other settings.
