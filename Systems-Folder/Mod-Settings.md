@@ -82,6 +82,21 @@ local mySetting = <Mod>.ModSettings.hasSetting( _settingID );
 ```
 Returns a boolean based on whether `<Mod>` has the setting with ID `_settingID`
 
+## requireSettingValue
+```squirrel
+<Mod>.ModSettings.requireSettingValue( _setting, _value );
+// _setting is an MSU ModSetting
+// _value must be of the appropriate data type for that setting
+```
+This should be used during [mods_queue](https://www.nexusmods.com/battlebrothers/mods/42). This ensures that the value of `_setting` is set to `_value` and locked. If it is unable to set the value of `_setting` to `_value` it adds an error in the MSU Popup at the end of the queue to inform the user. If the value of `_setting` is sucessfully set to `_value` or if it is already `_value`, locks it and adds a lock reason saying that this setting is required by this mod.
+
+## lockSetting
+```squirrel
+<Mod>.ModSettings.lockSetting( _setting, _lockReason );
+// _setting can be a string or an MSU ModSetting
+// _lockReason is a string
+```
+If `_setting` is a string it must be the id of a setting of `<Mod>`, in which case `_setting` will be set to `this.getSetting(_setting)`. Otherwise pass a setting object as `_setting`. Locks `_setting` to the value that it currently has. Adds `_lockReason` to the lock reasons of `_setting`.
 
 ## JavaScript/UI Functions
 MSU settings are mirrored on the JS side of the game.
