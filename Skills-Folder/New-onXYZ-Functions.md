@@ -15,6 +15,7 @@
     * [onOtherActorDeath](#onOtherActorDeath)
   * [Tooltips](#Tooltips)
     * [onQueryTooltip](#onQueryTooltip)
+    * [onQueryTileTooltip](#onQueryTileTooltip)
     * [onGetHitFactors](#onGetHitFactors)
     * [onAffordablePreview](#onAffordablePreview)
   * [Other](#Other)
@@ -136,6 +137,14 @@ onQueryTooltip( _skill, _tooltip )
 // _tooltip is the tooltip returned by _skill's getTooltip() function
 ```
 This function is called for all skills the character has when the tooltip for any skill is queried. This allows other skills to modify the tooltip before it is displayed to the user.
+
+### onQueryTileTooltip
+```squirrel
+onQueryTileTooltip( _tile, _tooltip )
+// _tile is a Tile instance
+// _tooltip is the tooltip returned by _skill's getTooltip() function
+```
+This function is called for all skills of the currently active character in the turn sequence, if that character is player controlled, when the player moves the mouse over a tile and triggers its tooltip. This allows skills to modify the tooltip before it is displayed to the user.
 
 ### onGetHitFactors
 ```squirrel
