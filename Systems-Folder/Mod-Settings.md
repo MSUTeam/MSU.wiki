@@ -266,7 +266,7 @@ Returns the values of the setting.
 function set( _value )
 // _value type depends on setting
 ```
-Sets the value of the setting to `_value`.
+Sets the value of the setting to `_value`. Returns `true` if the value of the setting is equal to `_value` at the end of this function. Returns `false` otherwise.
 
 ### setPersistence
 ```squirrel
