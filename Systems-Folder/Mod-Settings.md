@@ -88,7 +88,7 @@ Returns a boolean based on whether `<Mod>` has the setting with ID `_settingID`
 // _setting is an MSU ModSetting
 // _value must be of the appropriate data type for that setting
 ```
-This should be used during [mods_queue](https://www.nexusmods.com/battlebrothers/mods/42). This ensures that the value of `_setting` is set to `_value` and locked. If it is unable to set the value of `_setting` to `_value` it adds an error in the MSU Popup at the end of the queue to inform the user. If the value of `_setting` is sucessfully set to `_value` or if it is already `_value`, locks it and adds a lock reason saying that this setting is required by this mod.
+This ensures that the value of `_setting` is set to `_value` and locked. If the value of `_setting` is sucessfully set to `_value` or if it is already `_value`, locks it and adds a lock reason saying that this setting is required by this mod, then returns `true`. If `_setting` is locked to another value or is unable to be set to `_value` it adds an error in the MSU QueueErrors to inform the user and returns `false`. Therefore, this function is especially useful during [mods_queue](https://www.nexusmods.com/battlebrothers/mods/42).
 
 ## lockSetting
 ```squirrel
