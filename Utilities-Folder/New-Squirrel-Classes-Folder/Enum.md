@@ -25,7 +25,7 @@ Iterates over each element in `_array` and calls [`this.add(element)`](#add) wit
 ```
 `_key` must be a unique (to this enum), non-empty, capitalized string.
 
-Adds `_key` to the keys in the enum, asigning it a unique integer that can be accessed with
+Adds `_key` to the keys in the enum, assigning it a unique integer that can be accessed with
 ```squirrel
 <Enum>[_key]
 ```
