@@ -53,3 +53,30 @@ Returns the number of identifiers in the Enum.
 ```
 Returns `true` if the value is in the enum, and `false` otherwise.
 
+## Example
+```squirrel
+local myEnum = ::MSU.Class.Enum([
+	"First",
+	"Second"
+]);
+::logInfo(myEnum.First) // prints 0
+::logInfo(myEnum["Second"]) // prints 1
+::logInfo(myEnum.Third) // errors
+
+myEnum.add("Third");
+::logInfo(myEnum.Third) // prints 2
+
+::logInfo(myEnum.getKeyForValue(myEnum.First)) // prints "First"
+::logInfo(myEnum.getKeyForValue(0)) // prints "First"
+
+::logInfo(myEnum.len()) // prints 3
+::logInfo(myEnum.contains(myEnum.Second)) // prints true
+::logInfo(myEnum.contains(20)) // prints false
+
+foreach (key, value in myEnum)
+	::logInfo(key + " | " + value)
+// this would print out
+// "First | 0"
+// "Second | 1"
+// "Third | 2"
+```
