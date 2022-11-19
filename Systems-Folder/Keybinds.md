@@ -6,16 +6,18 @@
     - [Key State](#key-state)
 * [Keybind](#keybind)
     - [Squirrel Keybind](#squirrel-keybind)
+    - [Squirrel Passive Keybind](#squirrel-passive-keybind)
     - [Javascript Keybind](#javascript-keybind)
 * [Update Keybind Key Combination](#update-keybind-key-combination)
 * [Add a divider](#add-a-divider)
+* [Check Key Combination Status](#Check-Key-Combination-Status)
 * [Example](#example)
 * [Key Reference](#key-reference)
 
 ## Description
 
 This system allows a mod to easily add a user-configurable function
-to be run when a user presses a specific key-combination.
+to be run when a user presses a specific key-combination, or to detect if a certain key-combination is pressed.
 It works closely with the [[Mod Settings]] system
 to make the keybinds modifiable.
 
@@ -127,6 +129,17 @@ when any [key combination](#key-combinations) in `_keyCombinations`
 is in the correct `_keyState`
 and the game is in the [game state](#game-state) `_state`.
 
+### Squirrel Passive Keybind
+```squirrel
+<Mod>.Keybinds.addPassiveKeybind( _id, _keyCombinations, _name = null, _description = "")
+// _id, _keyCombinations, _name, _description are strings
+```
+`_id` *must* be unique for all Keybinds and [[Settings Elements|Mod-Settings#settings-element]] in the mod.\
+`_keyCombinations` is the default set of [Key Combinations](#key-combinations) that the keybind will be usable with\
+`_name` is an optional user facing name that defaults to `_id` and will be used to generate a keybind setting.\
+`_description` is the description for the Mod Setting that will be generated
+
+Will do nothing, should be used with [`isKeybindPressed`](#isKeybindPressed) to check if it is pressed.
 ### JavaScript Keybind
 ```squirrel
 <Mod>.Keybinds.addJSKeybind( _id, _keyCombinations, _name = null, _description = "" )
@@ -178,6 +191,15 @@ Changes the [key combinations](#key-combinations) used for the Keybind to
 Adds a [[Settings Divider|Mod-Settings#settings-divider]]
 to the keybinds page in the mod's mod settings
 to allow for better organization of keybinds.
+
+## Check Key Combination Status
+```squirrel
+<Mod>.Keybinds.isKeybindPressed(_id)
+// _id is a string
+```
+`_id` is the id of the keybind to check\
+
+Returns `true` if the Keybind with `_id` is currently being held down, `false` otherwise.
 
 ## Example
 ```squirrel
