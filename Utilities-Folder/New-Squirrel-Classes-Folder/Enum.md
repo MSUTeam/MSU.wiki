@@ -20,7 +20,7 @@ Iterates over each element in `_array` and calls [`this.add(element)`](#add) wit
 
 ### add
 ```squirrel
-<Enum>.add(_key)
+<Enum>.add( _key )
 // _key is a string
 ```
 `_key` must be a unique (to this enum), non-empty, capitalized string.
@@ -33,7 +33,7 @@ or using dot notation as normal
 
 ### getKeyForValue
 ```squirrel
-<Enum>.getKeyForValue(_value)
+<Enum>.getKeyForValue( _value )
 // _value is an integer
 ```
 `_value` must be more than or equal to 0 and less than [`len()`](#len)
@@ -48,7 +48,7 @@ Returns the number of identifiers in the Enum.
 
 ### contains
 ```squirrel
-<Enum>.contains(_value)
+<Enum>.contains( _value )
 // _value is an integer
 ```
 Returns `true` if the value is in the enum, and `false` otherwise.
