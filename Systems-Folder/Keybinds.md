@@ -9,6 +9,7 @@
     - [Javascript Keybind](#javascript-keybind)
 * [Update Keybind Key Combination](#update-keybind-key-combination)
 * [Add a divider](#add-a-divider)
+* [Add a title](#add-a-title# )
 * [Example](#example)
 * [Key Reference](#key-reference)
 
@@ -169,13 +170,24 @@ Changes the [key combinations](#key-combinations) used for the Keybind to
 
 ## Add a Divider
 ```squirrel
-<Mod>.Keybinds.addDivider( _id, _name = "" )
+<Mod>.Keybinds.addDivider( _id )
+// _id is a string
+```
+`_id` *must* be unique for all Keybinds and [[Settings Elements|Mod-Settings#settings-element]] in the mod.\
+
+Adds a [[Settings Divider|Mod-Settings#settings-divider]]
+to the keybinds page in the mod's mod settings
+to allow for better organization of keybinds.
+
+## Add a Title
+```squirrel
+<Mod>.Keybinds.addTitle( _id, _name )
 // _id and _name are strings
 ```
 `_id` *must* be unique for all Keybinds and [[Settings Elements|Mod-Settings#settings-element]] in the mod.\
-`_name` is an optional title for the Divider
+`_name` will be displayed as the title.
 
-Adds a [[Settings Divider|Mod-Settings#settings-divider]]
+Adds a [[Settings Divider|Mod-Settings#settings-title]]
 to the keybinds page in the mod's mod settings
 to allow for better organization of keybinds.
 
