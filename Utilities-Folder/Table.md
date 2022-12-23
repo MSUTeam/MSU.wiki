@@ -36,11 +36,12 @@ Returns a random value from `_table`. Does not return its key.
 
 ### merge
 ```squirrel
-::MSU.Table.merge( _table1, _table2, _overwrite = true );
+::MSU.Table.merge( _table1, _table2, _overwrite = true, _recursively = false );
 // _table1 and _table2 are tables
 // _overwrite is a boolean
+// _recursively is a boolean
 ```
-Adds all the keys and values from `_table2` to `_table1` in place. Does not return anything. If `_overwrite` is true then if the same key is found in both tables, it replaces its value in `_table1` using the value from `_table2`. If `_overwrite` is false then it throws an MSU [DuplicateKey](exceptions#DuplicateKey) exception if the same key is found in both tables.
+Adds all the keys and values from `_table2` to `_table1` in place. Does not return anything. If `_overwrite` is true then if the same key is found in both tables, it replaces its value in `_table1` using the value from `_table2`. If `_overwrite` is false then it throws an MSU [DuplicateKey](exceptions#DuplicateKey) exception if the same key is found in both tables. If `_recursively` is set to true, `merge` will also be called on any tables within `table2`._
 
 ### keys
 ```squirrel
