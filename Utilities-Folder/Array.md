@@ -29,9 +29,9 @@ If `_end` is negative, then the range ends at  `_array.len() + _end` exclusive.
 Efficiently shuffles the `_array` in place.
 Does not return the array as it is passed by reference.
 
-### remove
+### removeElement
 ```squirrel
-::MSU.Array.remove( _array, _item, _ignoreMissing = true );
+::MSU.Array.removeElement( _array, _item, _ignoreMissing = true );
 // _array is an array
 // _item can be any data type
 // _ignoreMissing is a boolean
