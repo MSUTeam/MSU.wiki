@@ -8,6 +8,7 @@
 * [regexMatch](#regexmatch)
 
 File path: `scripts/config/msu/globals.nut`
+Global functions are situated directly within the ::MSU namespace.
 
 ### isNull
 ```squirrel
