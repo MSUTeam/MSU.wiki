@@ -296,13 +296,13 @@ local doNotUse = ::MSU.Class.AbstractSetting( _id, _value, _name = null );
 `_id` *must* be unique for all [Settings Elements](#settings-element) in a mod.\
 `_value` sets the default value for the Setting.
 
-### Get Value
+### getValue
 ```squirrel
 function getValue()
 ```
 Returns the values of the setting.
 
-### Set Value
+### set
 ```squirrel
 function set( _value )
 // _value type depends on setting
