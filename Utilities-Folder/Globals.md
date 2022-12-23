@@ -96,3 +96,13 @@ Used to simplify getting a specific group from a regex capture with groups.
 Returns the string from `_string` corresponding to group `_group`
 from `_capture`.
 Returns `null` if it doesn't exist.
+
+### isBBObject
+```squirrel
+::MSU.isBBObject( _object, _allowWeakTableRef = true )
+// _object can be any kind of variable
+// _allowWeakTableRef is a boolean
+```
+Used to check if a variable is a BBObject.
+Returns a boolean.
+if `_allowWeakTableRef` is `true`, it will call `.get()` on the variable if it is an instance of `::WeakTableRef`.
