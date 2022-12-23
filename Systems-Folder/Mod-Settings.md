@@ -90,6 +90,12 @@ local allTrueBooleans = <Mod>.ModSettings.getAllElementsAsArray(function(_idx, _
 });
 ```
 
+### resetSettings
+```squirrel
+<Mod>.ModSettings.resetSettings();
+```
+Resets all settings (instances of `::MSU.Class.AbstractSetting`) to their `BaseValue`.
+
 ### hasSetting
 ```squirrel
 local mySetting = <Mod>.ModSettings.hasSetting( _settingID );
@@ -227,6 +233,12 @@ local allElements = settingsPage.getAllElementsAsArray( _filter = null );
 ```
 Returns all the elements of type filter in this page.
 See [Addon getAllElementsAsArray](#getAllElementsAsArray) for a description.
+
+### resetSettings
+```squirrel
+settingsPage.resetSettings();
+```
+Resets all settings (instances of `::MSU.Class.AbstractSetting`) to their `BaseValue`.
 
 ## <a name="settings-element">Settings Element (Abstract)</a>
 All setting elements are classes
@@ -378,6 +390,12 @@ Returns false otherwise.
 function getLockReason()
 ```
 Returns the lock reason passed when calling `lock()`.
+
+#### reset
+```squirrel
+    this.reset();
+```
+Calls `this.set(this.BaseValue);` with `_force = true`.
 
 ## <a name="boolean-setting">Boolean Setting (extends [Abstract Setting](#abstract-setting))</a>
 A simple checkbox style setting.
