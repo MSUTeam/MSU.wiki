@@ -440,6 +440,13 @@ local myColorPickerSetting = ::MSU.Class.ColorPickerSetting( _id, _value, _name 
 // _name defaults to _id
 ```
 
+## getValueAsHexString
+```squirrel
+myColorPickerSetting.getValueAsHexString();
+```
+Returns the `Value` of the setting as a hex string.
+This can be used in the `::createColor()` vanilla function.
+
 ## <a name="enum-setting">Enum Setting (extends [Abstract Setting](#abstract-setting))</a>
 An enum setting.\
 Allows the user to select any value from the specified range of values
