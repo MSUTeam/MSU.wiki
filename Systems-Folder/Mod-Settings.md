@@ -75,6 +75,21 @@ local mySetting = <Mod>.ModSettings.getSetting( _settingID );
 ```
 Returns the setting with ID `_settingID`
 
+### <a name="getAllElementsAsArray"> getAllElementsAsArray </a>
+```squirrel
+local allElements = <Mod>.ModSettings.getAllElementsAsArray( _filter = null );
+// _filter is a class or a function
+```
+Returns all setting elements as an array.
+To further narrow down the results, for example if you want only settings, you can pass `_filter` as either a class, or a function. Example:
+
+```squirrel
+local allSettings = <Mod>.ModSettings.getAllElementsAsArray(::MSU.Class.AbstractSetting);
+local allTrueBooleans = <Mod>.ModSettings.getAllElementsAsArray(function(_idx, _element){
+    return _element.Type == "Boolean" && _element.getValue() == true
+});
+```
+
 ### hasSetting
 ```squirrel
 local mySetting = <Mod>.ModSettings.hasSetting( _settingID );
@@ -204,6 +219,14 @@ Returns `addElement` while passing a new [Range Setting](#range-setting).
 settingsPage.addStringSetting( _id, _value, _name = null );
 ```
 Returns `addElement` while passing a new [String Setting](#string-setting).
+
+### getAllElementsAsArray
+```squirrel
+local allElements = settingsPage.getAllElementsAsArray( _filter = null );
+// _filter is a class or a function
+```
+Returns all the elements of type filter in this page.
+See [Addon getAllElementsAsArray](#getAllElementsAsArray) for a description.
 
 ## <a name="settings-element">Settings Element (Abstract)</a>
 All setting elements are classes
