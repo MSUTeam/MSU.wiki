@@ -408,6 +408,13 @@ local myBooleanSetting = ::MSU.Class.BooleanSetting( _id, _value, _name = null )
 // _name defaults to _id
 ```
 
+### toggle
+```squirrel
+myBooleanSetting.toggle();
+```
+Toggles the `Value` of the BooleanSetting between `true` and `false`.
+Will call [set](#set) with the default parameters.
+
 ## <a name="button-setting">Button Setting (extends [Abstract Setting](#abstract-setting))</a>
 A simple button setting.\
 When pressed, calls `onPressedCallback()`, which calls every defined callback.
