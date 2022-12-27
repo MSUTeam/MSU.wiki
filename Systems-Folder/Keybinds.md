@@ -201,6 +201,9 @@ to allow for better organization of keybinds.
 
 Returns `true` if the Keybind with `_id` is currently being held down, `false` otherwise.
 
+## Turn on Debug
+Enable the `keybindsLog` setting in the MSU modsettings to log a variety of debug messages, such as the pressed key and the final key combination.
+
 ## Example
 ```squirrel
 local mymod = ::MSU.Class.Mod("myID", "1.0.0", "Pretty Name");
