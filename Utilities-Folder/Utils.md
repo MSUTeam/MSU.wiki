@@ -64,11 +64,21 @@ Also returns the timer class instance, although you don't need to keep it at han
 ```squirrel
 ::MSU.Utils.Timer(_id).get(_msg = "");
 ```
-Gets the currently elapsed time of the timer with _id.
+Gets the currently elapsed time of the timer with `_id`.
 Prints to log.
 Optionally prints a message.
 ```squirrel
+::MSU.Utils.Timer(_id).silentGet();
+```
+Gets the currently elapsed time of the timer with `_id`, without printing the time to the log.
+```squirrel
 ::MSU.Utils.Timer(_id).stop(_msg = "");
 ```
-Stops and deletes the timer, optionally printing a message.
+Stops and deletes the timer.
+Prints to log.
+Optionally prints a message.
+```squirrel
+::MSU.Utils.Timer(_id).silentStop();
+```
+Stops and deletes the timer without printing to log.
 An equal functionality with the same syntax (except ::, so just MSU.Timer()) exists for JS.
