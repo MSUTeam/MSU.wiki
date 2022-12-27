@@ -158,6 +158,12 @@ myPanel.add( _settingsPage );
 Add a [Settings Page](#settings-page) to `myPanel`\
 It is recommended to add a page using [addPage](#addPage)
 
+### getMod
+```squirrel
+myPanel.getMod()
+```
+Returns the [[Mod]] object this setting panel belongs to.
+
 
 ## Settings Page
 A Settings Page is a container for individual [Settings Elements](#settings-element).
@@ -239,6 +245,12 @@ See [Addon getAllElementsAsArray](#getAllElementsAsArray) for a description.
 settingsPage.resetSettings();
 ```
 Resets all settings (instances of `::MSU.Class.AbstractSetting`) to their `BaseValue`.
+
+### getMod
+```squirrel
+settingsPage.getMod()
+```
+Returns the [[Mod]] object this setting page belongs to.
 
 ## <a name="settings-element">Settings Element (Abstract)</a>
 All setting elements are classes
