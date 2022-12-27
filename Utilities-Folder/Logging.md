@@ -32,3 +32,4 @@ Calls itself recursively on the elements of any arrays or tables
 up to `_maxDepth`.\
 If `_advanced` is set to true,
 it also prints the memory address of each object passed by reference.
+This will also print the file, function & line of the caller.
