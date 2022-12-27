@@ -332,45 +332,45 @@ if the player is using [BBParser](https://www.github.com/MSUTeam/BBParser),
 the value it sets is `true` after initialization.
 
 ### Callbacks
-Callbacks are called when the setting changes.
-BEWARE: This is also the case when the setting is set due to BBParser. 
+Callbacks are functions that are passed to the setting.
+They are called when the setting changes or is pressed, in the case of `button_setting`.
+BEWARE: This is also the case when the setting is set due to BBParser.
 The game will be in the main_menu_state at this time, and things like this.World will not exist.
 You have to make sure that the callback function can deal with this, for example by checking the state with `::MSU.Utils.getActiveState()`.
 
-`_newValue`, the value that the setting is changed to, will be passed to the callback function.
+There are two kinds of callbacks: `BeforeChangeCallback`s and `AfterChangeCallback`s. Currently, `button_setting` only supports `BeforeChangeCallback`s.
+
 Callbacks are called with the environment (`this`) being the setting they are assigned to.
+#### addBeforeChangeCallback
 ```squirrel
-local callback = function (_newValue)
-{
-    this.logInfo("Callback called! Old value = " + this.getValue() + ", new value = " _newValue);
-}
-// creates a callback which prints the old and new value when the setting changes values
-```
-#### addCallback
-```squirrel
-function addCallback( _callback )
+function addBeforeChangeCallback( _callback )
 _callback is a function with 1 parameter
 ```
-Adds a callback to the array of callbacks to be called
-when the value of a settings changes.
+In `BeforeChangeCallback`s, the new value will be passed as an argument.
+#### addAfterChangeCallback
+```squirrel
+function addAfterChangeCallback( _callback )
+_callback is a function with 1 parameter
+```
+In `AfterChangeCallback`s, the old value will be passed as an argument.
 
 #### Callbacks Example
 ```squirrel
 local mySetting = ::MSU.Class.BooleanSetting("mySetting", true);
-// make a boolean setting
-local callback = function ( _newValue )
-{
-    this.logInfo("Old value = " + this.getValue() + ", new value = " _newValue);
-};
-// make a new callback function
 
-mySetting.addCallback(callback);
-// add the callback to the setting
+mySetting.addBeforeChangeCallback(function ( _newValue )
+{
+    this.logInfo("Before change: Changing old value: " + this.getValue() + " to new value: " + _newValue);
+})
+mySetting.addAfterChangeCallback(function ( _oldValue )
+{
+    this.logInfo("After change: Changed old value: " + _oldValue + " to new value: " + this.getValue());
+})
 
 mySetting.set(false);
-// change the value of mySetting
-
-// log would now print "Old value = true, new value = false"
+// Prints:
+// "Before change: Changing old value: true to new value: false"
+// "After change: Changed old value: true to new value: false"
 ```
 ### Locking/Unlocking
 Using locking, a setting can be prevented from being changed,
