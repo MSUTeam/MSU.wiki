@@ -319,7 +319,9 @@ Returns the values of the setting.
 function set( _value )
 // _value type depends on setting
 ```
-Sets the value of the setting to `_value`. Returns `true` if the value of the setting is equal to `_value` at the end of this function. Returns `false` otherwise.
+Sets the value of the setting to `_value`.
+If the setting was locked, this will print the lock reason(s) and return `false`.
+Otherwise returns `true`.
 
 ### setPersistence
 ```squirrel
