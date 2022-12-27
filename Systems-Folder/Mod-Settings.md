@@ -307,6 +307,7 @@ local doNotUse = ::MSU.Class.AbstractSetting( _id, _value, _name = null );
 ```
 `_id` *must* be unique for all [Settings Elements](#settings-element) in a mod.\
 `_value` sets the default value for the Setting.
+During the constructor, the `BaseValue` of the setting will be set to `_value.`. (see [[setBaseValue]] and [[reset]])
 
 ### getValue
 ```squirrel
@@ -322,6 +323,16 @@ function set( _value )
 Sets the value of the setting to `_value`.
 If the setting was locked, this will print the lock reason(s) and return `false`.
 Otherwise returns `true`.
+
+### setBaseValue
+```squirrel
+function setBaseValue( _value, _reset = false )
+// _value type depends on setting
+// reset is a boolean
+```
+Sets the `BaseValue` of the setting to `_value`.
+The `BaseValue` refers to the value the setting has after it is [[reset]].
+If `_reset` is true, will call `setting.reset()`.
 
 ### setPersistence
 ```squirrel
