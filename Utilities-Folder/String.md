@@ -29,3 +29,17 @@ Returns `true` if `_string` can be losslessly cast to an integer.
 This handles leading 0s and other edge cases correctly,
 unlike something like `string == string.tointeger().tostring()`.\
 Returns `false` otherwise.
+
+### startsWith
+```squirrel
+::MSU.String.startsWith( _string, _start )
+// _string and _start are strings
+```
+Returns `true` if `string` starts with `_start`, otherwise returns `false`.
+
+### endsWith
+```squirrel
+::MSU.String.endsWith( _string, _end )
+// _string and _start are strings
+```
+Returns `true` if `string` ends with `_end`, otherwise returns `false`.
