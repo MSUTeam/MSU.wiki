@@ -1,10 +1,6 @@
 * [Modified functions](#modified-functions)
 	* [getActionPointsMax](#getActionPointsMax)
 * [New functions](#new-functions)
-	* [Faction relation](#faction-relation)
-	* [Get actors at a certain distance](#get-actors-at-a-certain-distance)
-		* getActorsAtDistanceAsArray
-		* getRandomActorAtDistance
 	* [Get items](#get-items)
 		* getMainhandItem
 		* getOffhandItem
@@ -25,21 +21,6 @@ MSU modifies the vanilla `getActionPointsMax` function of `actor` to now return 
 
 ## New Functions
 MSU adds several convenience functions to actor which allow for cleaner code and a faster modding experience.
-
-### Get actors within a certain distance
-```squirrel
-<actor>.getActorsWithinDistanceAsArray( _distance, _relation = ::Const.FactionRelation.Any )
-// _distance is an integer
-// _relation is a key in ::Const.FactionRelation
-```
-Returns an array of all actors within a distance of `_distance` inclusive from `<actor>` and who have the faction relation `_relation` with `<actor>`'s faction.
-
-```squirrel
-<actor>.getRandomActorWithinDistance( _distance, _relation = ::Const.FactionRelation.Any )
-// _distance is an integer
-// _relation is a key in ::Const.FactionRelation
-```
-Returns a random actor within a distance of `_distance` inclusive from `<actor>` and who has the faction relation `_relation` with `<actor>`'s faction.
 
 ### Get items
 ```squirrel
