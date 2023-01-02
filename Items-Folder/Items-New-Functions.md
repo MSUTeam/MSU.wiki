@@ -34,7 +34,7 @@ that have been added to an actor after equipping the item.
 
 ### getStaminaModifier
 ```squirrel
-<item_container>.getSkills( _slots = null )
+<item_container>.getStaminaModifier( _slots = null )
 // _slots is either a key in ::Const.ItemSlot or an array of keys in that table
 ```
 If `_slots` is null, returns the total `StaminaModifier` of all items in every slot.\
