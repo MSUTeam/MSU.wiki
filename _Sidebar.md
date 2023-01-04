@@ -1,40 +1,56 @@
-* [[Utilities]]
-    - [[Array]]
-    - [[Table]]
-    - [[Exceptions]]
-    - [[Logging]]
-    - [[Math]]
-    - [[Globals]]
-    - [[SemVer]]
-    - [Skills](skills-utilities)
-    - [[String]]
-    - [[Tile]]
-    - [[Type Checkers]]
-    - [[Utils]]
-    - [[New Squirrel Classes]]
-        - [[Weighted Container]]
-        - [[Ordered Map]]
-* [[Systems]]
-    - [[Mod]]
-    - [[Debug]]
-    - [[Keybinds]]
-    - [[Mod Settings]]
-    - [[Serialization]]
-    - [[Tooltips]]
-    - [[Persistent Data]]
-* [[Items]]
-    - [[New Functions|Items-New-Functions]]
-    - [[ItemTypes]]
-    - [[Item Actions|Item-Actions]]
-    - [[Weapons]]
-* [[Skills]]
-    - [[Base Values|Skill-Base-Values]]
-    - [[Damage Type]]
-    - [[New onXYZ Functions|New-onXYZ-Functions]]
-    - [[Affordability Preview]]
-    - [[Skills-Misc]]
-* [[Actor]]
-* [[Party Speed]]
-* [[UI]]
-* [[Miscellaneous]]
-* [[MSU Settings]]
+<details><summary>[[Utilities]]</summary>
+
+- [[Array]]
+- [[Table]]
+- [[Exceptions]]
+- [[Logging]]
+- [[Math]]
+- [[Globals]]
+- [[SemVer]]
+- [Skills](skills-utilities)
+- [[String]]
+- [[Tile]]
+- [[Type Checkers]]
+- [[Utils]]
+- [[New Squirrel Classes]]
+    - [[Weighted Container]]
+    - [[Ordered Map]]
+</details>
+
+<details><summary>[[Systems]]</summary>
+
+- [[Mod]]
+- [[Debug]]
+- [[Keybinds]]
+- [[Mod Settings]]
+- [[Serialization]]
+- [[Tooltips]]
+- [[Persistent Data]]
+</details>
+
+<details><summary>[[Items]]</summary>
+
+- [[New Functions|Items-New-Functions]]
+- [[ItemTypes]]
+- [[Item Actions|Item-Actions]]
+- [[Weapons]]
+</details>
+
+<details><summary>[[Skills]]</summary>
+
+
+- [[Base Values|Skill-Base-Values]]
+- [[Damage Type]]
+- [[New onXYZ Functions|New-onXYZ-Functions]]
+- [[Affordability Preview]]
+- [[Skills-Misc]]
+</details>
+
+<details><summary>Other</summary>
+
+- [[Actor]]
+- [[Party Speed]]
+- [[UI]]
+- [[Miscellaneous]]
+- [[MSU Settings]]
+</details>
