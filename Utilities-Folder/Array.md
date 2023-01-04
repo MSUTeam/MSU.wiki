@@ -1,6 +1,6 @@
 * [rand](#rand)
 * [shuffle](#shuffle)
-* [remove](#remove)
+* [removeByValue](#removeByValue)
 * [sortDescending](#sortdescending)
 * [sortAscending](#sortascending)
 
@@ -29,21 +29,13 @@ If `_end` is negative, then the range ends at  `_array.len() + _end` exclusive.
 Efficiently shuffles the `_array` in place.
 Does not return the array as it is passed by reference.
 
-### remove
+### removeByValue
 ```squirrel
-::MSU.Array.remove( _array, _item, _ignoreMissing = true );
+::MSU.Array.removeByValue( _array, _item );
 // _array is an array
 // _item can be any data type
-// _ignoreMissing is a boolean
 ```
-Removes `_item` from `_array` in place.\
-If `_item` does not exist in `_array` then
-returns null if `_ignoreMissing` is true
-and throws [KeyNotFound](exceptions#keynotfound) exception if `_ignoreMissing` is false.\
-If `_item` exists in `_array` then returns the removed item after removing it.\
-This is primarily meant to be a convenience function
-for the case where you just want to ensure that a certain item is removed
-from an array and don't care if the item was already present or not.\
+Removes the first element in the array which is equal to `_item` and returns it. Returns `null` if no such element could be found.
 For example:
 ```squirrel
 local idx = myArray.find(myItem);

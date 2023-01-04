@@ -3,6 +3,8 @@
 
 File path: `scripts/config/msu/log.nut`
 
+Note: This section is specifically about the utility logging features. For the mod-specific Debug system see [[Debug]].
+
 ### printStackTrace
 ```squirrel
 ::MSU.Log.printStackTrace( _maxDepth = 0, _maxLen = 10, _advanced = false )
@@ -30,3 +32,4 @@ Calls itself recursively on the elements of any arrays or tables
 up to `_maxDepth`.\
 If `_advanced` is set to true,
 it also prints the memory address of each object passed by reference.
+This will also print the file, function & line of the caller.

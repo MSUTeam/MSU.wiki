@@ -25,6 +25,7 @@ and then randomly select an element from the container.
     * [rollChance](#rollChance)
     * [toArray](#toArray)
     * [len](#len)
+* [Other Features](#other-features)
 
 ## Constructor
 ```squirrel
@@ -210,9 +211,10 @@ second element is the item.
 ```
 Returns an integer which is the number of items in this Weighted Container.
 
-### Other Features
+## Other Features
 
 * Can be cloned via the squirrel `clone` keyword.
+* Supports `foreach (item, weight in WeightedContainer)` iteration.
 * Has `onSerialize( _out )` and `onDeserialize( _in )` functions for easy save/load. Note: These functions only support the data type `string` for "items" in the WeightedContainer.
 
 ### Example

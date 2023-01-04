@@ -1,4 +1,5 @@
 * [isNull](#isnull)
+* [isEqual](#isEqual)
 * [getMember](#getmember)
 * [getField](#getfield)
 * [isIn](#isin)
@@ -7,6 +8,7 @@
 * [regexMatch](#regexmatch)
 
 File path: `scripts/config/msu/globals.nut`
+Global functions are situated directly within the ::MSU namespace.
 
 ### isNull
 ```squirrel
@@ -15,6 +17,13 @@ File path: `scripts/config/msu/globals.nut`
 ```
 Return true if `_object` is null or an instance of the Battle Brothers `WeakTableRef` class whose table is null.
 Returns false otherwise.
+
+### isEqual
+```squirrel
+::MSU.isEqual( _1, _2 )
+// _1 and _2 can be any data type
+```
+Returns true if `_1` and `_2` are equal. Properly handles instances of the vanilla `WeakTableRef` class. If either parameter is an instance of `WeakTableRef` it will use the table which the instance has a reference to. It is highly recommended to use this function instead of `==` or `!=` when comparing BB classes as they could be `WeakTableRef` instances.
 
 ### getMember
 ```squirrel
@@ -88,3 +97,13 @@ Used to simplify getting a specific group from a regex capture with groups.
 Returns the string from `_string` corresponding to group `_group`
 from `_capture`.
 Returns `null` if it doesn't exist.
+
+### isBBObject
+```squirrel
+::MSU.isBBObject( _object, _allowWeakTableRef = true )
+// _object can be any kind of variable
+// _allowWeakTableRef is a boolean
+```
+Used to check if a variable is a BBObject.
+Returns a boolean.
+if `_allowWeakTableRef` is `true`, it will call `.get()` on the variable if it is an instance of `::WeakTableRef`.

@@ -75,6 +75,27 @@ local mySetting = <Mod>.ModSettings.getSetting( _settingID );
 ```
 Returns the setting with ID `_settingID`
 
+### <a name="getAllElementsAsArray"> getAllElementsAsArray </a>
+```squirrel
+local allElements = <Mod>.ModSettings.getAllElementsAsArray( _filter = null );
+// _filter is a class or a function
+```
+Returns all setting elements as an array.
+To further narrow down the results, for example if you want only settings, you can pass `_filter` as either a class, or a function. Example:
+
+```squirrel
+local allSettings = <Mod>.ModSettings.getAllElementsAsArray(::MSU.Class.AbstractSetting);
+local allTrueBooleans = <Mod>.ModSettings.getAllElementsAsArray(function(_idx, _element){
+    return _element.Type == "Boolean" && _element.getValue() == true
+});
+```
+
+### resetSettings
+```squirrel
+<Mod>.ModSettings.resetSettings();
+```
+Resets all settings (instances of `::MSU.Class.AbstractSetting`) to their `BaseValue`.
+
 ### hasSetting
 ```squirrel
 local mySetting = <Mod>.ModSettings.hasSetting( _settingID );
@@ -82,6 +103,21 @@ local mySetting = <Mod>.ModSettings.hasSetting( _settingID );
 ```
 Returns a boolean based on whether `<Mod>` has the setting with ID `_settingID`
 
+## requireSettingValue
+```squirrel
+<Mod>.ModSettings.requireSettingValue( _setting, _value );
+// _setting is an MSU ModSetting
+// _value must be of the appropriate data type for that setting
+```
+This ensures that the value of `_setting` is set to `_value` and locked. If the value of `_setting` is sucessfully set to `_value` or if it is already `_value`, locks it and adds a lock reason saying that this setting is required by this mod, then returns `true`. If `_setting` is locked to another value or is unable to be set to `_value` it adds an error in the MSU QueueErrors to inform the user and returns `false`. Therefore, this function is especially useful during [mods_queue](https://www.nexusmods.com/battlebrothers/mods/42).
+
+## lockSetting
+```squirrel
+<Mod>.ModSettings.lockSetting( _setting, _lockReason );
+// _setting can be a string or an MSU ModSetting
+// _lockReason is a string
+```
+If `_setting` is a string it must be the id of a setting of `<Mod>`, in which case `_setting` will be set to `this.getSetting(_setting)`. Otherwise pass a setting object as `_setting`. Locks `_setting` to the value that it currently has. Adds `_lockReason` to the lock reasons of `_setting`.
 
 ## JavaScript/UI Functions
 MSU settings are mirrored on the JS side of the game.
@@ -121,6 +157,12 @@ myPanel.add( _settingsPage );
 ```
 Add a [Settings Page](#settings-page) to `myPanel`\
 It is recommended to add a page using [addPage](#addPage)
+
+### getMod
+```squirrel
+myPanel.getMod()
+```
+Returns the [[Mod]] object this setting panel belongs to.
 
 
 ## Settings Page
@@ -190,6 +232,26 @@ settingsPage.addStringSetting( _id, _value, _name = null );
 ```
 Returns `addElement` while passing a new [String Setting](#string-setting).
 
+### getAllElementsAsArray
+```squirrel
+local allElements = settingsPage.getAllElementsAsArray( _filter = null );
+// _filter is a class or a function
+```
+Returns all the elements of type filter in this page.
+See [Addon getAllElementsAsArray](#getAllElementsAsArray) for a description.
+
+### resetSettings
+```squirrel
+settingsPage.resetSettings();
+```
+Resets all settings (instances of `::MSU.Class.AbstractSetting`) to their `BaseValue`.
+
+### getMod
+```squirrel
+settingsPage.getMod()
+```
+Returns the [[Mod]] object this setting page belongs to.
+
 ## <a name="settings-element">Settings Element (Abstract)</a>
 All setting elements are classes
 which inherit from `::MSU.Class.SettingsElement`.
@@ -226,6 +288,12 @@ Flags are added as key:value pairs to the Data table.
 `setting.Data.NewCampaignOnly <- true;`
 ```
 
+### getMod
+```squirrel
+<SettingsElement>.getMod()
+```
+Returns the [[Mod]] object this setting element belongs to.
+
 ## <a name="abstract-setting">Abstract Setting (extends [Settings Element](#settings-element)) (Abstract)</a>
 Should not be initialized directly;
 used as a parents for other settings.
@@ -239,19 +307,32 @@ local doNotUse = ::MSU.Class.AbstractSetting( _id, _value, _name = null );
 ```
 `_id` *must* be unique for all [Settings Elements](#settings-element) in a mod.\
 `_value` sets the default value for the Setting.
+During the constructor, the `BaseValue` of the setting will be set to `_value.`. (see [[setBaseValue]] and [[reset]])
 
-### Get Value
+### getValue
 ```squirrel
 function getValue()
 ```
 Returns the values of the setting.
 
-### Set Value
+### set
 ```squirrel
 function set( _value )
 // _value type depends on setting
 ```
 Sets the value of the setting to `_value`.
+If the setting was locked, this will print the lock reason(s) and return `false`.
+Otherwise returns `true`.
+
+### setBaseValue
+```squirrel
+function setBaseValue( _value, _reset = false )
+// _value type depends on setting
+// reset is a boolean
+```
+Sets the `BaseValue` of the setting to `_value`.
+The `BaseValue` refers to the value the setting has after it is [[reset]].
+If `_reset` is true, will call `setting.reset()`.
 
 ### setPersistence
 ```squirrel
@@ -264,45 +345,45 @@ if the player is using [BBParser](https://www.github.com/MSUTeam/BBParser),
 the value it sets is `true` after initialization.
 
 ### Callbacks
-Callbacks are called when the setting changes.
-BEWARE: This is also the case when the setting is set due to BBParser. 
+Callbacks are functions that are passed to the setting.
+They are called when the setting changes or is pressed, in the case of `button_setting`.
+BEWARE: This is also the case when the setting is set due to BBParser.
 The game will be in the main_menu_state at this time, and things like this.World will not exist.
 You have to make sure that the callback function can deal with this, for example by checking the state with `::MSU.Utils.getActiveState()`.
 
-`_newValue`, the value that the setting is changed to, will be passed to the callback function.
+There are two kinds of callbacks: `BeforeChangeCallback`s and `AfterChangeCallback`s. Currently, `button_setting` only supports `BeforeChangeCallback`s.
+
 Callbacks are called with the environment (`this`) being the setting they are assigned to.
+#### addBeforeChangeCallback
 ```squirrel
-local callback = function (_newValue)
-{
-    this.logInfo("Callback called! Old value = " + this.getValue() + ", new value = " _newValue);
-}
-// creates a callback which prints the old and new value when the setting changes values
-```
-#### addCallback
-```squirrel
-function addCallback( _callback )
+function addBeforeChangeCallback( _callback )
 _callback is a function with 1 parameter
 ```
-Adds a callback to the array of callbacks to be called
-when the value of a settings changes.
+In `BeforeChangeCallback`s, the new value will be passed as an argument.
+#### addAfterChangeCallback
+```squirrel
+function addAfterChangeCallback( _callback )
+_callback is a function with 1 parameter
+```
+In `AfterChangeCallback`s, the old value will be passed as an argument.
 
 #### Callbacks Example
 ```squirrel
 local mySetting = ::MSU.Class.BooleanSetting("mySetting", true);
-// make a boolean setting
-local callback = function ( _newValue )
-{
-    this.logInfo("Old value = " + this.getValue() + ", new value = " _newValue);
-};
-// make a new callback function
 
-mySetting.addCallback(callback);
-// add the callback to the setting
+mySetting.addBeforeChangeCallback(function ( _newValue )
+{
+    this.logInfo("Before change: Changing old value: " + this.getValue() + " to new value: " + _newValue);
+})
+mySetting.addAfterChangeCallback(function ( _oldValue )
+{
+    this.logInfo("After change: Changed old value: " + _oldValue + " to new value: " + this.getValue());
+})
 
 mySetting.set(false);
-// change the value of mySetting
-
-// log would now print "Old value = true, new value = false"
+// Prints:
+// "Before change: Changing old value: true to new value: false"
+// "After change: Changed old value: true to new value: false"
 ```
 ### Locking/Unlocking
 Using locking, a setting can be prevented from being changed,
@@ -335,6 +416,12 @@ function getLockReason()
 ```
 Returns the lock reason passed when calling `lock()`.
 
+#### reset
+```squirrel
+    this.reset();
+```
+Calls `this.set(this.BaseValue);` with `_force = true`.
+
 ## <a name="boolean-setting">Boolean Setting (extends [Abstract Setting](#abstract-setting))</a>
 A simple checkbox style setting.
 
@@ -345,6 +432,13 @@ local myBooleanSetting = ::MSU.Class.BooleanSetting( _id, _value, _name = null )
 // _value is a boolean
 // _name defaults to _id
 ```
+
+### toggle
+```squirrel
+myBooleanSetting.toggle();
+```
+Toggles the `Value` of the BooleanSetting between `true` and `false`.
+Will call [set](#set) with the default parameters.
 
 ## <a name="button-setting">Button Setting (extends [Abstract Setting](#abstract-setting))</a>
 A simple button setting.\
@@ -370,6 +464,13 @@ local myColorPickerSetting = ::MSU.Class.ColorPickerSetting( _id, _value, _name 
 // _value is a string of comma-separated red,green,blue,alpha values. Ex: "1,2,3,0.3". This refers to the initial rgba values. 
 // _name defaults to _id
 ```
+
+## getValueAsHexString
+```squirrel
+myColorPickerSetting.getValueAsHexString();
+```
+Returns the `Value` of the setting as a hex string.
+This can be used in the `::createColor()` vanilla function.
 
 ## <a name="enum-setting">Enum Setting (extends [Abstract Setting](#abstract-setting))</a>
 An enum setting.\

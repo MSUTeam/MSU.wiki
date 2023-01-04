@@ -8,6 +8,8 @@
 * [isEnabled](#isenabled)
 * [Example](#example)
 
+Note: This section is specifically about the mod-specific Debug system. For general utility logging features see [[Logging]].
+
 ## Description
 
 MSU adds functionality to improve the debugging capabilites of the user.

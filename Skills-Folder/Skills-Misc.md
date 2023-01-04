@@ -1,4 +1,5 @@
 * [Ranged Tooltip](#ranged-tooltip)
+* [AI Behavior](#ai-behavior)
 * [Get skills by function](#get-skills-by-function)
 * [Injuries](#injuries)
     * [Create/Expand a Set of Excluded Injuries](#createexpand-a-set-of-excluded-injuries)
@@ -53,6 +54,25 @@ function getTooltip()
     // then add some more info to tooltip as necessary
     
     return tooltip;
+}
+```
+
+## AI Behavior
+```squirrel
+<skill>.m.AIBehaviorID = ""
+// The value must be the ID specified in the ai behavior script file
+```
+This allows specifiying an AI behavior within the skill file via its ID, which will then be automatically added to the character when this skill is added to that character.
+To be able to correspond the ID to the script, `::MSU.AI.BehaviorIDToScriptMap` is created on game launch.
+The vanilla IDs are found under `scripts/config/ai.nut`
+### Example
+```squirrel
+// Inside a skill file
+function create()
+{
+    // ...
+    this.m.AIBehaviorID = this.Const.AI.Behavior.ID.Rally; // ID of ai_rally
+    // ...
 }
 ```
 
