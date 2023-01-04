@@ -26,6 +26,7 @@
 - [[Keybinds]]
 - [[Mod Settings]]
 - [[Serialization]]
+- [[Registry]]
 - [[Tooltips]]
 - [[Persistent Data]]
 </details>
