@@ -10,6 +10,8 @@
 - [Skills](skills-utilities)
 - [[String]]
 - [[Tile]]
+- [[Text]]
+- [[AI]]
 - [[Type Checkers]]
 - [[Utils]]
 - [[New Squirrel Classes]]
