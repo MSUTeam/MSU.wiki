@@ -10,13 +10,15 @@ Functions related to interacting with and manipulating an array.
 
 ### rand
 ```squirrel
-::MSU.Array.rand( _array, _start = 0, _end = null );
+::MSU.Array.rand( _array, _start = null, _end = null );
 // _array is an array
 // _start is the start index of the range, inclusive
 // _end is the end index of the range, exclusive
 ```
 Returns a random element from `_array`
-within the range specified by the optional parameters `_start` and `_end`.\
+within the range specified by the optional parameters `_start` and `_end` which both default to null.\
+For empty arrays, returns null if both `_start` and `_end` are null, otherwise throws an exception.
+If `_start` is null, the range starts at 0.
 If `_start` is negative, the range starts at `_array.len() + _start` inclusive.\
 If `_end` is null, then the range ends at `_array.len()` exclusive.\
 If `_end` is negative, then the range ends at  `_array.len() + _end` exclusive.
