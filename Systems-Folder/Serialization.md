@@ -69,10 +69,10 @@ importantPlayer.Name = "My Favorite Player";
 	local onSerialize = o.onSerialize;
 	o.onSerialize = function( _out )
 	{
-		mymod.Serialize.flagSerialize("MyTable", myTable, ::World.Flags);
+		mymod.Serialization.flagSerialize("MyTable", myTable, ::World.Flags);
 		// ::World.Flags is unnecessary in this case, but used here as an example
-		mymod.Serialize.flagSerialize("MyPlayer", importantPlayer);
-		mymod.Serialize.flagSerialize("MyVal", myVal);
+		mymod.Serialization.flagSerialize("MyPlayer", importantPlayer);
+		mymod.Serialization.flagSerialize("MyVal", myVal);
 		onSerialize(_out);
 	}
 
@@ -87,8 +87,8 @@ importantPlayer.Name = "My Favorite Player";
 		if (mymod.Serialization.isSavedVersionAtLeast("2.0.0", _in.getMetaData())) // only deserialize if we're certain the previous serialization code has run
 		// you should include the above line even if making a new mod (in that case set it to for example 0.1.0)
 		{
-			mymod.Serialize.flagDeserialize("MyTable", myTable);
-			mymod.Serialize.flagDeserialize("MyPlayer", importantPlayer);
+			mymod.Serialization.flagDeserialize("MyTable", myTable);
+			mymod.Serialization.flagDeserialize("MyPlayer", importantPlayer);
 			myVal = mymod.Serialize.flagDeserialize("MyVal");
 		}
 		myTable.NumberOfTimesSaveLoaded += 1;
