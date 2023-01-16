@@ -17,7 +17,7 @@ Functions related to interacting with and manipulating an array.
 ```
 Returns a random element from `_array`
 within the range specified by the optional parameters `_start` and `_end` which both default to null.\
-For empty arrays, returns null if both `_start` and `_end` are null, otherwise throws an exception.
+For empty arrays, returns null if both `_start` and `_end` are null, otherwise throws an exception.\
 If `_start` is null, the range starts at 0.
 If `_start` is negative, the range starts at `_array.len() + _start` inclusive.\
 If `_end` is null, then the range ends at `_array.len()` exclusive.\
@@ -45,7 +45,7 @@ if (idx != null) myArray.remove(idx);
 
 // Instead of writing the above code, you can write the following
 
-::MSU.Array.remove(myArray, myItem); 
+::MSU.Array.removeByValue(myArray, myItem);
 ```
 
 ### sortDescending
