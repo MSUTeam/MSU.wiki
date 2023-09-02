@@ -103,7 +103,7 @@ Any extra key:value pairs that you want to use in the tooltip will also be passe
 
 Example data:
 ```squirrel
-<Mod>.TooltipIdentifiers <- {
+local myTooltips = {
     MyScreen = {
         MyOKButton = ::MSU.Class.BasicTooltip("OK", "An OK button"),
         MyCancelButton = ::MSU.Class.BasicTooltip("Cancel", function(){
@@ -132,7 +132,7 @@ Example data:
 ```
 Passing this table:
 ```squirrel
-<Mod>.Tooltips.setTooltips(<Mod>.TooltipIdentifiers)
+<Mod>.Tooltips.setTooltips(myTooltips)
 ```
 
 Using the table in js:
