@@ -8,6 +8,8 @@
 
 
 File path: `scripts/config/msu/utils.nut`
+## Serialization
+The functions here allow you to more easily (de)serialize tables and arrays.
 ### serialize
 ```squirrel
 ::MSU.Utils.serialize( _object, _out )
@@ -23,6 +25,20 @@ Will recursively serialize objects within a data structure such as a table. **No
 // _in is the C++ object passed to squirrel onDeserialize functions
 ```
 Deserializes a table or array [serialized](#serialize) using `::MSU.Utils.serialize`. **Note:** All tables being deserialized this way **must** have all of their keys be of the `string` data type.
+
+### Example
+```squirrel
+// at the end of scripts/items/item onSerialize function
+local mySerializedTable = {
+    Key = "asdf",
+    Num = 124
+};
+::MSU.Utils.serialize(mySerializedTable, _out);
+
+// at the end of scripts/items/item onDeserialize function
+local myDeserializedTable = ::MSU.Utils.deserialize(_in);
+// myDeserializedTable should now be the same as mySerializedTable
+```
 
 ## State Management
 A quick word about state management: It appears that states are created and destroyed as you switch between them.
