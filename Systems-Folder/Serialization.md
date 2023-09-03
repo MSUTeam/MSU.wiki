@@ -10,6 +10,8 @@
 
 The serialization system allows modders to write mods in a safer way compared to working directly with vanilla serialization. With flag serialization it's now much easier to both save data so that it can be loaded with a save, while also making your mod safely removable from that save without causing any issues.
 
+The serialization functions here use the [serialize](https://github.com/MSUTeam/MSU/wiki/Utils#serialize) and [deserialize](https://github.com/MSUTeam/MSU/wiki/Utils#deserialize) functions from the `::MSU.Utils` namespace, these allow for the simple (de)serialization of arrays and tables and may also be useful for your mod.
+
 ## Checking Savegame Version of Mod
 ```squirrel
 <Mod>.Serialization.isSavedVersionAtLeast( _version, _metaData )
