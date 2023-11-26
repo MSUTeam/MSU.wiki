@@ -63,9 +63,6 @@ this.my_mod_screen <- ::inherit("scripts/mods/msu/ui_screen", {
 // register the screen to be connected.
 ::MSU.UI.registerConnection(::MyMod.Screen);
 
-// register the screen to show as soon as it's connected. bindenv the screen itself.
-::MSU.UI.addOnConnectCallback(::MyMod.Screen.show.bindenv(::MyMod.Screen));
-
 // add a keybind to the mod to call the show toggle function of the screen.
 ::MyMod.Mod.Keybinds.addSQKeybind("toggleScriptFightScreen", "ctrl+p", ::MSU.Key.State.All, ::MyMod.Screen.toggle.bindenv(::MyMod.Screen));
 ```
