@@ -6,6 +6,7 @@
 * [isKindOf](#iskindof)
 * [asWeakTableRef](#asweaktableref)
 * [regexMatch](#regexmatch)
+* [isBBObject](#isBBObject)
 
 File path: `scripts/config/msu/globals.nut`
 Global functions are situated directly within the ::MSU namespace.
