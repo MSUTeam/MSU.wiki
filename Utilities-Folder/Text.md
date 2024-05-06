@@ -1,6 +1,8 @@
 * [color](#color)
 * [colorRed](#colorRed)
 * [colorGreen](#colorGreen)
+* [colorPositive](#colorPositive)
+* [colorNegative](#colorNegative)
 
 File path: `msu/utils/text.nut`
 
@@ -26,3 +28,17 @@ Returns `_string` colored red.
 // _string is a string
 ```
 Returns `_string` colored green.
+
+### colorPositive
+```squirrel
+::MSU.Text.colorPositive( _string );
+// _string is a string
+```
+Returns `_string` colored using the vanilla `::Const.UI.Color.PositiveValue`.
+
+### colorNegative
+```squirrel
+::MSU.Text.colorNegative( _string );
+// _string is a string
+```
+Returns `_string` colored using the vanilla `::Const.UI.Color.NegativeValue`.
