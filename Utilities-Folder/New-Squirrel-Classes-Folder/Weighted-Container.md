@@ -5,9 +5,11 @@ to store elements with assigned weights,
 and then randomly select an element from the container.
 
 * [Constructor](#constructor)
+    * [addMany](#addMany)
 * [Forced Elements](#forced-elements)
 * [Excluded Elements](#excluded-elements)
 * [Functions](#functions)
+
     * [addArray](#addArray)
     * [merge](#merge)
     * [add](#add)
@@ -35,6 +37,17 @@ local weightedContainer = ::MSU.Class.WeightedContainer( _array = null );
 If `_array` is `null`, the Weighted Container initializes empty,
 if it isn't, after initialization the Weighted Container calls
 `this.addArray(_array)`.
+
+### addMany
+```squirrel
+<WeightedContainer>.addMany( _weight, _array );
+// _weight is an integer or float
+// _array is an array
+```
+Calls `this.add(_weight, element)` for each element in the array, and returns the WeightedContainer at the end. Therefore, it can be used as a pseudo-constructor:
+```squirrel
+local myContainer = ::MSU.Class.WeightedContainer().addMany(1, myArray);`
+```
 
 ## Forced Elements
 Any elements with negative weights are considered forced.
