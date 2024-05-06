@@ -1,5 +1,6 @@
 * [rand](#rand)
 * [shuffle](#shuffle)
+* [uniques](#uniques)
 * [removeByValue](#removeByValue)
 * [sortDescending](#sortdescending)
 * [sortAscending](#sortascending)
@@ -30,6 +31,13 @@ If `_end` is negative, then the range ends at  `_array.len() + _end` exclusive.
 ```
 Efficiently shuffles the `_array` in place.
 Does not return the array as it is passed by reference.
+
+### uniques
+```squirrel
+::MSU.Array.uniques( _array );
+// _array is an array
+```
+Returns a new array which contains only unique values from `_array`.
 
 ### removeByValue
 ```squirrel
