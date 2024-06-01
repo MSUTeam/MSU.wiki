@@ -22,7 +22,7 @@ Returns `false` otherwise.
 
 ## getTable
 ```squirrel
-::MSU.Semver.getTable( _version )
+::MSU.SemVer.getTable( _version )
 // _version is a string
 ```
 `_version` must be a semver version.\
@@ -31,7 +31,7 @@ with separate `Version`, `PreRelease` and `Metadata` arrays as values.
 
 ## compare
 ```squirrel
-::MSU.Semver.compare( _version1, _version2 )
+::MSU.SemVer.compare( _version1, _version2 )
 // _version1 and _version2 are tables
 ```
 `_version1` and `_version` are SemVer tables returned by [getTable](#getTable).\
@@ -42,7 +42,7 @@ Returns 0 if they are equal.
 
 ## compareVersionWithOperator
 ```squirrel
-::MSU.Semver.compareVersionWithOperator( _version1, _operator, _version2 )
+::MSU.SemVer.compareVersionWithOperator( _version1, _operator, _version2 )
 // _version1 and version2 are tables or strings
 // _operator is a string or null
 ```
@@ -55,8 +55,8 @@ The function returns `_version1 _operator _version2`,
 
 ### Example
 ```squirrel
-local table1 = ::MSU.Semver.getTable("1.0.0");
-local table2 = ::MSU.Semver.getTable("1.0.2");
+local table1 = ::MSU.SemVer.getTable("1.0.0");
+local table2 = ::MSU.SemVer.getTable("1.0.2");
 ::logInfo(::MSU.compareVersionWithOperator(table1, "<", table2)); // prints true
 ::logInfo(::MSU.compareVersionWithOperator(table1, "=", table2)); // prints false
 ::logInfo(::MSU.compareVersionWithOperator(table1, ">", table2)); // prints false
@@ -64,7 +64,7 @@ local table2 = ::MSU.Semver.getTable("1.0.2");
 
 ## compareMajorVersionWithOperator
 ```squirrel
-::MSU.Semver.compareMajorVersionWithOperator( _version1, _operator, _version2 )
+::MSU.SemVer.compareMajorVersionWithOperator( _version1, _operator, _version2 )
 // _version1 and version2 are tables or strings
 // _operator is a string or null
 ```
@@ -77,7 +77,7 @@ and returns true or false depending on the operator.
 
 ## compareMinorVersionWithOperator
 ```squirrel
-::MSU.Semver.compareMinorVersionWithOperator( _version1, _operator, _version2 )
+::MSU.SemVer.compareMinorVersionWithOperator( _version1, _operator, _version2 )
 // _version1 and version2 are tables or strings
 // _operator is a string or null
 ```
@@ -90,7 +90,7 @@ and returns true or false depending on the operator.
 
 ## getVersionString
 ```squirrel
-::MSU.Semver.getVersionString( _version )
+::MSU.SemVer.getVersionString( _version )
 // _version is a table
 ```
 `_version` is a table returned by [getTable](#getTable).\
@@ -98,7 +98,7 @@ Returns the string version of the Semantic Version stored in the table.
 
 ## getShortVersionString
 ```squirrel
-::MSU.Semver.getShortVersionString( _version )
+::MSU.SemVer.getShortVersionString( _version )
 // _version is a table
 ```
 `_version` is a table returned by [getTable](#getTable).\
