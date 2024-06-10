@@ -133,7 +133,8 @@ A FlagSerializationEmulator emulates the vanilla game's `_out` storage object pa
 A FlagDeserializationEmulator emulates the vanilla game's `_in` storage object passed to `onDeserialize` functions. This means that all functions available in the vanilla `_in` object are available and equivalent to the same functions in the FlagDeserializationEmulator.
 #### Flag Serialization Example
 ```squirrel
-local mymod = ::MSU.Class.Mod("mymod", "2.1.1", "My Mod");
+local hooksMod = ::Hooks.register("mod_my_mod", "2.1.1", "My Mod");
+local mymod = ::MSU.Class.Mod("mod_my_mod", "2.1.1", "My Mod");
 local myTable = {
 	NumberOfTimesSaveLoaded = 0 // a value to keep track of the number of times this save has been loaded with this mod
 };
@@ -141,10 +142,8 @@ local myVal = "someVal";
 local importantPlayer = ::new("scripts/entity/tactical/player"); // a player bb object
 importantPlayer.Name = "My Favorite Player";
 
-::mods_hookExactClass("states/world_state", function(o)
-{
-	local onSerialize = o.onSerialize;
-	o.onSerialize = function( _out )
+hooksMod.hook("scripts/states/world_state", function(q) {
+	q.onSerialize = @(__original) function( _out )
 	{
 		mymod.Serialization.flagSerialize("MyTable", myTable, ::World.Flags);
 		// ::World.Flags is unnecessary in this case, but used here as an example
@@ -153,13 +152,12 @@ importantPlayer.Name = "My Favorite Player";
 		local serializationEmulator = mymod.Serialization.getSerializationEmulator("MyPlayer");
 		importantPlayer.onSerialize(serializationEmulator);
 		
-		onSerialize(_out);
+		__original(_out);
 	}
 
-	local onDeserialize = o.onDeserialize;
-	o.onDeserialize = function( _in )
+	q.onDeserialize = @(__original) function( _in )
 	{
-		onDeserialize(_in);
+		__original(_in);
 		importantPlayer = ::new("scripts/entity/tactical/player"); // player shouldn't be stored between saved/loads to clean up
 		myTable = {
 			NumberOfTimesSaveLoaded = 0;
