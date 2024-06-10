@@ -93,7 +93,7 @@ local myTable = {
 };
 local myVal = "someVal";
 local importantPlayer = ::new("scripts/entity/tactical/player"); // a player bb object
-importantPlayer.Name = "My Favorite Player";
+importantPlayer.setName("My Favorite Player");
 
 ::mods_hookExactClass("states/world_state", function(o)
 {
