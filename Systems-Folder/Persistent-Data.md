@@ -1,18 +1,109 @@
 * [Description](#description)
 * [Mod Settings and Keybinds](#mod-settings-and-keybinds)
-* [Writing commands](#writing-commands)
-    * [writeToLog](#writeToLog)
-    * [String ID](#string-id)
-* [Reading commands](#reading-commands)
-    * [loadFile](#loadFile)
-    * [loadAllFiles](#loadAllFiles)
+* [Functions](#functions)
+	* [createFile](#createFile)
+	* [readFile](#readFile)
+	* [hasFile](#hasFile)
+	* [getFilenames](#getFilenames)
+	* [deleteFile](#deleteFile)
 * [Example](#example)
+* [BBParser (Deprecated)](#BBParser-(Deprecated))
+	* [Writing commands](#writing-commands)
+	    * [writeToLog](#writeToLog)
+	    * [String ID](#string-id)
+	* [Reading files](#reading-files)
+	    * [loadFile](#loadFile)
+	    * [loadAllFiles](#loadAllFiles)
+	* [BBParser Example](#BBParser-Example)
 
 ## Description
 Persistent Data refers to data
 that the modder and users wish to retain between between campaigns.
 This includes [[Mod Settings]] and [[Keybinds]], 
 but can be extended to other mod functionality as well.
+
+As of MSU 1.3.0, the Persistent Data system now no longer requires BBParser and is more flexible, allowing modders to create files with arbitrary data. This data is stored in save files with a specific name format. These do get synced by Steam, and would normally be visible to users as save games, but we filter them out in save/load menu.
+
+Mods are able to create an arbitrary number of files to store their data, though we'd recommend minimizing the number of files your mod creates. The Persistent Data System is able to reserialize information an arbitrary number of times, and is able to gracefully handle your mod changing serialization methods, so the only time your mod should require more than one file is if you want to allow users to share files. In that case, those additional files should only be created on user request.
+
+In general, when using the persistent data system a mod will use the [createFile](#createFile) function and pass in any arbitrary information, and they will then be able to retrieve that data using the [readFile](#readFile) function.
+
+## Functions
+
+### createFile
+```squirrel
+function createFile( _filename, _data )
+// _filename is a string
+// _data can be a null, string, integer, float, boolean, array, table (but not a BB class or BB object), or SerializationData instance
+```
+Creates a new persistent file with the given `_filename` containing a serialized representation of `_data`.
+
+Filenames only need to be unique within a specific mod, so two different mods can have the same `_filename` without conflicts. This will overwrite existing files with that name.
+### readFile
+```squirrel
+function readFile( _filename )
+// _filename is a string
+```
+Returns the data stored in a file using [`createFile`](#createFile) with the specified `_filename`.
+
+This data (except for any [SerializationData](#SerializationData) it contains) should [`::MSU.deepEquals`](TODO) the data initially passed to [`createFile`](#createFile).
+### hasFile
+```squirrel
+function hasFile( _filename )
+// _filename is a string
+```
+Return `true` if `_filename` exists as a persistent data store on the users machine, `false` otherwise.
+### getFilenames
+```squirrel
+function getFilenames()
+```
+Returns an array of strings with the names of the files created by your mod using [`createFile`](#createFile), these can then be read using [`readFile`](#readFile).
+### deleteFile
+```squirrel
+function deleteFile( _filename )
+// _filename is a string
+```
+Permanently removes a file created by your mod with the given `_filename`.
+## Example
+// TODO test this example (requires deepEquals)
+```squirrel
+local mod = ::MSU.Class.Mod("mod_my_mod", "1.0.0", "My Mod")
+local oldData = {
+	i = 1,
+	f = 3.14,
+	s = "astring",
+	b = true,
+	n = null,
+	a = [[null], {}, 2], // arbitrary nesting is permitted
+	s = ::MSU.Class.SerializationData()
+};
+local serEmu = myData.s.getSerializationEmulator() // if we want to serialize a bb object we have to use a SerializationEmulator.
+local myItem = ::new("scripts/item/weapons/named/named_sword");
+myItem.onSerialize(serEmu);
+mod.PersistentData.createFile("MyFile", myData);
+local myFiles = mod.PersistentData.getFilenames(); // myFiles should be ["MyFile"]
+local readData = mod.PersistentData.readFile("myFile"); // should normally be prefixed by a hasFile check
+// to simplify an equality check we use ::MSU.deepEquals, but for that we need to first remove the instances and compare them separately.
+local oldSerData = delete myData.s;
+local readSerData = delete readData.s;
+assert(::MSU.deepEquals(oldSerData, readSerData));
+// create a DeserializationEmulator from the SerializationData
+local deserEmu = readSerData.getDeserializationEmulator();
+// create a new item to deserialize into
+local readItem = ::new("scripts/items/weapons/named/named_sword");
+// deserialize the item
+readItem.onDeserialize(deserEmu);
+assert(::MSU.deepEquals(myItem.m, readItem.m))
+```
+
+## Mod Settings and Keybinds
+The [[Mod-Settings|Mod Settings]] and [[Keybinds]] systems are integrated with PersistentData.
+If a Mod Setting or Keybind is changed,
+a command will automatically be printed to the log.
+This will include the ID of the mod the setting belongs to.
+
+## BBParser (Deprecated)
+BBParser is deprecated as of 1.3.0 as it is superseded by the above [functions](#functions)
 For example, 
 the user of [Plan your Perks](https://www.nexusmods.com/battlebrothers/mods/452)
 might want to keep his planned builds between campaigns.
@@ -22,13 +113,7 @@ and find specific commands.
 Parsed commands will be saved in a `Battle Brothers\data\mod_config\<modID>\<fileID>.nut` file.
 For example: `Battle Brothers\data\mod_config\mod_msu\ModSetting.nut`
 
-## Mod Settings and Keybinds
-The [[Mod Settings]] and [[Keybinds]] systems are integrated with PersistentData.
-If a Mod Setting or Keybind is changed,
-a command will automatically be printed to the log.
-This will include the ID of the mod the setting belongs to.
-
-## Writing commands
+### Writing commands
 #### writeToLog
 ```squirrel
 <Mod>.PersistentData.writeToLog( _fileID, _payload )
@@ -89,7 +174,7 @@ of
 strings
 ```
 
-## Reading files
+### Reading files
 Every file can only be read and executed once per game start.
 This is a limitation of the `include()` function 
 that is used to read and execute the files. 
@@ -106,7 +191,7 @@ This will load and execute the file with the ID `_fileID` belonging to your mod.
 ```
 This will load and execute every file belonging to your mod.
 
-## Example
+### BBParser Example
 ```squirrel
 // this will write the command to the log
 myMod.PersistentData.writeToLog("VerboseMode", "this.Const.AI.VerboseMode = true;");
