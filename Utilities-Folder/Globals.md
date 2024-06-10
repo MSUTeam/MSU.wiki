@@ -7,6 +7,7 @@
 * [asWeakTableRef](#asweaktableref)
 * [regexMatch](#regexmatch)
 * [isBBObject](#isBBObject)
+* [deepClone](#deepClone)
 
 File path: `scripts/config/msu/globals.nut`
 Global functions are situated directly within the ::MSU namespace.
@@ -108,3 +109,10 @@ Returns `null` if it doesn't exist.
 Used to check if a variable is a BBObject.
 Returns a boolean.
 if `_allowWeakTableRef` is `true`, it will call `.get()` on the variable if it is an instance of `::WeakTableRef`.
+
+### deepClone
+```squirrel
+::MSU.deepClone( _object )
+// _object can be any type
+```
+Recursively clones `_object`, iterating over the values in `_object` if it is an array or table. If it is an instance, `clone` is called on the object. For all other types the value is passed.
