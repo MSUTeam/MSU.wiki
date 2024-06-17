@@ -16,7 +16,7 @@ Functions related to manipulating text e.g. in tooltips.
 `_color` must either be a hexadecimal color string, e.g. `#ffffff`, or one of the following keywords:  
 `red green blue orange yellow black white brown gray silver purple maroon fushsia lime olive navy teal aqua`  
 `_string` is the string which should be colored.  
-This is equivalent to calling `::Const.UI.getColorized(_string, _color)`.  As such, the element will be wrapped by the following BBCode expression: `[color = _color]_string[/color]`. In JS, the expression will then be transformed into a `span` element with the `color` being passed as the CSS `color` style value.
+This is equivalent to calling `::Const.UI.getColorized(_string, _color)`.  As such, the element will be wrapped by the following [BBCode](https://en.wikipedia.org/wiki/BBCode) expression: `[color = _color]_string[/color]`. In JS, the expression will then be transformed into a `span` element with the `color` being passed as the CSS `color` style value.
 
 ### colorRed
 ```squirrel
