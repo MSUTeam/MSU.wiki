@@ -132,6 +132,18 @@ when any [key combination](#key-combinations) in `_keyCombinations`
 is in the correct `_keyState`
 and the game is in the [game state](#game-state) `_state`.
 
+#### Key input denial
+```
+<Keybind>.setBypassInputDenied( _bool )
+```
+By default, MSU SQ keybinds do not trigger when a JS `input` or `textarea` element is focused.  
+The point of this is to avoid the keybind triggering while the user is typing in something like a name setter text element.  
+This behaviour can be enabled or disabled for individual SQ keys with the member `setBypassInputDenied`.  
+The corresponding property `BypassInputDenied` is initialized to `false`.  
+
+Key input denial can be entirely disabled with the MSU mod setting with the ID `blockSQInput`, found under the `General` page.  
+This should only be done in extreme cases and should be seen as a failsave.  
+
 ### Squirrel Passive Keybind
 ```squirrel
 <Mod>.Keybinds.addPassiveKeybind( _id, _keyCombinations, _name = null, _description = "")
