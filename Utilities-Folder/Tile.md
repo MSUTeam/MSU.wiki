@@ -19,24 +19,14 @@ This function can be hooked by mods to add additional functionality.
 
 ### getNeighbors
 ```squirrel
-::MSU.Tile.getNeighbors( _tile, _function = null )
+::MSU.Tile.getNeighbors( _tile )
 // _tile is a Battle Brother tile instance
-// _function is a function that takes a single parameter (tile) and must return a boolean
 ```
-Iterates on all tiles adjacent to `_tile` and calls `_function` on each. Returns an array containing the tiles for which `_function` returned `true`.
-
-### getNeighbor
-```squirrel
-::MSU.Tile.getNeighbor( _tile, _function = null )
-// _tile is a Battle Brother tile instance
-// _function is a function that takes a single parameter (tile) and must return a boolean
+Returns an array containing the neighboring tiles of `_tile`.  
+If you want to further filter down the list of tiles, we recommend using built-in or MSU functions. Examples:  
 ```
-Iterates on all tiles adjacent to `_tile`, starting north and going clockwise and returns the first tile for which `_function` returns `true`.
-
-### getNeighbor
-```squirrel
-::MSU.Tile.getNeighbor( _tile, _function = null )
-// _tile is a Battle Brother tile instance
-// _function is a function that takes a single parameter (tile) and must return a boolean
+// get random neighbor
+::MSU.Array.rand(::MSU.Tile.getNeighbors( _tile ));
+// get empty tiles
+::MSU.Tile.getNeighbors( _tile ).filter(@(_, _t) _t.IsEmpty);
 ```
-Iterates on all tiles adjacent to `_tile` and calls `_function` on each. Returns a random tile chosen from the tiles for which `_function` returned `true`.
