@@ -3,8 +3,6 @@
     * [onAnySkillUsed](#onAnySkillUsed)
 	* [getSkills](#getSkills)
 	* [getStaminaModifier](#getStaminaModifier)
-    * [getItemsByFunction](#getItemsByFunction)
-    * [getItemsByFunctionAtSlot](#getItemsByFunctionAtSlot)
 
 # New functions
 ### onAfterUpdateProperties
@@ -44,19 +42,3 @@ If `_slots` is a key in `::Const.ItemSlot` returns the total `StaminaModifier` o
 every item in all slots of that type.\
 If `_slots` is an array, then returns the total `StaminaModifier` of every in item
 in all slots of the given slot types.
-
-### getItemsByFunction
-```squirrel
-<item_container>.getItemsByFunction( _function )
-// _function is a function that takes one parameter (item) and returns a boolean
-```
-Returns an array that contains all items in this item_container for which `_function` returned `true`.
-
-
-### getItemsByFunction
-```squirrel
-<item_container>.getItemsByFunctionAtSlot( _slot, _function )
-// _slot is an item slot from ::Const.ItemSlot
-// _function is a function that takes one parameter (item) and returns a boolean
-```
-Returns an array that contains all items in slot `_slot` of the item_container for which `_function` returned `true`.
