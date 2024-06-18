@@ -20,13 +20,14 @@ This function can be hooked by mods to add additional functionality.
 ### getNeighbors
 ```squirrel
 ::MSU.Tile.getNeighbors( _tile )
-// _tile is a Battle Brother tile instance
+// _tile is a Battle Brothers tile instance
 ```
 Returns an array containing the neighboring tiles of `_tile`.  
 If you want to further filter down the list of tiles, we recommend using built-in or MSU functions. Examples:  
-```
+
+```squirrel
 // get random neighbor
-::MSU.Array.rand(::MSU.Tile.getNeighbors( _tile ));
+::MSU.Array.rand(::MSU.Tile.getNeighbors(myTile));
 // get empty tiles
-::MSU.Tile.getNeighbors( _tile ).filter(@(_, _t) _t.IsEmpty);
+::MSU.Tile.getNeighbors(myTile).filter(@(_, _t) _t.IsEmpty);
 ```
