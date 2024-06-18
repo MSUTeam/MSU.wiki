@@ -1,6 +1,7 @@
 * [Ranged Tooltip](#ranged-tooltip)
 * [AI Behavior](#ai-behavior)
 * [Get skills by function](#get-skills-by-function)
+* [Type mutators and accessors](#type-mutator-and-accessors)
 * [Injuries](#injuries)
     * [Create/Expand a Set of Excluded Injuries](#createexpand-a-set-of-excluded-injuries)
     * [Get a set of Excluded Injuries](#get-a-set-of-excluded-injuries)
@@ -91,6 +92,35 @@ local skills = this.getContainer().getSkillsByFunction(@(skill) ids.find(skill.g
 
 // `skills` contains all the skills from the container whose id is present in the `ids` array
 ```
+
+## Type mutators and accessors
+MSU overwrites the vanilla `skill.isType` function to add additional functionality. In particular, this allows passing multiple types to the function separated by the binary operator `|`.
+```squirrel
+<skill>.isType( _t, _any = true, _only = false )
+// _t is an entry in the ::Const.SkillType table
+// _any and _only are booleans
+```
+This allows passing multiple types as the `_t` argument e.g. `::Const.SkillType.Active | ::Const.SkillType.Perk`.
+If `_any` is true then the function returns true if the skill has any one of the passed types. If `_any` is false then the function returns true if the skill has all of the passed types. Then the `_only` parameter can be used to further narrow down the results. If `_only` is true then the function returns true if the skill has no types other than the ones passed in `_t`. Returns false if these conditions are not met.
+
+MSU also adds additional functions to add, set and remove SkillTypes from skills. These functions also support passing multiple types into `_t` separated by the binary operator `|`.
+```squirrel
+<skill>.addType( _t )
+// _t is an entry in the ::Const.SkillType table
+```
+Adds the type `_t` to the skill's `Type` field.
+
+```squirrel
+<skill>.setType( _t )
+// _t is an entry in the ::Const.SkillType table
+```
+Sets the `Type` field of the skill to `_t`.
+
+```squirrel
+<skill>.removeType( _t )
+// _t is an entry in the ::Const.SkillType table
+```
+Removes the type `_t` from the skill's `Type`. Throws an [MSU KeyNotFound](Exceptions#keynotfound) exception if the skill does not have that type.
 
 ## Injuries
 MSU adds a system to exclude certain sets of injuries from certain entities easily.
