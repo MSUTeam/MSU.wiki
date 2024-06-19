@@ -116,3 +116,10 @@ if `_allowWeakTableRef` is `true`, it will call `.get()` on the variable if it i
 // _object can be any type
 ```
 Recursively clones `_object`, iterating over the values in `_object` if it is an array or table. If it is an instance, `clone` is called on the object. For all other types the value is passed.
+
+### deepEquals
+```squirrel
+::MSU.deepEquals( _a, _b )
+// _a and _b can be any type
+```
+Recursively checks the equality of each value in `_a` and `_b` and returns true if all the values are equal. Note that for reference types e.g. arrays/tables/instances it checks the equality of their contents, not their reference.
