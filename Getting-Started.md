@@ -1,3 +1,5 @@
+- NOTE: MSU guarantees backwards compatibility for documented features and code _**only**_. Undocumented features/code of MSU may be changed at any time without notice, so we advise against using/referencing such code in your projects.
+
 First of all, it is recommended that you save the aspects of your mod in the global namespace. Please don't use a simple key that might be taken up by other mods, such as `mod`. A clean way to do this is to define your ID, Version and Name in there.
 ```squirrel
 ::MyCoolMod <- {

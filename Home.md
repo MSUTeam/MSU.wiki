@@ -15,3 +15,5 @@ MSU intends to not only make the Battle Brothers modding experience easier and m
 Use the **sidebar** to read about all the different features in MSU. For **new feature requests** and providing **feedback/bug reports** please create [issues](https://github.com/MSUTeam/mod_MSU/issues).
 
 See the [[Getting Started]] page to begin making a mod with MSU in mind.
+
+- NOTE: MSU guarantees backwards compatibility for documented features and code _**only**_. Undocumented features/code of MSU may be changed at any time without notice, so we advise against using/referencing such code in your projects.
