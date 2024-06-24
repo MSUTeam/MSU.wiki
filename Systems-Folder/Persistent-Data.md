@@ -65,9 +65,9 @@ function deleteFile( _filename )
 ```
 Permanently removes a file created by your mod with the given `_filename`.
 ## Example
-// TODO test this example (requires deepEquals)
 ```squirrel
-local mod = ::MSU.Class.Mod("mod_my_mod", "1.0.0", "My Mod")
+::Hooks.register("mod_my_mod", "1.0.0", "My Mod");
+local mod = ::MSU.Class.Mod("mod_my_mod", "1.0.0", "My Mod");
 local oldData = {
 	i = 1,
 	f = 3.14,
@@ -77,23 +77,23 @@ local oldData = {
 	a = [[null], {}, 2], // arbitrary nesting is permitted
 	s = ::MSU.Class.SerializationData()
 };
-local serEmu = myData.s.getSerializationEmulator() // if we want to serialize a bb object we have to use a SerializationEmulator.
-local myItem = ::new("scripts/item/weapons/named/named_sword");
+local serEmu = oldData.s.getSerializationEmulator() // if we want to serialize a bb object we have to use a SerializationEmulator.
+local myItem = ::new("scripts/items/weapons/named/named_sword");
 myItem.onSerialize(serEmu);
-mod.PersistentData.createFile("MyFile", myData);
-local myFiles = mod.PersistentData.getFilenames(); // myFiles should be ["MyFile"]
-local readData = mod.PersistentData.readFile("myFile"); // should normally be prefixed by a hasFile check
+mod.PersistentData.createFile("MyFile", oldData);
+local myFiles = mod.PersistentData.getFiles(); // myFiles should be ["MyFile"]
+local readData = mod.PersistentData.readFile("MyFile"); // should normally be prefixed by a hasFile check
 // to simplify an equality check we use ::MSU.deepEquals, but for that we need to first remove the instances and compare them separately.
-local oldSerData = delete myData.s;
+local oldSerData = delete oldData.s;
 local readSerData = delete readData.s;
-assert(::MSU.deepEquals(oldSerData, readSerData));
+assert(::MSU.deepEquals(oldData, readData));
 // create a DeserializationEmulator from the SerializationData
 local deserEmu = readSerData.getDeserializationEmulator();
 // create a new item to deserialize into
 local readItem = ::new("scripts/items/weapons/named/named_sword");
 // deserialize the item
 readItem.onDeserialize(deserEmu);
-assert(::MSU.deepEquals(myItem.m, readItem.m))
+assert(::MSU.deepEquals(myItem.m, readItem.m));
 ```
 
 ## Mod Settings and Keybinds
