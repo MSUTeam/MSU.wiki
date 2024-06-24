@@ -13,6 +13,7 @@
 	* [Check situation](#check-situation)
 		* isEngagedInMelee
 		* isDoubleGrippingWeapon
+        * isDisarmed
 
 ## Modified Functions
 
@@ -70,3 +71,8 @@ Returns true only if `<actor>` is placed on the tactical map **and** there is an
 <actor>.isDoubleGrippingWeapon()
 ```
 Returns true if `<actor>` has access to the `special.double_grip` skill and the skill is not hidden. Otherwise returns false.
+
+```squirrel
+<actor>.isDisarmed()
+```
+Returns true if `<actor>` has the `effects.disarmed` effect. This function should be used whenever you want to check for an actor being disarmed, because it is expected that mods will hook and extend this function to include any other conditions which may lead to an actor being considered disarmed.

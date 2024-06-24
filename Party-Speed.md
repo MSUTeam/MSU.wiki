@@ -28,8 +28,9 @@ The `player_party` hook adds some convenience functions that are set in `Movemen
 For performance reasons, dummy functions were not added to the classes. To add a new multiplier to one of these entities, simply add the function to it. This is demonstrated in the conversion of the scout follower to the new system:
 
 ```squirrel
-::mods_hookExactClass("retinue/followers/scout_follower", function(o) {
-    o.getMovementSpeedMult <- function()
+local mod = ::Hooks.register("mod_my_mod", "1.0.0", "My Mod");
+mod.hook("scripts/retinue/followers/scout_follower", function(q) {
+    q.getMovementSpeedMult <- function()
     {
         return ::World.Assets.getTerrainTypeSpeedMult(this.World.State.getPlayer().getTile().Type);
     }

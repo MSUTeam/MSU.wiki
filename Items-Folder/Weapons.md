@@ -68,36 +68,36 @@ this.m.WeaponType = ::Const.Items.WeaponType.Axe | ::Const.Items.WeaponType.Hamm
 Alternatively, the following function can be used
 after the weapon has been created:
 ```squirrel
-<weapon>.addWeaponType( _weaponType, _setupCategories = true )
+<weapon>.addWeaponType( _weaponType, _rebuildCategories = true )
 // _weaponType is a key in ::Const.Items.WeaponType
-// _setupCategories is a boolean
+// _rebuildCategories is a boolean
 ```
 `_weaponType` can also be a list of `|` separated keys.\
-If `_setupCategories` is true,
-MSU will recreate the `this.m.Categories` of the weapon.
+If `_rebuildCategories` is true,
+MSU will recreate the `this.m.Categories` of the weapon using its WeaponType.
 
 ### Remove a type from a weapon
 ```squirrel
-<weapon>.removeWeaponType( _weaponType, _setupCategories = true )
+<weapon>.removeWeaponType( _weaponType, _rebuildCategories = true )
 // _weaponType is a key in ::Const.Items.WeaponType
-// _setupCategories is a boolean
+// _rebuildCategories is a boolean
 ```
 `_weaponType` can be a list of `|` separated keys as well.\
-If `_setupCategories` is true,
-MSU will recreate the `this.m.Categories` of the weapon.
+If `_rebuildCategories` is true,
+MSU will recreate the `this.m.Categories` of the weapon using its WeaponType.
 
 Removes a weapon type from the given weapon.
 Does nothing if the weapon does not have (all of) the given weapon type(s).
 
 ### Set a weapon's type
 ```squirrel
-<weapon>.setWeaponType( _weaponType, _setupCategories = true )
+<weapon>.setWeaponType( _weaponType, _rebuildCategories = true )
 // _weaponType is a key in ::Const.Items.WeaponType
-// _setupCategories is a boolean
+// _rebuildCategories is a boolean
 ```
 `_weaponType` can be a list of `|` separated keys as well.\
-If `_setupCategories` is true,
-MSU will recreate the `this.m.Categories` of the weapon.
+If `_rebuildCategories` is true,
+MSU will recreate the `this.m.Categories` of the weapon using its WeaponType.
 
 Sets the weapon’s `this.m.WeaponType` to `_weaponType`.
 
@@ -125,13 +125,13 @@ However, if the categories must be changed after a weapon has been created,
 it can be done using the following function:
 
 ```squirrel
-<weapon>.setCategories( _categories, _setupWeaponType = true )
+<weapon>.setCategories( _categories, _rebuildWeaponType = true )
 // _categories is a string
-// _setupWeaponType is a boolean
+// _rebuildWeaponType is a boolean
 ```
 
 `_categories` will become the new `this.m.Categories` of the weapon.\
-If `_setupWeaponType` is true,
-MSU will automatically rebuild the WeaponType of the system
+If `_rebuildWeaponType` is true,
+MSU will automatically rebuild the WeaponType of the weapon
 based on the new categories string. For this it is necessary that all `/`-separated
 strings in `_categories` are keys in `::Const.Items.WeaponType`.

@@ -8,6 +8,7 @@ and then randomly select an element from the container.
 * [Forced Elements](#forced-elements)
 * [Excluded Elements](#excluded-elements)
 * [Functions](#functions)
+    * [addMany](#addMany)
     * [addArray](#addArray)
     * [merge](#merge)
     * [add](#add)
@@ -48,6 +49,17 @@ to be completely excluded from the list of elements it considers.
 Their weight is effectively set to 0 for the lifetime of the function.
 
 ## Functions
+
+### addMany
+```squirrel
+<WeightedContainer>.addMany( _weight, _array );
+// _weight is an integer or float
+// _array is an array
+```
+Calls `this.add(_weight, element)` for each element in the array, and returns the WeightedContainer at the end. Therefore, it can be used as a pseudo-constructor:
+```squirrel
+local myContainer = ::MSU.Class.WeightedContainer().addMany(1, myArray);`
+```
 
 ### addArray
 ```squirrel
@@ -219,6 +231,12 @@ Returns an integer which is the number of items in this Weighted Container.
 
 ### Example
 ```squirrel
+// if you have an array of items and want to create a
+// weighted container with those items with equal weight:
+local weightedContainer = ::MSU.Class.WeightedContainer().addMany(1, myArray); // will add all elements of myArray to the container with a weight of 1
+
+// alternatively, you can create a weighted container by passing an array
+// of len 2 arrays with weight and item:
 local weightedContainer = ::MSU.Class.WeightedContainer([
     [1, "String Weight1"],
     [4, "String Weight4"],

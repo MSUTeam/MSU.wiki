@@ -109,10 +109,12 @@ if the right key combination is being pressed.
 ### Squirrel Keybind
 ```squirrel
 <Mod>.Keybinds.addSQKeybind( _id, _keyCombinations, _state, _function, _name = null, _keyState = null, _description = "" )
+// returns the newly created keybind of class ::MSU.Class.KeybindSQ
 // _id, _keyCombinations, _name, _description are strings
 // _state is an entry in ::MSU.Key.State
 // _function is a function
 // _keyState is an entry in ::MSU.Key.KeyState
+
 ```
 `_id` *must* be unique for all Keybinds and [[Settings Elements|Mod-Settings#settings-element]] in the mod.\
 `_keyCombinations` is the default set of [Key Combinations](#key-combinations)
@@ -130,9 +132,22 @@ when any [key combination](#key-combinations) in `_keyCombinations`
 is in the correct `_keyState`
 and the game is in the [game state](#game-state) `_state`.
 
+#### Key input denial
+```
+<Keybind>.setBypassInputDenied( _bool )
+```
+By default, MSU SQ keybinds do not trigger when a JS `input` or `textarea` element is focused.  
+The point of this is to avoid the keybind triggering while the user is typing in something like a name setter text element.  
+This behavior can be enabled or disabled for individual SQ keys with the member `setBypassInputDenied`.
+The corresponding property `BypassInputDenied` is initialized to `false`.  
+
+Key input denial can be entirely disabled with the MSU mod setting with the ID `blockSQInput`, found under the `General` page.  
+This should only be done in extreme cases and should be seen as a failsave.  
+
 ### Squirrel Passive Keybind
 ```squirrel
 <Mod>.Keybinds.addPassiveKeybind( _id, _keyCombinations, _name = null, _description = "")
+// returns the newly created keybind of class ::MSU.Class.KeybindSQPassive
 // _id, _keyCombinations, _name, _description are strings
 ```
 `_id` *must* be unique for all Keybinds and [[Settings Elements|Mod-Settings#settings-element]] in the mod.\
@@ -144,6 +159,7 @@ Will do nothing, should be used with [`isKeybindPressed`](#isKeybindPressed) to 
 ### JavaScript Keybind
 ```squirrel
 <Mod>.Keybinds.addJSKeybind( _id, _keyCombinations, _name = null, _description = "" )
+// returns the newly created keybind of class ::MSU.Class.KeybindJS
 // _id, _keyCombinations, _name and _description are all strings
 ```
 `_id` *must* be unique for all Keybinds and [[Settings Elements|Mod-Settings#settings-element]] in the mod.\
