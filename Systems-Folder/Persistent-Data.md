@@ -22,11 +22,11 @@ that the modder and users wish to retain between between campaigns.
 This includes [[Mod Settings]] and [[Keybinds]], 
 but can be extended to other mod functionality as well.
 
-As of MSU 1.3.0, the Persistent Data system now no longer requires BBParser and is more flexible, allowing modders to create files with arbitrary data. This data is stored in save files with a specific name format. These do get synced by Steam, and would normally be visible to users as save games, but we filter them out in save/load menu.
+As of MSU 1.3.0, the Persistent Data system no longer requires BBParser and is more flexible, allowing modders to create files with arbitrary data. This data is stored in save files with a specific name format. These do get synced by Steam, and would normally be visible to users as save games, but we filter them out in save/load menu.
 
-Mods are able to create an arbitrary number of files to store their data, though we'd recommend minimizing the number of files your mod creates. The Persistent Data System is able to reserialize information an arbitrary number of times, and is able to gracefully handle your mod changing serialization methods, so the only time your mod should require more than one file is if you want to allow users to share files. In that case, those additional files should only be created on user request.
+Mods are able to create an arbitrary number of files to store their data, but we recommend minimizing the number of files your mod creates. The Persistent Data System is able to reserialize information an arbitrary number of times, and is able to gracefully handle your mod changing serialization methods, so the only time your mod should require more than one file is if you want to allow users to share files. In that case, those additional files should only be created on user request.
 
-In general, when using the persistent data system a mod will use the [createFile](#createFile) function and pass in any arbitrary information, and they will then be able to retrieve that data using the [readFile](#readFile) function.
+In general, when using the persistent data system a mod will use the [createFile](#createFile) function and pass in any arbitrary information, and will then be able to retrieve that data using the [readFile](#readFile) function.
 
 ## Functions
 
@@ -154,7 +154,7 @@ such as
 <Mod>.PersistentData.writeToLog("Greeting", "this.logInfo('Goodbye!');")
 ```
 then only 'Goodbye!' will print to the log.
-To overwrite this behaviour, 
+To overwrite this behavior,
 add `:APPEND` to the `_settingID`:
 ```squirrel
 <Mod>.PersistentData.writeToLog("Greeting:APPEND", "this.logInfo('Welcome to my mod!');")

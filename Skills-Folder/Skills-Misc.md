@@ -101,7 +101,7 @@ MSU overwrites the vanilla `skill.isType` function to add additional functionali
 // _any and _only are booleans
 ```
 This allows passing multiple types as the `_t` argument e.g. `::Const.SkillType.Active | ::Const.SkillType.Perk`.
-If `_any` is true then the function returns true if the skill has any one of the passed types. If `_any` is false then the function returns true if the skill has all of the passed types. Then the `_only` parameter can be used to further narrow down the results. If `_only` is true then the function returns true if the skill has no types other than the ones passed in `_t`. Returns false if these conditions are not met.
+If `_any` is true then the function returns true if the skill has at least one of the passed types. If `_any` is false then the function returns true if the skill has all of the passed types. Then the `_only` parameter can be used to further narrow down the results. If `_only` is true then the function returns true if the skill has no types other than the ones passed in `_t`. Returns false if these conditions are not met.
 
 MSU also adds additional functions to add, set and remove SkillTypes from skills. These functions also support passing multiple types into `_t` separated by the binary operator `|`.
 ```squirrel
