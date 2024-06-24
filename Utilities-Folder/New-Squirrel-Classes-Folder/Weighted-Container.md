@@ -231,6 +231,12 @@ Returns an integer which is the number of items in this Weighted Container.
 
 ### Example
 ```squirrel
+// if you have an array of items and want to create a
+// weighted container with those items with equal weight:
+local weightedContainer = ::MSU.Class.WeightedContainer().addMany(1, myArray); // will add all elements of myArray to the container with a weight of 1
+
+// alternatively, you can create a weighted container by passing an array
+// of len 2 arrays with weight and item:
 local weightedContainer = ::MSU.Class.WeightedContainer([
     [1, "String Weight1"],
     [4, "String Weight4"],
