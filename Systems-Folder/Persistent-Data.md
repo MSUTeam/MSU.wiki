@@ -46,7 +46,7 @@ function readFile( _filename )
 ```
 Returns the data stored in a file using [`createFile`](#createFile) with the specified `_filename`.
 
-This data (except for any [SerializationData](#SerializationData) it contains) should [`::MSU.deepEquals`](TODO) the data initially passed to [`createFile`](#createFile).
+This data (except for any [SerializationData](#SerializationData) it contains) should [[Globals#deepequals|::MSU.deepEqual]] the data initially passed to [`createFile`](#createFile).
 ### hasFile
 ```squirrel
 function hasFile( _filename )
