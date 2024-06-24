@@ -1,7 +1,7 @@
 * [Ranged Tooltip](#ranged-tooltip)
 * [AI Behavior](#ai-behavior)
 * [Get skills by function](#get-skills-by-function)
-* [Type mutators and accessors](#type-mutator-and-accessors)
+* [Type mutators and accessors](#type-mutators-and-accessors)
 * [Injuries](#injuries)
     * [Create/Expand a Set of Excluded Injuries](#createexpand-a-set-of-excluded-injuries)
     * [Get a set of Excluded Injuries](#get-a-set-of-excluded-injuries)

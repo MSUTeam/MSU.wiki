@@ -1,7 +1,5 @@
 * [canResurrectOnTile](#canresurrectontile)
 * [getNeighbors](#getNeighbors)
-* [getNeighbor](#getNeighbor)
-* [getRandomNeighbor](#getRandomNeighbor)
 
 File path: `scripts/config/msu/tile.nut`
 
