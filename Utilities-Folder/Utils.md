@@ -1,16 +1,16 @@
-* [serialize](#serialize)
-* [deserialize](#deserialize)
+* [serialize (Deprecated)](#serialize)
+* [deserialize (Deprecated)](#deserialize)
 * [State Management](#state-management)
   * [getActiveState](#getActiveState)
   * [hasState](#hasState)
   * [getState](#getState)
 * [Timer](#timer)
 
-
 File path: `scripts/config/msu/utils.nut`
 ## Serialization
 The functions here allow you to more easily (de)serialize tables and arrays.
-### serialize
+### <a name=serialize>serialize (Deprecated)</a>
+Use [::MSU.Serialization.serialize](Serialization#serialize) instead.
 ```squirrel
 ::MSU.Utils.serialize( _object, _out )
 // _object is a table or array
@@ -19,7 +19,8 @@ The functions here allow you to more easily (de)serialize tables and arrays.
 Easily serializes `_object` saving all of its data in the Battle Brothers save. 
 Will recursively serialize objects within a data structure such as a table. **Note:** All tables being serialized this way **must** have all of their keys be of the `string` data type.
 
-### deserialize
+### <a name=deserialize>deserialize (Deprecated)</a>
+Use [::MSU.Serialization.deserialize](Serialization#deserialize) instead.
 ```squirrel
 ::MSU.Utils.deserialize( _in )
 // _in is the C++ object passed to squirrel onDeserialize functions
