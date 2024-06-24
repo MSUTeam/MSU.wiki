@@ -4,7 +4,7 @@
 	* [createFile](#createFile)
 	* [readFile](#readFile)
 	* [hasFile](#hasFile)
-	* [getFilenames](#getFilenames)
+	* [getFiles](#getFiles)
 	* [deleteFile](#deleteFile)
 * [Example](#example)
 * [BBParser (Deprecated)](#BBParser-(Deprecated))
@@ -53,9 +53,9 @@ function hasFile( _filename )
 // _filename is a string
 ```
 Return `true` if `_filename` exists as a persistent data store on the users machine, `false` otherwise.
-### getFilenames
+### getFiles
 ```squirrel
-function getFilenames()
+function getFiles()
 ```
 Returns an array of strings with the names of the files created by your mod using [`createFile`](#createFile), these can then be read using [`readFile`](#readFile).
 ### deleteFile
