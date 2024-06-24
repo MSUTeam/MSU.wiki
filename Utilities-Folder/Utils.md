@@ -10,7 +10,7 @@ File path: `scripts/config/msu/utils.nut`
 ## Serialization
 The functions here allow you to more easily (de)serialize tables and arrays.
 ### <a name=serialize>serialize (Deprecated)</a>
-Use [::MSU.Serialization.serialize](Serialization#serialize) instead.
+Use [::MSU.Serialization.serialize](Serialization-Utils#serialize) instead.
 ```squirrel
 ::MSU.Utils.serialize( _object, _out )
 // _object is a table or array
@@ -20,7 +20,7 @@ Easily serializes `_object` saving all of its data in the Battle Brothers save.
 Will recursively serialize objects within a data structure such as a table. **Note:** All tables being serialized this way **must** have all of their keys be of the `string` data type.
 
 ### <a name=deserialize>deserialize (Deprecated)</a>
-Use [::MSU.Serialization.deserialize](Serialization#deserialize) instead.
+Use [::MSU.Serialization.deserialize](Serialization-Utils#deserialize) instead.
 ```squirrel
 ::MSU.Utils.deserialize( _in )
 // _in is the C++ object passed to squirrel onDeserialize functions
