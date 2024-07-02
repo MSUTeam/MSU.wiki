@@ -52,6 +52,7 @@
 
 <details><summary>Other</summary>
 
+- [[Vanilla Fixes]]
 - [[Actor]]
 - [[Party Speed]]
 - [[UI]]
