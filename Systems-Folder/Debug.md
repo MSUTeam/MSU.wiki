@@ -1,5 +1,6 @@
 * [Description](#description)
 * [Flags](#flags)
+* [addPopupMessage](#addpopupmessage)
 * [printXYZ](#printxyz)
 * [setFlag](#setflag)
 * [setFlags](#setflags)
@@ -14,7 +15,8 @@ Note: This section is specifically about the mod-specific Debug system. For gene
 
 MSU adds functionality to improve the debugging capabilites of the user.
 It allows the user to leave debugging information in the code,
-but turn off specific parts when distributing the mod.
+but turn off specific parts when distributing the mod.\
+It also allows mods to post messages to the MSU popup.
 
 ## Flags
 Every mod has a default flag that is passed to the debug functions.
@@ -46,6 +48,15 @@ Substitutes for `this.logInfo`, `this.logWarning` and `this.logError`\
 Print the log as `_printText` if debugging is enabled.\
 `_flagID` specifies a flag of the mod,
 and is set to default if left empty.
+
+## addPopupMessage
+```
+<Mod>.addPopupMessage( _text, _newState = ::MSU.Popup.State.Small )
+// _text is a string containing the message you want to be posted within the popup
+// _newState is a state from the ::MSU.Popup.State enum, either None (hidden), Small (small popup notification) or full (full size popup)
+````
+Posts a new message to the MSU popup. The info text of the small popup will be set to the mod ID of `<Mod>`. The message consists of a header, with the mod name of `<Mod>`, as well as the `_text` below it.\
+This function can be used to inform the user of your mod about important things, such as potential errors, debug information and such, without the need for the user to check the log.
 
 ## setFlag
 ```squirrel
