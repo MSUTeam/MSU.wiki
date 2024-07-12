@@ -14,7 +14,7 @@
 
 MSU adds a robust and flexible `DamageType` system for skills. The purpose of this system is to allow skills to deal a variety of damage types and to streamline the injuries system. This system also eliminates the need to use `this.m.InjuriesOnBody` and `this.m.InjuriesOnHead` in skills. Only the `DamageType` needs to be defined.
 
-Each skill now has a parameter called `this.m.DamageType` which can be set during the skill’s `create()` function. This parameter is a [[weighted container]] which contains damage types as its elements.
+Each skill now has a parameter called `this.m.DamageType` which can be set during the skill’s `create()` function. This parameter is a class that inherits from [[weighted container]] and contains damage types as its elements.
 
 When attacking a target, the skill pulls a weighted random `DamageType` from its `this.m.DamageType`. The rolled damage type is then passed to the `_hitInfo` during `onBeforeTargetHit`. The type of injuries the skill can inflict is also determined at this point based on what type of damage it rolled, and which part of the body is going to be hit. The skill’s rolled damage type’s Probability is also passed to `_hitInfo`. This allows the target to access this information and receive different effects depending on how much weight of that `DamageType` the skill has.
 
@@ -82,10 +82,10 @@ Returns a table `{ Head = [], Body = [] }` where Head and Body are arrays of tab
 ```squirrel
 <skill>.getDamageType()
 ```
-Returns the `this.m.DamageType` [[weighted container]] of the skill.
+Returns the `this.m.DamageType` container of the skill which is a class that inherits from [[weighted container]].
 
 ### <a name=working-with-a-skills-damage-type>Working with a skill's damage type</a>
-As the `this.m.DamageType` of a skill is a [[weighted container]], all the functions of the weighted container class can be used to work with it. For example:
+As the `this.m.DamageType` of a skill is a child of [[weighted container]], all the functions of the weighted container class can be used to work with it. For example:
 ```squirrel
 <skill>.getDamageType().contains( _damageType )
 <skill>.getDamageType().add( _damageType, _weight )
