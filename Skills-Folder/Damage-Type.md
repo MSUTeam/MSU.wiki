@@ -1,4 +1,5 @@
 * [Description](#description)
+    * [Automatic DamageType assignment](#automatic-damagetype-assignment)
 * [Damage type](#damage-type)
     * [Create a new damage type](#create-a-new-damage-type)
     * [Get a damage type's name](#get-a-damage-types-name)
@@ -19,6 +20,9 @@ Each skill now has a parameter called `this.m.DamageType` which can be set durin
 When attacking a target, the skill pulls a weighted random `DamageType` from its `this.m.DamageType`. The rolled damage type is then passed to the `_hitInfo` during `onBeforeTargetHit`. The type of injuries the skill can inflict is also determined at this point based on what type of damage it rolled, and which part of the body is going to be hit. The skill’s rolled damage type’s Probability is also passed to `_hitInfo`. This allows the target to access this information and receive different effects depending on how much weight of that `DamageType` the skill has.
 
 MSU also adds the damage types of a skill to the skill’s tooltip automatically including their relative probabilities. This info is hidden by default but can be enabled by enabling the "ExpandedSkillDescriptions" setting of the MSU mod.
+
+### Automatic DamageType assignment
+For vanilla skills, and skills from mods, which do not have a `DamageType` defined, MSU calculates and assigns them a DamageType based on their `InjuriesOnBody` field. For skills with mixed injury types e.g. `PiercingAndCuttingBody` the weights of the two damage types is calculated based on the overall ratio of the two injury types in both their Head and Body variants. Therefore, for such skills only the vanilla injury type arrays are supported for the automatic calculation.
 
 ## Damage type
 <img src="https://user-images.githubusercontent.com/55047920/163660213-c5d290d2-8246-480b-803b-3c6deb91231d.jpg" alt="img-damage-type" align="right" width="30%"/>
