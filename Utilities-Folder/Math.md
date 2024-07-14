@@ -2,6 +2,10 @@
 * [normalDist](#normaldist)
 * [normalDistNorm](#normalDistNorm)
 * [randf](#randf)
+* [roundToMult](#roundToMult)
+* [roundToSig](#roundToSig)
+* [roundToDec](#roundToDec)
+* [truncf](#truncf)
 
 File path: `scripts/config/msu/math.nut`
 
@@ -36,3 +40,35 @@ and standard deviation `_std`.
 ```
 Returns a random float between `_min` and `_max`,
 inclusive of both.
+
+### roundToMult
+```squirrel
+::MSU.Math.roundToMult( _num, _multiple )
+// _num and _multiplier are integers or floats
+// _multiplier cannot be negative
+```
+Returns a float which is `_num` rounded to the nearest multiple of `_multiple`.
+
+### roundToSig
+```squirrel
+::MSU.Math.roundToSig( _num, _significantFigures )
+// _num is an integer or float
+// _significantFigures is a positive integer
+```
+Returns a float which is `_num` rounded to `_significantFigures` significant figures.
+
+### roundToDec
+```squirrel
+::MSU.Math.roundToDec( _num, _decimalPlaces )
+// _num is an integer or float
+// _decimalPlaces is a positive integer
+```
+Returns a float which is `_num` rounded to `_decimalPlaces` decimal places.
+
+### truncf
+```squirrel
+::MSU.Math.truncf( _num, _decimalPlaces )
+// _num is a float
+// _decimalPlaces is a positive integer
+```
+Returns a float which is `_num` with any decimal places beyond `_decimalPlaces` removed.
