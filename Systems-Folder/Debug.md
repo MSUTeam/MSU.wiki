@@ -51,7 +51,7 @@ and is set to default if left empty.
 
 ## addPopupMessage
 ```
-<Mod>.addPopupMessage( _text, _newState = ::MSU.Popup.State.Small )
+<Mod>.Debug.addPopupMessage( _text, _newState = ::MSU.Popup.State.Small )
 // _text is a string containing the message you want to be posted within the popup
 // _newState is a state from the ::MSU.Popup.State enum, either None (hidden), Small (small popup notification) or full (full size popup)
 ````
