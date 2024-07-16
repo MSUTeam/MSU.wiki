@@ -11,6 +11,7 @@ MSU intends to not only make the Battle Brothers modding experience easier and m
 - [Automated update checking](https://github.com/MSUTeam/MSU/wiki/Registry#update-checker) for mods to notify users about mod updates and download links in-game.
 - Many new functions in BB objects such as [[actor]], [[items]], [[weapons]] etc. and [others](miscellaneous).
 - New squirrel classes such as [[weighted-container]] and [[ordered-map]].
+- Various [[Vanilla Fixes]] for bugs that are still present in vanilla Battle Brothers.
 
 Use the **sidebar** to read about all the different features in MSU. For **new feature requests** and providing **feedback/bug reports** please create [issues](https://github.com/MSUTeam/mod_MSU/issues).
 
