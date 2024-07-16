@@ -2,6 +2,7 @@ This page contains documentation on the native BB functions and fields which are
 
 * [Tactical](#tactical]
     * [queryTilesInRange](#queryTilesInRange)
+    * [queryActorsInRange](#queryActorsInRange)
 
 ## Tactical
 
@@ -41,4 +42,31 @@ local function onQueryTile( _tile, _tag )
     }
 }
 ::Tactical.queryTilesInRange(myTile, 1, 2, false, [], onQueryTile, null);
+```
+
+### queryActorsInRange
+```squirrel
+::Tactical.queryActorsInRange( _tile, _minDistance, _maxDistance, _callback, _tag )
+// _tile is a BB tile class instance
+// _minDistance and _maxDistance are integers
+// _callback is a function that takes two parameters
+// _tag is any data type
+```
+Returns null. Calls `_callback` function for all actors that are at or within `_minDistance` and `_maxDistance` of `_tile`. The `_callback` function takes two parameters: the actor currently being iterated on and `_tag`.
+
+#### Example:
+The following push all actors within 1 and 2 distance of `myTile` to the array `actors`.
+```squirrel
+local actors = [];
+::Tactical.queryActorsInRange(myTile, 1, 2, @(_a, _tag) _tag.push(_t), actors);
+```
+
+The function can also be used in a clever way to execute some functionality for a range of actors:
+```squirrel
+local function onQueryActor( _actor, _tag )
+{
+    if (_actor.getFaction() == _tag)
+        _actor.killSilently();
+}
+::Tactical.queryTilesInRange(myTile, 1, 2, false, [], onQueryActor, someActor.getFaction());
 ```
