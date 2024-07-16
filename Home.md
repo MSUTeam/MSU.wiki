@@ -1,6 +1,4 @@
 # Modding Standards & Utilities (MSU)
-Documentation for v1.3.0
-
 MSU intends to not only make the Battle Brothers modding experience easier and more efficient, but also standardize many of its aspects to allow modders to write cleaner and more inter-mod compatible code. MSU does this by adding many useful features:
 
 - Many [[utilities]] that allow faster coding, cleaner code and better functionality.
