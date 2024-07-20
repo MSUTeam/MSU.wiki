@@ -129,3 +129,10 @@ local function onQueryActor( _actor, _tag )
 }
 ::Tactical.queryTilesInRange(myTile, 1, 2, false, [], onQueryActor, someActor.getFaction());
 ```
+
+### getEntityByID
+```squirrel
+::Tactical.getEntityByID( _id )
+// _id is an integer
+```
+Returns the entity whose ID is `_id`. If no such entity is found, returns null. This function can also be used on the world map.
