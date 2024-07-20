@@ -1,1 +1,44 @@
 This page contains documentation on the native BB functions and fields which are present in the root table or inside the backend or C++ classes.
+
+* [Tactical](#tactical]
+    * [queryTilesInRange](#queryTilesInRange)
+
+## Tactical
+
+### queryTilesInRange
+```squirrel
+::Tactical.queryTilesInRange( _tile, _minDistance, _maxDistance, _emptyOnly, _friendlyFactions, _callback, _tag )
+// _tile is a BB tile class instance
+// _minDistance and _maxDistance are integers
+// _emptyOnly is a boolean
+// _friendlyFactions is an array
+// _callback is a function that takes two parameters
+// _tag is any data type
+```
+Returns null. Calls `_callback` function for all tiles which are not excluded (see below). The `_callback` function takes two parameters: the tile currently being iterated on and `_tag`.
+
+- Tiles at a distance less than `_minDistance` or greater than `_maxDistance` from `_tile` are excluded.
+- If `_emptyOnly` is true then blocked or occupied tiles are excluded.
+- If `_friendlyTiles` is NOT an empty array, then tiles which are in the zone of control of any faction not in `_friendlyFactions` are excluded.
+
+#### Overloads
+There are also two other overloads of this function but they have not been used in the vanilla codebase so we do not have knowledge about them.
+
+#### Example
+The following will push all tiles within 1 and 2 distance of `myTile` to the array `tiles`:
+```squirrel
+local tiles = [];
+::Tactical.queryTilesInRange(myTile, 1, 2, false, [], @(_t, _tag) _tag.push(_t), tiles);
+```
+
+The function can also be used in a clever way to execute some functionality for a range of tiles:
+```squirrel
+local function onQueryTile( _tile, _tag )
+{
+    if (_tile.IsOccupiedByActor)
+    {
+        _tile.getEntity().killSilently();
+    }
+}
+::Tactical.queryTilesInRange(myTile, 1, 2, false, [], onQueryTile, null);
+```
