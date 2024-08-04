@@ -5,6 +5,7 @@
   * [hasState](#hasState)
   * [getState](#getState)
 * [Timer](#timer)
+* [benchmark](#benchmark)
 
 File path: `scripts/config/msu/utils.nut`
 ## Serialization
@@ -99,3 +100,59 @@ Optionally prints a message.
 ```
 Stops and deletes the timer without printing to log.
 An equal functionality with the same syntax (except ::, so just MSU.Timer()) exists for JS.
+
+### benchmark
+```squirrel
+::MSU.Utils.benchmark( _functions, _iterations = 100000 )
+// _functions is either a function or an array
+// _iterations is an integer
+```
+Outputs to the game log.html the timing of functions. If `_functions` is an array it must be an array of len 2 arrays where the first index is an id (can be integer/float/string) and the second index is a function. Executes each provided function for `_iterations` times and outputs both the time per executoin and the total time execution of all the iterations of that function. The first entry in `_functions` is considered the base function and the timing of all the others is compared against it.
+
+#### Example
+Let's say we have three implementations of a function to removing all integers from an array as shown below and we want to find out the most efficient implementation.
+```squirrel
+local function foo( _array )
+{
+    return _array.filter(@(_, _a) typeof _a == "integer");
+}
+
+local function bar( _array )
+{
+    local ret = [];
+    foreach (value in _array)
+    {
+        if (typeof value == "integer")
+            ret.push(value);
+    }
+    return ret;
+}
+
+local function baz( _array )
+{
+    local ret = [];
+    for (local i = 0; i < _array.len(); i++)
+    {
+        if (typeof _array[i] == "integer")
+        {
+            ret.push(_array[i]);
+        }
+    }
+    return ret;
+}
+```
+We can use the MSU benchmark utility function to compare the timing of these functions:
+```squirrel
+// an array containing a mixture of different data types
+local myArray = [1, 2, 3, "asdf", "fsdf", "wwfw", 1.3, 1.4, false, true];
+
+// Notice we wrap our functions inside lambda function so that in the
+// call to the actual functions we can pass the desired arguments
+::MSU.Utils.benchmark([
+    ["filter", @() foo(myArray)],
+    ["foreach", @() bar(myArray)],
+    ["for", @() baz(myArray)],
+]);
+```
+
+The output will be printed to the game's `log.html`. It will print the timing of the function with the id `"filter"` first and consider its timing as the base time. Then the other two functions will be printed relative to it in terms of how much slower or faster they are.
