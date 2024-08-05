@@ -2,6 +2,7 @@
 * [shuffle](#shuffle)
 * [uniques](#uniques)
 * [removeByValue](#removeByValue)
+* [removeValues](#removeValues)
 * [sortDescending](#sortdescending)
 * [sortAscending](#sortascending)
 
@@ -55,6 +56,14 @@ if (idx != null) myArray.remove(idx);
 
 ::MSU.Array.removeByValue(myArray, myItem);
 ```
+
+### removeValues
+```squirrel
+::MSU.Array.removeValues( _array, _values )
+// _array is an array
+// _values is an array
+```
+Removes every value from `_array`, in place, that exists in `_values`. Returns `_array`. This is different from using `array.filter` because it modifies and returns the original array by reference instead of returning a new array.
 
 ### sortDescending
 ```squirrel
