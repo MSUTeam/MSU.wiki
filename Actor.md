@@ -1,6 +1,7 @@
 * [Modified functions](#modified-functions)
 	* [getActionPointsMax](#getActionPointsMax)
 * [New functions](#new-functions)
+    * [getMaxMoraleState](#getMaxMoraleState)
 	* [Get items](#get-items)
 		* getMainhandItem
 		* getOffhandItem
@@ -22,6 +23,12 @@ MSU modifies the vanilla `getActionPointsMax` function of `actor` to now return 
 
 ## New Functions
 MSU adds several convenience functions to actor which allow for cleaner code and a faster modding experience.
+
+### getMaxMoraleState()
+```squirrel
+<actor>.getMaxMoraleState()
+```
+Vanilla has a setter for the `MaxMoraleState` of an actor but not a getter. MSU adds the getter. Returns `this.m.MaxMoraleState` by default.
 
 ### Get items
 ```squirrel
