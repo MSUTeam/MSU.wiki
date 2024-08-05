@@ -1,6 +1,8 @@
 MSU adds useful functionality to various miscellaneous classes.
 
 * [player](#player)
+* [starting_scenario](#starting_scenario)
+    * [onCombatStarted](#onCombatStarted)
 * [turn_sequence_bar](#turn-sequence-bar)
 	* [Check active entity](#check-active-entity)
 * [tactical_entity_manager](#tactical_entity_manager)
@@ -12,6 +14,13 @@ MSU adds useful functionality to various miscellaneous classes.
 
 ## player
 A new slot is added to the `m` table of the `player` class: `this.m.LevelUpsSpent`. This is an integer and stores the value of the total number of attribute level ups spent by this character.
+
+## starting_scenario
+### onCombatStarted
+```squirrel
+onCombatStarted()
+```
+This function is analogous to the `onCombatFinished` function of `starting_scenario` and is called when combat starts before the `onCombatStart` function of any actors is called.
 
 ## turn_sequence_bar
 ### Check active entity
