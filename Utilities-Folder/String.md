@@ -1,6 +1,8 @@
 * [capitalizeFirst](#capitalizefirst)
 * [replace](#replace)
 * [isInteger](#isinteger)
+* [startsWith](#startsWith)
+* [endsWith](#endsWith)
 
 File path: `scripts/config/msu/string.nut`
 
