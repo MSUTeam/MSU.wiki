@@ -6,7 +6,9 @@
 	* [hasFile](#hasFile)
 	* [getFiles](#getFiles)
 	* [deleteFile](#deleteFile)
-* [Example](#example)
+* [Examples](#examples)
+	* [Simple Example](#simple-example)
+	* [Expanded Example](#expanded-example)
 * [BBParser (Deprecated)](#BBParser-(Deprecated))
 	* [Writing commands](#writing-commands)
 	    * [writeToLog](#writeToLog)
@@ -38,7 +40,9 @@ function createFile( _filename, _data )
 ```
 Creates a new persistent file with the given `_filename` containing a serialized representation of `_data`.
 
-Filenames only need to be unique within a specific mod, so two different mods can have the same `_filename` without conflicts. This will overwrite existing files with that name.
+Filenames only need to be unique within a specific mod, so two different mods can have the same `_filename` without conflicts. This will overwrite existing files with that name.  
+It is preferable to only make one file for your mod, as this avoids filling up the savegames folders of your users with files. To allow for changing parameters, we recommend to have a central table, which you can then use to save your data.  
+
 ### readFile
 ```squirrel
 function readFile( _filename )
@@ -64,7 +68,26 @@ function deleteFile( _filename )
 // _filename is a string
 ```
 Permanently removes a file created by your mod with the given `_filename`.
-## Example
+
+## Examples
+### Simple Example
+```squirrel
+local mod = ::MSU.Class.Mod("mod_my_mod", "1.0.0", "My Mod");
+local myData = {
+ my_array = [1, 2, 3];
+};
+// this will create a file with our mod ID, "mod_my_mod", in the savegame folder.
+// you can take any string for the filename, but the ID is a convenient one.
+mod.PersistentData.createFile(mod.ID, myData); 
+...
+if (mod.PersistentData.hasFile(mod.ID)) // check if the persistent data file exists
+{
+    local deserialisedData = mod.PersistentData.readFile(mod.ID); // read the stored data: {my_array = [1, 2, 3]}
+    // do something with the data...
+}
+```
+
+### Expanded Example
 ```squirrel
 ::Hooks.register("mod_my_mod", "1.0.0", "My Mod");
 local mod = ::MSU.Class.Mod("mod_my_mod", "1.0.0", "My Mod");
