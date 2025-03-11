@@ -1,5 +1,7 @@
 * [serialize](#serialize)
 * [deserialize](#deserialize)
+* [isLoading](#isLoading)
+* [isSaving](#isSaving)
 
 File path: `mod_msu/msu/utils/serialization.nut`
 
@@ -17,3 +19,15 @@ Puts `_object` inside an instance of ::MSU.Class.ArrayData and serializes it int
 // _in is the C++ object passed to squirrel onSerialize functions
 ```
 Deserializes the object that was previously serialized using `::MSU.Serialization.serialize`.
+
+### isLoading
+```squirrel
+::MSU.Serialization.isLoading()
+```
+Returns true while the game is loading a saved game.
+
+### isSaving
+```squirrel
+::MSU.Serialization.isSaving()
+```
+Returns true while the game is saving a game.
