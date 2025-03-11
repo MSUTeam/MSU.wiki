@@ -1,3 +1,4 @@
+* [Unique ID](#unique-id)
 * [Modified functions](#modified-functions)
 	* [getActionPointsMax](#getActionPointsMax)
 * [New functions](#new-functions)
@@ -15,6 +16,15 @@
 		* isEngagedInMelee
 		* isDoubleGrippingWeapon
         * isDisarmed
+
+## Unique ID
+In vanilla all entities have an `entity.getID()` function which returns an integer. However, this ID is not persistent and is changed every time you load a game. MSU adds unique IDs to all entities which are serialized and therefore remain the same when saving/loading the saved files of a campaign.
+
+### getUID
+```squirrel
+<entity>.getUID()
+```
+Returns the UID of the entity. Note that it is not allowed to fetch the UID of an entity while a saved game is being loaded, so calling this function during a deserialization process will throw an exception.
 
 ## Modified Functions
 
