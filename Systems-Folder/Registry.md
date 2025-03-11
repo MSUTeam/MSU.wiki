@@ -2,7 +2,7 @@
 
 ## Description
 
-The Registry system keeps track of all MSU mods, managing the instantiation and versioning of said mods. For the modder, currently the system provides a way to easily notify your players of updates to your mod, and link them to your mod pages.
+The Registry system keeps track of all MSU mods, managing the instantiation and versioning of said mods. For the modder, currently the system provides a way to easily notify your players of updates to your mod, link them to your mod pages, and simplify the downloading of new updates.
 
 
 ## Update Checker
@@ -20,6 +20,8 @@ Available ModSources are defined in the `::MSU.System.Registry.ModSourceDomain` 
 These are the three mod sources MSU currently provides:
 #### `Github`:
 Links to a Github repository. As Github has an API for requesting repository info, this can also be an [update source](setUpdateSource).
+By default, the user will directly download the .zip file of the release if they click on the github icon. If you want to disable this behaviour, pass `{DirectDownload = false}` while initialising the mod source:
+`addModSource(::MSU.System.Registry.ModSourceDomain.GitHub, "https://github.com/MSUTeam/MSU", {DirectDownload = false});`
 #### `GithubTags`:
 Links to a Github repository. There are two advantages over a `Github` modsource:
 - You only need to create and publish a tag to denote a new version, instead of a full release on Github
