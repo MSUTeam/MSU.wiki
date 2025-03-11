@@ -4,13 +4,13 @@ MSU adds useful functionality to various miscellaneous classes.
 * [starting_scenario](#starting_scenario)
     * [onCombatStarted](#onCombatStarted)
 * [turn_sequence_bar](#turn-sequence-bar)
-	* [Check active entity](#check-active-entity)
+    * [Check active entity](#check-active-entity)
 * [tactical_entity_manager](#tactical_entity_manager)
-	* [Get actors by function](#get-actors-by-function)
-	* [Get actors of a faction](#get-actors-of-a-faction)
-	* [Get actors allied with a faction](#get-actors-allied-with-a-faction)
-	* [Get actors hostile to a faction](#get-actors-hostile-to-a-faction)
-	* [Get all actors allied with a faction but not of that faction](#get-actors-allied-with-a-faction-but-not-of-that-faction)
+    * [Get actors by function](#get-actors-by-function)
+    * [Get actors of a faction](#get-actors-of-a-faction)
+    * [Get actors allied with a faction](#get-actors-allied-with-a-faction)
+    * [Get actors hostile to a faction](#get-actors-hostile-to-a-faction)
+    * [Get all actors allied with a faction but not of that faction](#get-actors-allied-with-a-faction-but-not-of-that-faction)
 
 ## player
 A new slot is added to the `m` table of the `player` class: `this.m.LevelUpsSpent`. This is an integer and stores the value of the total number of attribute level ups spent by this character.
@@ -102,11 +102,11 @@ you could do the following:
 ```squirrel
 function onUpdate( _properties )
 {
-	local actor = this.getContainer().getActor();
-	if (actor.isPlacedOnMap()) // this check is necessary to ensure ::Tactical.Entities is not null and that the actor has a valid tile
-	{
-		local enemies = ::Tactical.Entities.getHostileActors(actor.getFaction(), actor.getTile(), 3);
-		// now do something with this array
-	}
+    local actor = this.getContainer().getActor();
+    if (actor.isPlacedOnMap()) // this check is necessary to ensure ::Tactical.Entities is not null and that the actor has a valid tile
+    {
+        local enemies = ::Tactical.Entities.getHostileActors(actor.getFaction(), actor.getTile(), 3);
+        // now do something with this array
+    }
 }
 ```
