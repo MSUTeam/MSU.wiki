@@ -25,6 +25,7 @@
     * [onNewMorning](#onNewMorning)
     * [onUpdateLevel](#onUpdateLevel)
     * [onEnterSettlement](#onEnterSettlement)
+    * [onAnyBroHired](#onAnyBroHired)
 
 # Create a new skill event
 MSU allows modders to easily create new events in `skill.nut` without having to manually hook different files. This is done as follows:
@@ -200,3 +201,10 @@ onEnterSettlement( _settlement )
 // _settlement is the settlement being entered
 ```
 This function is called when the player party enters a settlement.
+
+### onAnyBroHired
+```squirrel
+onAnyBroHired( _bro )
+// _bro is an instance of the BB player class
+```
+This function is called for all characters in the player's roster whenever a new bro is hired, including for the bro who just got hired.
