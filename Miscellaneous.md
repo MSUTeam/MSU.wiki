@@ -7,6 +7,7 @@ MSU adds useful functionality to various miscellaneous classes.
     * [Check active entity](#check-active-entity)
 * [tactical_entity_manager](#tactical_entity_manager)
     * [Get actors by function](#get-actors-by-function)
+    * [Get adjacent actors](#get-adjacent-actors)
     * [Get actors of a faction](#get-actors-of-a-faction)
     * [Get actors allied with a faction](#get-actors-allied-with-a-faction)
     * [Get actors hostile to a faction](#get-actors-hostile-to-a-faction)
@@ -43,6 +44,13 @@ getActorsByFunction( _function )
 ```
 Returns an array containing all actors on the tactical map who return true when passed to
 `_function`.
+
+### Get adjacent actors
+```squirrel
+getAdjacentActors( _tile )
+// _tile is a BB tactical tile instance
+```
+Returns an array containing all actors on the tactical map who are on tiles adjacen to `_tile`.
 
 ### Get all actors of a faction
 ```squirrel
