@@ -8,6 +8,9 @@
     - [Squirrel Keybind](#squirrel-keybind)
     - [Squirrel Passive Keybind](#squirrel-passive-keybind)
     - [Javascript Keybind](#javascript-keybind)
+* [getKeybind](#getKeybind)
+    * [getKeyCombinations](#getKeyCombinations)
+    * [getKeyCombinationsCapitalized](#getKeyCombinationsCapitalized)
 * [Update Keybind Key Combination](#update-keybind-key-combination)
 * [Add a divider](#add-a-divider)
 * [Add a title](#add-a-title# )
@@ -185,6 +188,25 @@ MSU.Keybinds.isKeybindPressed(_modID, _id, _event)
 These function should be called inside an eventListener,
 and therefore `_event` is the parameter that such a callback should have
 as described on the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/EventListener).
+
+## getKeybind
+```squirrel
+<Mod>.Keybinds.getKeybind( _id )
+// _id is a string
+```
+Returns the keybind object of your mod with the id `_id`.
+
+### getKeyCombinations
+```squirrel
+<keybind>.getKeyCombinations()
+```
+Returns the key combinations of this keybind as a string e.g. "h / k".
+
+### getKeyCombinationsCapitalized
+```squirrel
+<keybind>.getKeyCombinationsCapitalized()
+```
+Returns the key combinations of this keybind as a string where the first letter of each key is capitalized e.g. "H / K".
 
 ## Update Keybind Key Combination
 ```squirrel
