@@ -8,7 +8,7 @@
     * [onUnequip](#onunequip)
   * [Actor movement](#Actor-movement)
     * [onMovementStarted](#onMovementStarted)
-    * [onMovementFinished](#onMovementFinished)
+    * [onMovementFinished - Deprecated](#onMovementFinished)
     * [onMovementStep](#onMovementStep)
   * [Actor death](#Actor-death)
     * [onDeathWithInfo](#onDeathWithInfo)
@@ -93,7 +93,8 @@ onMovementStarted( _tile, _numTiles ) // called when starting a movement
 ```
 During the call to this function the `this.m.IsMoving` Boolean of the actor is `true`.
 
-### onMovementFinished
+### onMovementFinished - Deprecated
+This function is deprecated as of vanilla 1.5.1 and should no longer be used. This is because vanilla added its own `onMovementFinished` for skills in that version which takes no parameter.
 ```squirrel
 onMovementFinished( _tile ) // called after finishing a movement
 // _tile is the tile on which movement is finished
