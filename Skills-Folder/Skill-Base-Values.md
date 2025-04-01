@@ -7,6 +7,7 @@
     * [Set a field's base value](#set-a-fields-base-value)
     * [Automated Resetting](#automated-resetting)
     * [Example](#example)
+* [Vanilla SkillCostAdjustments](#vanilla-skillcostadjustemnts)
 * [Scheduled changes](#scheduled-changes)
     * [Usage](#usage)
     * [Example](#example-scheduled-changes)
@@ -101,6 +102,9 @@ function onAfterUpdate( _properties )
 }
 ```
 In the original game, doing this will cause the action point cost of the skill to continue to reduce indefinitely on every call to this function. However, with the MSU resetting system, this will ensure that the skill’s action point cost is only reduced by 1 compared to its base cost. Another mod can then hook the same function and add or subtract from the cost in further increments.
+
+## Vanilla SkillCostAdjustments
+Vanilla added `properties.SkillCostAdjustments` in version 1.5.1. That system works similar to the Scheduled Changes system below, and has marked limitations compared to the base values system added by MSU. Therefore, MSU completely redirects the vanilla `SkillCostAdjustments` system to use the Base Values resetting system above. We recommend using the base values system instead of the vanilla one.
 
 ## Scheduled Changes
 Skills in Battle Brothers are updated in the order of their `SkillOrder`. Imagine we have two skills:
