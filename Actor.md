@@ -26,6 +26,9 @@ In vanilla all entities have an `entity.getID()` function which returns an integ
 ```
 Returns the UID of the entity. Note that it is not allowed to fetch the UID of an entity while a saved game is being loaded, so calling this function during a deserialization process will throw an exception.
 
+### getEntityByUID
+It is possible to globally fetch an entity by its UID using the `::MSU.getEntityByUID` function. Documentation for that is available [here](Globals#getEntityByUID).
+
 ## Modified Functions
 
 ### getActionPointsMax

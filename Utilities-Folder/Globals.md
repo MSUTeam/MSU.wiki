@@ -9,6 +9,7 @@
 * [isBBObject](#isBBObject)
 * [deepClone](#deepClone)
 * [deepEquals](#deepEquals)
+* [getEntityByUID](#getEntityByUID)
 
 File path: `scripts/config/msu/globals.nut`
 Global functions are situated directly within the ::MSU namespace.
@@ -124,3 +125,10 @@ Recursively clones `_object`, iterating over the values in `_object` if it is an
 // _a and _b can be any type
 ```
 Recursively checks the equality of each value in `_a` and `_b` and returns true if all the values are equal. Note that for reference types e.g. arrays/tables/instances it checks the equality of their contents, not their reference.
+
+### getEntityByUID
+```squirrel
+::MSU.getEntityByUID( _uid )
+// _uid is an integer
+```
+Returns the entity with the [MSU generated UID](Actor#unique-id) `_uid` if such an entity exists. Returns null otherwise.
