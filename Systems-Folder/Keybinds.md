@@ -10,7 +10,6 @@
     - [Javascript Keybind](#javascript-keybind)
 * [getKeybind](#getKeybind)
     * [getKeyCombinations](#getKeyCombinations)
-    * [getKeyCombinationsCapitalized](#getKeyCombinationsCapitalized)
 * [Update Keybind Key Combination](#update-keybind-key-combination)
 * [Add a divider](#add-a-divider)
 * [Add a title](#add-a-title# )
@@ -205,12 +204,6 @@ Returns the keybind object of your mod with the id `_id`.
 <keybind>.getKeyCombinations()
 ```
 Returns the key combinations of this keybind as a string e.g. "h / k".
-
-### getKeyCombinationsCapitalized
-```squirrel
-<keybind>.getKeyCombinationsCapitalized()
-```
-Returns the key combinations of this keybind as a string where the first letter of each key is capitalized e.g. "H / K".
 
 ## Update Keybind Key Combination
 ```squirrel
