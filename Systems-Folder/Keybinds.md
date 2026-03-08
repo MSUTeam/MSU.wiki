@@ -106,14 +106,11 @@ A convenience key to be used instead of
 `::MSU.Key.State.World | ::MSU.Key.State.Tactical | ::MSU.Key.State.MainMenu`
 
 ## Keybind
-MSU has 2 types of keybinds,
-these each have their own functions as described below.
+As Squirrel and Javascript handle keys quite differently, MSU implements one type of keybind for each.  
 In the vast majority of circumstances,
-a modder should probably use a [Squirrel Keybind](#squirrel-keybind) which calls squirrel code
-when an appropriate [key combination](#key-combinations) is pressed.
-For a [Javascript Keybind](#javascript-keybind), the keybind has to be defined in squirrel code,
-and the system just provides a way to verify 
-if the right key combination is being pressed.
+a modder should use a [Squirrel Keybind](#squirrel-keybind) which directly calls squirrel code
+when an appropriate [key combination](#key-combinations) is pressed.  
+For a [Javascript Keybind](#javascript-keybind), while the keybind is defined in squirrel code, the modder mmust themselves implement a method in JS to check if the keybind is actuated. Usually, this takes the form of a keyboard or mouse event listener.  
 
 ### Squirrel Keybind
 ```squirrel
