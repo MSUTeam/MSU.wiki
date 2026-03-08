@@ -190,7 +190,10 @@ MSU.Keybinds.isKeybindPressed(_modID, _id, _event)
 `_id` is the id of the keybind\
 These function should be called inside an eventListener,
 and therefore `_event` is the parameter that such a callback should have
-as described on the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/EventListener).
+as described on the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/EventListener).  
+
+JS keybinds are rare, but allow things like interactions with UI elements on button click.  
+See the second [example](example-1).
 
 ## getKeybind
 ```squirrel
@@ -235,7 +238,7 @@ to allow for better organization of keybinds.
 `_id` *must* be unique for all Keybinds and [[Settings Elements|Mod-Settings#settings-element]] in the mod.\
 `_name` will be displayed as the title.
 
-Adds a [[Settings Divider|Mod-Settings#settings-title]]
+Adds a [[Settings Title|Mod-Settings#settings-title]]
 to the keybinds page in the mod's mod settings
 to allow for better organization of keybinds.
 
@@ -255,7 +258,7 @@ Enable the `keybindsLog` setting in the MSU modsettings to log a variety of debu
 ## Vanilla Keybinds
 MSU overrides the default vanilla keyhandling system and re-implements all its original bindings as MSU keybinds. They can be found in the file `vanilla_keybinds`.  
 Note that the vanilla `escape` keybind will pop the MenuStack of the respective state (see `world_state | tactical_state | main_menu_state :: m.MenuStack`). It can thus be unnecessary or even pointless to add an `escape` keybind. Instead, a MenuStack event should be added in `show()`, for example:
-```js
+```squirrel
 // my_screen.nut inherits scripts/mods/msu/ui_screen
 	function show()
 	{
@@ -272,16 +275,29 @@ Note that the vanilla `escape` keybind will pop the MenuStack of the respective 
 ```
 
 ## Example
+Basic squirrel keybind:  
 ```squirrel
-local mymod = ::MSU.Class.Mod("myID", "1.0.0", "Pretty Name");
 // Create a mod
-mymod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
+local myMod = ::MSU.Class.Mod("myID", "1.0.0", "Pretty Name");
+// add a keybind that prints "hi" when shift+a are clicked by default
+myMod .Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
 {
     ::logInfo("hi");
 }, "Print Hi", ::MSU.Key.KeyState.Pressed);
-// add a keybind that prints "hi" when shift+a are clicked by default
-mymod.Keybinds.update("printHi", "ctrl+x/shift+a");
 // make ctrl+x an available key combination for the keybind
+myMod .Keybinds.update("printHi", "ctrl+x/shift+a");
+```
+
+Basic JS keybind:  
+```squirrel
+myMod.Keybinds.addJSKeybind("rightclick", "shift+rightclick", "My Event", "Key combination will fire on shift.rightclick");
+```
+```js
+myElement.mousedown(function (event)
+{
+  var isPressed = MSU.Keybinds.isMousebindPressed(MyMod.ID, "rightclick", _event);
+  if (isPressed) console.error("Hello, world!");
+});
 ```
 
 ## Key Reference
