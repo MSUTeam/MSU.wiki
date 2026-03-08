@@ -178,10 +178,10 @@ and will be used to generate a keybind setting.\
 Adds a Javascript 'keybind' in that it allows javascript code to check
 if any of the [key combinations](#key-combinations) are pressed by checking
 ```js
-MSU.Keybinds.isMousebindPressed(_modID, _id, _event)
 // if the final key being pressed is a mouse button or
-MSU.Keybinds.isKeybindPressed(_modID, _id, _event)
+MSU.Keybinds.isMousebindPressed(_modID, _id, _event)
 // if the final key being pressed is a key.
+MSU.Keybinds.isKeybindPressed(_modID, _id, _event)
 
 // _modID, _id are strings
 // _event is the event passed to an eventlistener
@@ -192,8 +192,9 @@ These function should be called inside an eventListener,
 and therefore `_event` is the parameter that such a callback should have
 as described on the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/EventListener).  
 
-JS keybinds are rare, but allow things like interactions with UI elements on button click.  
-See the second [example](example-1).
+JS keybinds/mousebinds are rare, but allow things like interactions with UI elements on button click.  
+See the second [example](example-1).  
+For pure keybinds, you will need to add a `keydown / up / press` event handler. They only work on elements that are focus-able and currently in focus. A workaround can be a `document` - level keyhandler. See the third [example](#example-1)
 
 ## getKeybind
 ```squirrel
@@ -298,6 +299,14 @@ myElement.mousedown(function (event)
   var isPressed = MSU.Keybinds.isMousebindPressed(MyMod.ID, "rightclick", _event);
   if (isPressed) console.error("Hello, world!");
 });
+```
+
+Keyboard JS keybind, using `document` - level event handler. Remember to remove those if you no longer need them, for example during your hide() function.
+```js
+$(document).on('keydown.my-name-space', function(_event){
+  var isPressed = MSU.Keybinds.isKeybindPressed(MyMod.ID, "mykeybind", _event);
+  if (isPressed) console.error("Hello, world!");
+})
 ```
 
 ## Key Reference
