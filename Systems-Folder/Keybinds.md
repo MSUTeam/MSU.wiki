@@ -254,7 +254,7 @@ Enable the `keybindsLog` setting in the MSU modsettings to log a variety of debu
 
 ## Vanilla Keybinds
 MSU overrides the default vanilla keyhandling system and re-implements all its original bindings as MSU keybinds. They can be found in the file `vanilla_keybinds`.  
-Note that the vanilla `escape` keybind will pop the MenuStack of the respective state (see `world_state | tactical_state | main_menu_state :: m.MenuStack`). It can thus be unnecessary to add an `escape` keybind. Instead, A MenuStack event can be added in `show()`, for example:
+Note that the vanilla `escape` keybind will pop the MenuStack of the respective state (see `world_state | tactical_state | main_menu_state :: m.MenuStack`). It can thus be unnecessary or even pointless to add an `escape` keybind. Instead, A MenuStack event can be added in `show()`, for example:
 ```js
 // my_screen.nut inherits scripts/mods/msu/ui_screen
 	function show()
