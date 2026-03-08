@@ -15,7 +15,7 @@
 * [Add a title](#add-a-title# )
 * [Check Key Combination Status](#Check-Key-Combination-Status)
 * [Vanilla Keybinds](#vanilla-keybinds)
-* [Example](#example)
+* [Example](#example-1)
 * [Key Reference](#key-reference)
 
 ## Description
