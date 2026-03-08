@@ -14,7 +14,7 @@
   * [getKeybind](#getKeybind)
     * [getKeyCombinations](#getKeyCombinations)
   * [Update Keybind Key Combination](#update-keybind-key-combination)
-  * [Check Key Combination Status](#Check-Key-Combination-Status)
+  * [Check Key Status](#Check-Key-Status)
   * [Debug](#turn-on-debug)
 * [Examples](#examples)
 * [Key Reference](#key-reference)
@@ -156,20 +156,16 @@ This should only be done in extreme cases and should be seen as a failsave or de
 ```squirrel
 <Mod>.Keybinds.addPassiveKeybind( _id, _keyCombinations, _name = null, _description = "")
 ```
-This simple version of the squirrel keybind does not accept a function and thus does nothing on its own. Its purpose is to be used with [`isKeybindPressed`](#isKeybindPressed) to check if it is actuated.  
+_Refer to [Squirrel Keybind](#Squirrel-Keybind) for a description of the arguments._
+
+This simple version of the squirrel keybind does not accept a function and thus does nothing on its own. Its purpose is to be used with [`isKeybindPressed`](#Check-Key-Status) to check if it is actuated.  
 
 ### JavaScript Keybind
 ```squirrel
 <Mod>.Keybinds.addJSKeybind( _id, _keyCombinations, _name = null, _description = "" )
 // returns the newly created keybind of class ::MSU.Class.KeybindJS
-// _id, _keyCombinations, _name and _description are all strings
 ```
-`_id` *must* be unique for all Keybinds and [[Settings Elements|Mod-Settings#settings-element]] in the mod.\
-`_keyCombinations` is the default set of [Key Combinations](#key-combinations)
-that the keybind will be usable with\
-`_name` is an optional user facing name that defaults to `_id`
-and will be used to generate a keybind setting.\
-`_description` is the description for the mod setting that will be generated
+_Refer to [Squirrel Keybind](#Squirrel-Keybind) for a description of the arguments._
 
 Adds a Javascript 'keybind' in that it allows javascript code to check
 if any of the [key combinations](#key-combinations) are pressed by checking
