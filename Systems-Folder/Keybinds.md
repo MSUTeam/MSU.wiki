@@ -131,7 +131,7 @@ and will be used to generate a keybind setting.\
 `_function` is the function that will be called when the keybind is pressed.
 In the function `this` will be whatever state the game is currently in.\
 Return `true` to interrupt any following keybinds from firing.\
-Note that the keybinds are executed in order of insertion. This means that, for example, [vanilla keybinds](#vanilla-keybinds) will fire before custom keybinds.
+Note that the keybinds are executed in order of insertion. This means that, for example, [vanilla keybinds](#vanilla-keybinds) will fire before custom keybinds.  
 `_keyState` is a [Key State](#key-state), defaults to `::MSU.Key.KeyState.Release`\
 `_description` is the description for the mod setting that will be generated
 
