@@ -155,14 +155,7 @@ This should only be done in extreme cases and should be seen as a failsave or de
 ### Squirrel Passive Keybind
 ```squirrel
 <Mod>.Keybinds.addPassiveKeybind( _id, _keyCombinations, _name = null, _description = "")
-// returns the newly created keybind of class ::MSU.Class.KeybindSQPassive
-// _id, _keyCombinations, _name, _description are strings
 ```
-`_id` *must* be unique for all Keybinds and [[Settings Elements|Mod-Settings#settings-element]] in the mod.\
-`_keyCombinations` is the default set of [Key Combinations](#key-combinations) that the keybind will be usable with\
-`_name` is an optional user facing name that defaults to `_id` and will be used to generate a keybind setting.\
-`_description` is the description for the Mod Setting that will be generated
-
 This simple version of the squirrel keybind does not accept a function and thus does nothing on its own. Its purpose is to be used with [`isKeybindPressed`](#isKeybindPressed) to check if it is actuated.  
 
 ### JavaScript Keybind
