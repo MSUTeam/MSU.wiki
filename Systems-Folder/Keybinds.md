@@ -272,7 +272,24 @@ mymod.Keybinds.update("printHi", "ctrl+x/shift+a");
 ```
 
 ## Vanilla Keybinds
-MSU overrides the default vanilla keyhandling system and re-implements all its original bindings as MSU keybinds. They can be found in the file `vanilla_keybinds`.
+MSU overrides the default vanilla keyhandling system and re-implements all its original bindings as MSU keybinds. They can be found in the file `vanilla_keybinds`.  
+Note that the vanilla `escape` keybind will pop the MenuStack of the respective state (see `world_state | tactical_state | main_menu_state :: m.MenuStack`). It can thus be unnecessary to add an `escape` keybind. Instead, A MenuStack event can be added in `show()`, for example:
+```js
+// my_screen.nut inherits scripts/mods/msu/ui_screen
+	function show()
+	{
+
+		if (this.m.JSHandle != null && !this.isVisible())
+		{
+			this.Tooltip.hide();
+			this.World.State.m.MenuStack.push(function ()
+			{
+				::MyMod.MyScreen.hide();
+			});
+			this.m.JSHandle.asyncCall("show");
+		}
+	}
+```
 
 ## Key Reference
 The values for the tables below are what a key combination can use
