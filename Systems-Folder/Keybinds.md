@@ -258,18 +258,6 @@ Returns `true` if the Keybind with `_id` is currently being held down, `false` o
 ## Turn on Debug
 Enable the `keybindsLog` setting in the MSU modsettings to log a variety of debug messages, such as the pressed key and the final key combination.
 
-## Example
-```squirrel
-local mymod = ::MSU.Class.Mod("myID", "1.0.0", "Pretty Name");
-// Create a mod
-mymod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
-{
-    ::logInfo("hi");
-}, "Print Hi", ::MSU.Key.KeyState.Pressed);
-// add a keybind that prints "hi" when shift+a are clicked by default
-mymod.Keybinds.update("printHi", "ctrl+x/shift+a");
-// make ctrl+x an available key combination for the keybind
-```
 
 ## Vanilla Keybinds
 MSU overrides the default vanilla keyhandling system and re-implements all its original bindings as MSU keybinds. They can be found in the file `vanilla_keybinds`.  
@@ -289,6 +277,19 @@ Note that the vanilla `escape` keybind will pop the MenuStack of the respective 
 			this.m.JSHandle.asyncCall("show");
 		}
 	}
+```
+
+## Example
+```squirrel
+local mymod = ::MSU.Class.Mod("myID", "1.0.0", "Pretty Name");
+// Create a mod
+mymod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
+{
+    ::logInfo("hi");
+}, "Print Hi", ::MSU.Key.KeyState.Pressed);
+// add a keybind that prints "hi" when shift+a are clicked by default
+mymod.Keybinds.update("printHi", "ctrl+x/shift+a");
+// make ctrl+x an available key combination for the keybind
 ```
 
 ## Key Reference
