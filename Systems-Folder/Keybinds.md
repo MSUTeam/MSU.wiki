@@ -34,7 +34,7 @@ which will run the keybind function when pressed.
 Key combinations are handled as a string in the form:
 `"key1+key2+key3"` where `key1...keyX` are the [keys](#key-reference) that need to be pressed
 simultaneously for the function to be executed.
-The number of keys is completely arbitrary.
+The number of keys is completely arbitrary, and keys are treated equally - `ctrl` or `shift` are treated the same as `a` or `z`.
 
 Key combinations are usually handled as a group,
 since any keybind can have any number of key combinations
@@ -109,7 +109,7 @@ In the vast majority of circumstances,
 a modder should probably use a [Squirrel Keybind](#squirrel-keybind) which calls squirrel code
 when an appropriate [key combination](#key-combinations) is pressed.
 For a [Javascript Keybind](#javascript-keybind), the keybind has to be defined in squirrel code,
-and the system just acts as a way to verify
+and the system just provides a way to verify 
 if the right key combination is being pressed.
 
 ### Squirrel Keybind
@@ -200,7 +200,7 @@ For pure keybinds, you will need to add a `keydown / up / press` event handler. 
 
 
 ## Modsettings Menu
-Once a keybind is added to your mod, a new Keybinds mod settings page will be added to the Mod Settings screen of that mod.  
+Once a keybind is added to a mod, a new Keybinds mod settings page will be added to the Mod Settings screen of that mod.  
 Each keybind gets an entry, where the user can customize the binding.
   
 ### Add a Divider
@@ -229,7 +229,7 @@ to allow for better organization of keybinds.
 
 ## Vanilla Keybinds
 MSU overrides the default vanilla keyhandling system and re-implements all its original bindings as MSU keybinds. They can be found in the file `vanilla_keybinds`.  
-Note that the vanilla `escape` keybind will pop the MenuStack of the respective state (see `world_state | tactical_state | main_menu_state :: m.MenuStack`). It can thus be unnecessary or even pointless to add an `escape` keybind. Instead, a MenuStack event should be added in `show()`, for example:
+**Note **that the vanilla `escape` keybind will pop the MenuStack of the respective state (see `world_state | tactical_state | main_menu_state :: m.MenuStack`). It can thus be unnecessary or even pointless to add an `escape` keybind. Instead, a MenuStack event should be added in `show()`, for example:
 ```squirrel
 // my_screen.nut inherits scripts/mods/msu/ui_screen
 	function show()
