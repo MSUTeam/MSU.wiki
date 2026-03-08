@@ -131,7 +131,7 @@ and will be used to generate a keybind setting.\
 `_function` is the function that will be called when the keybind is pressed.
 In the function `this` will be whatever state the game is currently in.\
 Return `true` to interrupt any following keybinds from firing.\
-Note that the keybinds are executed in order of insertion. This means that, for example, vanilla keybinds will fire before custom keybinds.
+Note that the keybinds are executed in order of insertion. This means that, for example, [vanilla keybinds](#vanilla-keybinds) will fire before custom keybinds.
 `_keyState` is a [Key State](#key-state), defaults to `::MSU.Key.KeyState.Release`\
 `_description` is the description for the mod setting that will be generated
 
@@ -140,7 +140,7 @@ when any [key combination](#key-combinations) in `_keyCombinations`
 is in the correct `_keyState`
 and the game is in the [game state](#game-state) `_state`.
 
-#### Key input denial
+#### Bypass key input denial
 ```
 <Keybind>.setBypassInputDenied( _bool )
 ```
@@ -150,7 +150,7 @@ This behavior can be enabled or disabled for individual SQ keys with the member 
 The corresponding property `BypassInputDenied` is initialized to `false`.  
 
 Key input denial can be entirely disabled with the MSU mod setting with the ID `blockSQInput`, found under the `General` page.  
-This should only be done in extreme cases and should be seen as a failsave.  
+This should only be done in extreme cases and should be seen as a failsave or debugging tool.  
 
 ### Squirrel Passive Keybind
 ```squirrel
@@ -163,7 +163,8 @@ This should only be done in extreme cases and should be seen as a failsave.
 `_name` is an optional user facing name that defaults to `_id` and will be used to generate a keybind setting.\
 `_description` is the description for the Mod Setting that will be generated
 
-Will do nothing, should be used with [`isKeybindPressed`](#isKeybindPressed) to check if it is pressed.
+This simple version of the squirrel keybind does not accept a function and thus does nothing on its own. Its purpose is to be used with [`isKeybindPressed`](#isKeybindPressed) to check if it is actuated.  
+
 ### JavaScript Keybind
 ```squirrel
 <Mod>.Keybinds.addJSKeybind( _id, _keyCombinations, _name = null, _description = "" )
