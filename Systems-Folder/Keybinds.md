@@ -51,7 +51,7 @@ Key combinations can be shared within and between mods. So, multiple mods could 
 
 
 ### Key State
-This is the point during a keypress that the squirrel keybind will be called.\
+This is the point during a keypress that the squirrel keybind will be called: When it's first pressed down, while it's pressed down, or when it's released.  
 These states are distinct: Different keybinds can fire for press, continuous, and release, and press is not automatically continuous.
 
 Multiple states can be passed as `|` separate keys like [game states](#game-state) : `::MSU.Key.KeyState.Press | ::MSU.Key.KeyState.Release`.
