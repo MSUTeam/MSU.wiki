@@ -78,9 +78,10 @@ A convenience key to be used instead of
 `::MSU.Key.State.World | ::MSU.Key.State.Tactical | ::MSU.Key.State.MainMenu`
 
 ### Key State
-This is the point during a keypress that the squirrel keybind will be called.
+This is the point during a keypress that the squirrel keybind will be called.\
+These states are distinct: Different keybinds can fire for press, continuous, and release, and press is not automatically continuous.
 
-These can also be passed as `|` separate keys like [game states](#game-state).
+Multiple states can be passed as `|` separate keys like [game states](#game-state) : `::MSU.Key.KeyState.Press | ::MSU.Key.KeyState.Release`.
 #### Press
 ```squirrel
 ::MSU.Key.KeyState.Press
@@ -129,8 +130,7 @@ and will be used to generate a keybind setting.\
 `_function` is the function that will be called when the keybind is pressed.
 In the function `this` will be whatever state the game is currently in.\
 Return `true` to interrupt any following keybinds from firing.\
-Note that the keybinds are executed in order of insertion. This means\
-that, for example, vanilla keybinds will 
+Note that the keybinds are executed in order of insertion. This means that, for example, vanilla keybinds will fire before custom keybinds.
 `_keyState` is a [Key State](#key-state), defaults to `::MSU.Key.KeyState.Release`\
 `_description` is the description for the mod setting that will be generated
 
