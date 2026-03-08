@@ -24,7 +24,7 @@
 This system allows a mod to easily add a user-configurable function
 to be run when a user presses a specific key-combination, or to detect if a certain key-combination is pressed.
 It works closely with the [[Mod Settings]] system
-to make the keybinds modifiable.
+to make the keybinds modifiable.  
 
 ## Info
 
@@ -35,17 +35,19 @@ Key combinations are handled as a string in the form:
 `"key1+key2+key3"` where `key1...keyX` are the [keys](#key-reference) that need to be pressed
 simultaneously for the function to be executed.
 The number of keys is completely arbitrary, and keys are treated equally - `ctrl` or `shift` are treated the same as `a` or `z`.
+Despite the name, two mouse keys can also be bound: leftclick and rightclick. Apart from the advanced [Javascript keybinds](#Javascript-Keybind), mouse and keyboard are treated equally.
 
 Key combinations are usually handled as a group,
 since any keybind can have any number of key combinations
 that will call the function in the keybind.
 These are then passed in the form `"keycombination1/keycombination2"`,
-where a `keycombinationX` is a combination of keys as described above.
+where a `keycombinationX` is a combination of keys as described above.  
+Thus, a single keybind can have multiple key combinations, each consisting of one or more keys: 
+- `a`: just the key a
+- `a+b`: a and b simultaneously
+- `a+b/c+d`: either a and b, or c and d.  
 
-#### <a name="key-combinations-example">Example</a>
-```squirrel
-local keyCombinations = "ctrl+c/ctrl+a/shift+alt+a";
-```
+Key combinations can be shared within and between mods. So, multiple mods could use the key combination `a+b`.
 
 ### Game State
 The game has 3 distinct game states,
