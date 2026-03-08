@@ -15,6 +15,7 @@
 * [Add a divider](#add-a-divider)
 * [Add a title](#add-a-title# )
 * [Check Key Combination Status](#Check-Key-Combination-Status)
+* [Vanilla Keybinds](#vanilla-keybinds)
 * [Example](#example)
 * [Key Reference](#key-reference)
 
@@ -269,6 +270,9 @@ mymod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::M
 mymod.Keybinds.update("printHi", "ctrl+x/shift+a");
 // make ctrl+x an available key combination for the keybind
 ```
+
+## Vanilla Keybinds
+MSU overrides the default vanilla keyhandling system and re-implements all its original bindings as MSU keybinds. They can be found in the file `vanilla_keybinds`.
 
 ## Key Reference
 The values for the tables below are what a key combination can use
