@@ -290,13 +290,18 @@ Basic squirrel keybind:
 ```squirrel
 // Create a mod
 local myMod = ::MSU.Class.Mod("myID", "1.0.0", "Pretty Name");
-// add a keybind that prints "hi" when shift+a are clicked by default
+// add a keybind that prints "hi" when shift+a are 'released' in either main menu or world state:
 myMod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
 {
     ::logInfo("hi");
-}, "Print Hi", ::MSU.Key.KeyState.Pressed);
+}, "Print Hi");
 // make ctrl+x an available key combination for the keybind
 myMod.Keybinds.update("printHi", "ctrl+x/shift+a");
+// add a keybind that prints "bye" when escape is pressed (not released):
+myMod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
+{
+    ::logInfo("bye");
+}, "Print Bye", ::MSU.Key.KeyState.Press);
 ```
 
 Basic JS keybind:  
