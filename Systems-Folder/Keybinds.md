@@ -16,7 +16,7 @@
   * [Update Keybind Key Combination](#update-keybind-key-combination)
   * [Check Key Combination Status](#Check-Key-Combination-Status)
   * [Debug](#turn-on-debug)
-* [Examples](#example-1)
+* [Examples](#examples)
 * [Key Reference](#key-reference)
 
 ## Description
@@ -195,8 +195,8 @@ and therefore `_event` is the parameter that such a callback should have
 as described on the [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/EventListener).  
 
 JS keybinds/mousebinds are rare, but allow things like interactions with UI elements on button click.  
-See the second [example](example-1).  
-For pure keybinds, you will need to add a `keydown / up / press` event handler. They only work on elements that are focus-able and currently in focus. A workaround can be a `document` - level keyhandler. See the third [example](#example-1)
+See the second [example](#examples).  
+For pure keybinds, you will need to add a `keydown / up / press` event handler. They only work on elements that are focus-able and currently in focus. A workaround can be a `document` - level keyhandler. See the third [example](#examples)
 
 
 ## Modsettings Menu
