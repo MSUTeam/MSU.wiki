@@ -298,7 +298,7 @@ myMod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::M
 // make ctrl+x an available key combination for the keybind
 myMod.Keybinds.update("printHi", "ctrl+x/shift+a");
 // add a keybind that prints "bye" when escape is pressed (not released):
-myMod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
+myMod.Keybinds.addSQKeybind("printBye", "escape", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
 {
     ::logInfo("bye");
 }, "Print Bye", ::MSU.Key.KeyState.Press);
