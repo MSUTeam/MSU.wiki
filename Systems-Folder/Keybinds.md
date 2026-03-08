@@ -92,7 +92,7 @@ Will call the keybind when the appropriate key combination is first pressed.
 ::MSU.Key.KeyState.Release
 ```
 Will call the keybind when the player releases any key
-after pressing the key combination.
+after pressing the key combination. This is the default, and also used by [vanilla keybinds](#vanilla-keybinds).
 
 #### Continuous
 ```squirrel
