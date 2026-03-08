@@ -2,9 +2,9 @@
 * [Info](#info)
     - [Key Combinations](#key-combinations)
         + [Example](#key-combinations-example)
-    - [Game State](#game-state)
     - [Key State](#key-state)
-* [Keybind](#keybind)
+    - [Game State](#game-state)
+* [Keybind Types](#keybind)
     - [Squirrel Keybind](#squirrel-keybind)
     - [Squirrel Passive Keybind](#squirrel-passive-keybind)
     - [Javascript Keybind](#javascript-keybind)
@@ -29,7 +29,7 @@ to make the keybinds modifiable.
 ## Info
 
 ### Key Combinations
-A key combination is a group of keys
+A key combination is a group of (one or more) keys
 which will run the keybind function when pressed.
 Key combinations are handled as a string in the form:
 `"key1+key2+key3"` where `key1...keyX` are the [keys](#key-reference) that need to be pressed
@@ -48,6 +48,32 @@ Thus, a single keybind can have multiple key combinations, each consisting of on
 - `a+b/c+d`: either a and b, or c and d.  
 
 Key combinations can be shared within and between mods. So, multiple mods could use the key combination `a+b`.
+
+
+### Key State
+This is the point during a keypress that the squirrel keybind will be called.\
+These states are distinct: Different keybinds can fire for press, continuous, and release, and press is not automatically continuous.
+
+Multiple states can be passed as `|` separate keys like [game states](#game-state) : `::MSU.Key.KeyState.Press | ::MSU.Key.KeyState.Release`.
+#### Press
+```squirrel
+::MSU.Key.KeyState.Press
+```
+Will call the keybind when the appropriate key combination is first pressed.
+
+#### Release
+```squirrel
+::MSU.Key.KeyState.Release
+```
+Will call the keybind when the player releases any key
+after pressing the key combination. This is the default, and also used by [vanilla keybinds](#vanilla-keybinds).
+
+#### Continuous
+```squirrel
+::MSU.Key.KeyState.Continuous
+```
+Will call the keybind every frame the key combination is pressed.
+
 
 ### Game State
 The game has 3 distinct game states,
@@ -78,31 +104,6 @@ This is the state the game is in while no campaign has been loaded.
 ```
 A convenience key to be used instead of
 `::MSU.Key.State.World | ::MSU.Key.State.Tactical | ::MSU.Key.State.MainMenu`
-
-### Key State
-This is the point during a keypress that the squirrel keybind will be called.\
-These states are distinct: Different keybinds can fire for press, continuous, and release, and press is not automatically continuous.
-
-Multiple states can be passed as `|` separate keys like [game states](#game-state) : `::MSU.Key.KeyState.Press | ::MSU.Key.KeyState.Release`.
-#### Press
-```squirrel
-::MSU.Key.KeyState.Press
-```
-Will call the keybind when the appropriate key combination is first pressed.
-
-#### Release
-```squirrel
-::MSU.Key.KeyState.Release
-```
-Will call the keybind when the player releases any key
-after pressing the key combination. This is the default, and also used by [vanilla keybinds](#vanilla-keybinds).
-
-#### Continuous
-```squirrel
-::MSU.Key.KeyState.Continuous
-```
-Will call the keybind every frame the key combination is pressed.
-
 
 ## Keybind
 MSU has 2 types of keybinds,
