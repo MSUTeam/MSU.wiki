@@ -8,14 +8,15 @@
     - [Squirrel Keybind](#squirrel-keybind)
     - [Squirrel Passive Keybind](#squirrel-passive-keybind)
     - [Javascript Keybind](#javascript-keybind)
-* [getKeybind](#getKeybind)
-    * [getKeyCombinations](#getKeyCombinations)
-* [Update Keybind Key Combination](#update-keybind-key-combination)
-* [Add a divider](#add-a-divider)
-* [Add a title](#add-a-title# )
-* [Check Key Combination Status](#Check-Key-Combination-Status)
+* [Mod Settings](#modsettings)
 * [Vanilla Keybinds](#vanilla-keybinds)
-* [Example](#example-1)
+* [Miscellaneous](#miscellaneous)
+  * [getKeybind](#getKeybind)
+    * [getKeyCombinations](#getKeyCombinations)
+  * [Update Keybind Key Combination](#update-keybind-key-combination)
+  * [Check Key Combination Status](#Check-Key-Combination-Status)
+  * [Debug](#turn-on-debug)
+* [Examples](#example-1)
 * [Key Reference](#key-reference)
 
 ## Description
@@ -99,6 +100,7 @@ after pressing the key combination. This is the default, and also used by [vanil
 ::MSU.Key.KeyState.Continuous
 ```
 Will call the keybind every frame the key combination is pressed.
+
 
 ## Keybind
 MSU has 2 types of keybinds,
@@ -196,31 +198,12 @@ JS keybinds/mousebinds are rare, but allow things like interactions with UI elem
 See the second [example](example-1).  
 For pure keybinds, you will need to add a `keydown / up / press` event handler. They only work on elements that are focus-able and currently in focus. A workaround can be a `document` - level keyhandler. See the third [example](#example-1)
 
-## getKeybind
-```squirrel
-<Mod>.Keybinds.getKeybind( _id )
-// _id is a string
-```
-Returns the keybind object of your mod with the id `_id`.
 
-### getKeyCombinations
-```squirrel
-<keybind>.getKeyCombinations()
-```
-Returns the key combinations of this keybind as a string e.g. "h / k".
-
-## Update Keybind Key Combination
-```squirrel
-<Mod>.Keybinds.update( _id, _keyCombinations )
-// _id and _keycombinations are strings
-```
-`_id` is the id of the keybind to update\
-`_keyCombinations` is the a set of [key combinations](#key-combinations)
-
-Changes the [key combinations](#key-combinations) used for the Keybind to
-`_keyCombinations`
-
-## Add a Divider
+## Modsettings Menu
+Once a keybind is added to your mod, a new Keybinds mod settings page will be added to the Mod Settings screen of that mod.  
+Each keybind gets an entry, where the user can customize the binding.
+  
+### Add a Divider
 ```squirrel
 <Mod>.Keybinds.addDivider( _id )
 // _id is a string
@@ -231,7 +214,7 @@ Adds a [[Settings Divider|Mod-Settings#settings-divider]]
 to the keybinds page in the mod's mod settings
 to allow for better organization of keybinds.
 
-## Add a Title
+### Add a Title
 ```squirrel
 <Mod>.Keybinds.addTitle( _id, _name )
 // _id and _name are strings
@@ -242,18 +225,6 @@ to allow for better organization of keybinds.
 Adds a [[Settings Title|Mod-Settings#settings-title]]
 to the keybinds page in the mod's mod settings
 to allow for better organization of keybinds.
-
-## Check Key Combination Status
-```squirrel
-<Mod>.Keybinds.isKeybindPressed(_id)
-// _id is a string
-```
-`_id` is the id of the keybind to check\
-
-Returns `true` if the Keybind with `_id` is currently being held down, `false` otherwise.
-
-## Turn on Debug
-Enable the `keybindsLog` setting in the MSU modsettings to log a variety of debug messages, such as the pressed key and the final key combination.
 
 
 ## Vanilla Keybinds
@@ -275,18 +246,57 @@ Note that the vanilla `escape` keybind will pop the MenuStack of the respective 
 	}
 ```
 
-## Example
+## Miscellaneous
+
+### getKeybind
+```squirrel
+<Mod>.Keybinds.getKeybind( _id )
+// _id is a string
+```
+Returns the keybind object of your mod with the id `_id`.
+
+#### getKeyCombinations
+```squirrel
+<keybind>.getKeyCombinations()
+```
+Returns the key combinations of this keybind as a string e.g. "h / k".
+
+### Update Keybind Key Combination
+```squirrel
+<Mod>.Keybinds.update( _id, _keyCombinations )
+// _id and _keycombinations are strings
+```
+`_id` is the id of the keybind to update\
+`_keyCombinations` is the a set of [key combinations](#key-combinations)
+
+Changes the [key combinations](#key-combinations) used for the Keybind to
+`_keyCombinations`
+
+
+### Check Key Combination Status
+```squirrel
+<Mod>.Keybinds.isKeybindPressed(_id)
+// _id is a string
+```
+`_id` is the id of the keybind to check\
+
+Returns `true` if the Keybind with `_id` is currently being held down, `false` otherwise.
+
+### Turn on Debug
+Enable the `keybindsLog` setting in the MSU modsettings to log a variety of debug messages, such as the pressed key and the final key combination.
+
+## Examples
 Basic squirrel keybind:  
 ```squirrel
 // Create a mod
 local myMod = ::MSU.Class.Mod("myID", "1.0.0", "Pretty Name");
 // add a keybind that prints "hi" when shift+a are clicked by default
-myMod .Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
+myMod.Keybinds.addSQKeybind("printHi", "shift+a", ::MSU.Key.State.MainMenu | ::MSU.Key.State.World, function()
 {
     ::logInfo("hi");
 }, "Print Hi", ::MSU.Key.KeyState.Pressed);
 // make ctrl+x an available key combination for the keybind
-myMod .Keybinds.update("printHi", "ctrl+x/shift+a");
+myMod.Keybinds.update("printHi", "ctrl+x/shift+a");
 ```
 
 Basic JS keybind:  
