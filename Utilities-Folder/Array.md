@@ -3,6 +3,7 @@
 * [uniques](#uniques)
 * [removeByValue](#removeByValue)
 * [removeValues](#removeValues)
+* [stableSort](#stableSort)
 * [sortDescending](#sortdescending)
 * [sortAscending](#sortascending)
 
@@ -64,6 +65,14 @@ if (idx != null) myArray.remove(idx);
 // _values is an array
 ```
 Removes every value from `_array`, in place, that exists in `_values`. Returns `_array`. This is different from using `array.filter` because it modifies and returns the original array by reference instead of returning a new array.
+
+### stableSort
+```squirrel
+::MSU.Array.removeValues( _array, _compareFunc = null )
+// _array is an array
+// _compareFunc is a function similar to the one passed to native squrrel array.sort
+```
+Unlike squirrel `array.sort`, this preserves the order of equal members and also returns the array at the end.
 
 ### sortDescending
 ```squirrel

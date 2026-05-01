@@ -101,7 +101,7 @@ Returns `false` otherwise.
 <WeightedContainer>.remove( _item )
 // _item can be any data type
 ```
-Removes `_item` from the Weighted Container
+Removes `_item` from the Weighted Container. Returns the removed item.
 
 ### getProbability
 ```squirrel

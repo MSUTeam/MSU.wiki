@@ -1,3 +1,4 @@
+* [clamp](#clamp)
 * [log2int](#log2int)
 * [normalDist](#normaldist)
 * [normalDistNorm](#normalDistNorm)
@@ -8,6 +9,13 @@
 * [truncf](#truncf)
 
 File path: `scripts/config/msu/math.nut`
+
+### clamp
+```squirrel
+::MSU.Math.clamp( _value, _min, _max );
+// _value, _num, _max can be integers or floats
+```
+Returns `_min` if `_value` is less than `_min`. Returns `_max` if `_value` is greater than `_max`. Otherwise returns `_value`. The returned type (integer or float) is always the same as that of `_value`.
 
 ### log2int
 ```squirrel
