@@ -68,7 +68,7 @@ Removes every value from `_array`, in place, that exists in `_values`. Returns `
 
 ### stableSort
 ```squirrel
-::MSU.Array.removeValues( _array, _compareFunc = null )
+::MSU.Array.stableSort( _array, _compareFunc = null )
 // _array is an array
 // _compareFunc is a function similar to the one passed to native squrrel array.sort
 ```
